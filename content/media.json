@@ -17,6 +17,27 @@
     "caption": "Portrait at the University of Hong Kong",
     "original": "assets/wan-boyang.jpg"
   },
+  "home-portrait": {
+    "src": "assets/media/home-portrait-1080.webp",
+    "width": 1080,
+    "height": 900,
+    "variants": [
+      {
+        "src": "assets/media/home-portrait-600.webp",
+        "width": 600
+      },
+      {
+        "src": "assets/media/home-portrait-840.webp",
+        "width": 840
+      },
+      {
+        "src": "assets/media/home-portrait-1080.webp",
+        "width": 1080
+      }
+    ],
+    "alt": "Wan Boyang in front of the University of Hong Kong sign on campus",
+    "original": "assets/wan-boyang.jpg"
+  },
   "knee-wear": {
     "src": "assets/media/knee-wear-1280.webp",
     "width": 1280,

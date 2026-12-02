@@ -2,8 +2,8 @@
   "name": "Wan Boyang",
   "github": "https://github.com/Bruce666-ppp",
   "siteUrl": "https://bruce666-ppp.github.io/Wan/",
-  "description": "Wan Boyang is a postgraduate at the University of Hong Kong working across industrial design, HCI and human–AI interaction.",
-  "bio": "I’m Wan Boyang, a postgraduate student at the University of Hong Kong. With a background in industrial design, I explore human–computer interaction, human–AI interaction and intelligent product experiences through research, design and prototyping.",
+  "description": "Wan Boyang, a postgraduate student at The University of Hong Kong, explores industrial design, HCI, and human–AI interaction through research and prototyping.",
+  "bio": "With a background in industrial design, I explore human–computer interaction and human–AI interaction through research, design, and interactive prototyping. My work bridges physical products, intelligent interfaces, and emerging technologies to create meaningful human experiences.",
   "education": [
     [
       "Current · Master’s studies",
@@ -50,19 +50,29 @@
   ],
   "interests": [
     [
-      "Human–computer interaction",
+      "Human–Computer Interaction",
       "How can physical and digital feedback make change easier to notice while leaving people in control?",
-      "Physical interaction · Intelligent products"
+      "Interaction design · User agency"
     ],
     [
-      "Human–AI interaction",
+      "Human–AI Interaction",
       "How can an AI interface distinguish a rule, a model score and the evidence a person can inspect?",
       "Explainability · Human agency"
     ],
     [
-      "Learning and creativity",
-      "How can a simulation link choices to consequences and give learners room to revise or invent their own challenges?",
-      "AI-supported learning · Design education"
+      "Intelligent Interactive Systems",
+      "How can interactive systems adapt to context while keeping their behaviour understandable to the people using them?",
+      "Context-aware interaction · System feedback"
+    ],
+    [
+      "AI-supported Learning and Creative Expression",
+      "How can AI and simulation help learners test ideas, see the consequences of their choices, and invent their own challenges?",
+      "Interactive simulation · Design education"
+    ],
+    [
+      "Physical Computing and Interactive Prototyping",
+      "How can sensors, actuators, and physical controls turn a research question into an interaction people can try?",
+      "Physical interaction · Hardware and software"
     ]
   ],
   "publications": [

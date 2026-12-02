@@ -81,22 +81,27 @@ export function createRenderer({ site, media, basePath, assets }) {
   function projectActions(project, location = 'hero') {
     return [
       project.liveUrl && external(project.liveUrl, project.liveLabel ?? 'Open project', location === 'hero' ? 'button button--primary' : 'text-link'),
-      project.githubUrl && location !== 'card' && external(project.githubUrl, 'View source on GitHub', location === 'hero' ? 'button button--secondary' : 'text-link'),
+      project.githubUrl && location !== 'card' && external(project.githubUrl, location === 'preview' ? 'GitHub' : 'View source on GitHub', location === 'hero' ? 'button button--secondary' : 'text-link'),
     ].filter(Boolean).join('');
   }
 
-  function projectCard(project, variant = '') {
+  function projectCard(project, { featured = false, preview = false, imageId } = {}) {
     const route = projectPath(project);
-    const classes = ['project-card', variant && `project-card--${variant}`].filter(Boolean).join(' ');
+    const classes = featured ? 'project-card project-card--feature' : 'project-card';
     const filters = project.filters?.join(' ') ?? '';
+    const coverLink = `<a class="project-card__image image-link" href="${local(route)}" aria-label="Read the ${esc(project.title)} case study">${cover(project, { id: imageId, decorative: true, sizes: featured ? featureSizes : workCardSizes })}</a>`;
+    const caption = imageId && media[imageId]?.caption;
+    const links = featured || preview
+      ? `<div class="actions card-actions">${link(route, 'Read the case study', featured ? 'button button--secondary' : 'text-link')}${projectActions(project, 'preview')}</div>`
+      : project.liveUrl ? `<div class="card-live">${projectActions(project, 'card')}</div>` : '';
     return `<article class="${classes}" data-project="${esc(project.slug)}" data-filters="${esc(filters)}">
-      <a class="project-card__image image-link" href="${local(route)}" aria-label="Read the ${esc(project.title)} case study">${cover(project, { decorative: true, sizes: variant === 'feature' ? featureSizes : workCardSizes })}</a>
+      ${caption ? `<figure class="project-card__figure">${coverLink}<figcaption>${esc(caption)}</figcaption></figure>` : coverLink}
       <div class="project-card__body">
         <div class="project-card__meta"><p class="label">${esc(project.category)}${project.year ? ` <span class="meta-divider">·</span> <time datetime="${project.year}">${project.year}</time>` : ''}</p>${status(project)}</div>
         <h3>${link(route, project.title, 'title-link')}</h3>
         <p>${esc(project.summary)}</p>
         ${tags(project.tags)}
-        ${variant === 'feature' ? `<div class="actions">${link(route, 'Read the case study', 'button button--secondary')}${projectActions(project, 'card')}</div>` : project.liveUrl ? `<div class="card-live">${projectActions(project, 'card')}</div>` : ''}
+        ${links}
       </div>
     </article>`;
   }

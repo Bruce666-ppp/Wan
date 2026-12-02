@@ -12,55 +12,59 @@ function pageIntro(title, description, content = '', className = '') {
   return `<header class="shell page-intro ${className}"><h1>${esc(title)}</h1><div><p class="lead">${esc(description)}</p>${content}</div></header>`;
 }
 
-function callout(renderer, label, heading, copy) {
+function callout(renderer, label, heading, copy, secondary = '') {
   return `<section class="contact-callout"><div class="shell contact-callout__inner">
     <div><p class="label">${esc(label)}</p><h2>${esc(heading)}</h2></div>
-    <div><p>${esc(copy)}</p>${renderer.link('contact/', 'Get in touch', primary)}</div>
+    <div><p>${esc(copy)}</p><div class="actions">${renderer.link('contact/', 'Get in touch', primary)}${secondary}</div></div>
   </div></section>`;
 }
 
 export function createPages({ site, renderer: r, work, lab, byId, contactForm }) {
   const knee = byId.get('kneeup');
-  const selected = work.filter(project => project.featured);
-  const featured = selected[0];
+  const selected = work.filter(project => project.featured && project !== knee);
+  const homePortrait = 'home-portrait';
 
   const homeBody = `
 <section class="shell home-hero" aria-labelledby="home-title">
   <div class="home-hero__copy">
     <p class="label hero-kicker">Design <span>×</span> Technology <span>×</span> Research</p>
-    <h1 id="home-title">Designing interactions.<br><span>Building intelligent systems.</span></h1>
+    <h1 id="home-title">Hi, I'm <span class="hero-name">${esc(site.name)}.</span></h1>
+    <p class="hero-statement">Designing interactions. <span>Building intelligent systems.</span></p>
+    <p class="hero-education">Postgraduate Student at The University of Hong Kong</p>
     <p class="hero-fields">Industrial Design <span>·</span> HCI <span>·</span> Human–AI Interaction</p>
     <p class="home-bio">${esc(site.bio)}</p>
-    <div class="actions">${r.link('work/', 'Explore My Work', primary)}${r.link('research/', 'Research & Interests', button)}</div>
+    <div class="actions">${r.link('work/', 'Explore My Work', primary)}${r.link('research/', 'Research & Interests', button)}${r.link('about/', 'About Me', 'text-link hero-about')}</div>
   </div>
-  <figure class="hero-feature">
-    <a class="image-link hero-feature__link" href="${esc(knee.liveUrl)}" aria-label="Open the official KneeUp showcase">
-      ${r.cover(knee, { id: 'knee-exploded', eager: true, sizes: '(max-width: 53rem) calc(100vw - 2.5rem), (max-width: 82rem) 37vw, 470px' })}
-    </a>
-    <figcaption><div><strong>${r.link(projectPath(knee), knee.title, 'title-link')}</strong><span>Exploded product rendering</span></div>${r.external(knee.liveUrl, 'Live showcase')}</figcaption>
+  <figure class="hero-portrait image-frame">
+    ${r.image(homePortrait, { eager: true, sizes: '(max-width: 53rem) min(90vw, 640px), (max-width: 85rem) 36vw, 490px' })}
+    <figcaption>The University of Hong Kong · Hong Kong SAR</figcaption>
   </figure>
 </section>
 <section class="section shell selected-work" aria-labelledby="work-title" id="selected-work">
   ${sectionHeading('', 'Selected Work', 'work-title', r.link('work/', 'View all work'))}
-  ${r.projectCard(featured, 'feature')}
-  <div class="project-grid">${selected.slice(1).map(project => r.projectCard(project)).join('')}</div>
+  ${r.projectCard(knee, { featured: true, imageId: 'knee-exploded' })}
+  <div class="project-grid">${selected.map(project => r.projectCard(project, { preview: true })).join('')}</div>
 </section>
 <section class="research-preview band" aria-labelledby="research-preview">
   <div class="shell research-preview__inner">
-    <div><p class="label">Research</p><h2 id="research-preview">How do people stay in control?</h2><p>I’m interested in how people interpret feedback, evaluate suggestions and make decisions in interactive systems.</p>${r.link('research/', 'Explore research', button)}</div>
+    <div><h2 id="research-preview">Research &amp; Interests</h2><p>I’m interested in how feedback shapes what people can understand, create, and control across physical and intelligent systems.</p>${r.link('research/', 'Explore research', button)}</div>
     <dl>${site.interests.map(([title, question]) => `<div><dt>${esc(title)}</dt><dd>${esc(question)}</dd></div>`).join('')}</dl>
   </div>
 </section>
 <section class="shell section" aria-labelledby="lab-preview">
-  ${sectionHeading('', 'Experimental Lab', 'lab-preview', r.link('lab/', 'Explore the Lab'))}
+  ${sectionHeading('', 'Lab & Experiments', 'lab-preview', r.link('lab/', 'Explore the Lab'))}
   <p class="section-intro">Personal experiments with interactive systems, simulation and emerging technologies.</p>
-  <div class="project-grid">${lab.filter(project => project.featured).map(project => r.projectCard(project)).join('')}</div>
+  <div class="project-grid">${lab.filter(project => project.featured).map(project => r.projectCard(project, { preview: true })).join('')}</div>
 </section>
 <section class="section shell about-preview" aria-labelledby="about-preview">
-  <figure class="image-frame">${r.image(site.portrait, { sizes: '(max-width: 38rem) calc(100vw - 2.5rem), 430px' })}</figure>
-  <div><p class="label">About</p><h2 id="about-preview">I’m Wan Boyang.</h2><p>I came to interaction design through industrial design. At HKU I’m extending that practice through intelligent interfaces, physical computing and prototypes people can try.</p>${r.link('about/', 'More about me', button)}</div>
+  <div><p class="label">About Me</p><h2 id="about-preview">From industrial design to intelligent interaction.</h2></div>
+  <div class="prose">
+    <p>I began with industrial design and the question of how a product’s form tells someone what to do. At The University of Hong Kong, I’m exploring how that question changes when an interface can sense, adapt, or offer a recommendation.</p>
+    <p>I work across digital interfaces, AI systems, and prototypes that connect hardware and software. I’m drawn to collaborations where a research question can become an interaction people can try and respond to.</p>
+    ${r.link('about/', 'More About Me', button)}
+  </div>
 </section>
-${callout(r, 'Contact', 'Let’s work together.', collaborationCopy)}`;
+${callout(r, 'Contact', 'Let’s work together.', collaborationCopy, r.external(site.github, 'GitHub'))}`;
 
   const workBody = `
 ${pageIntro('Work', 'Selected projects and professional practice across industrial design, human–AI interaction, product operations and learning technology.')}
@@ -160,7 +164,7 @@ ${callout(r, 'Research collaboration', 'Compare questions and methods.', 'I welc
   const missingBody = `<section class="shell missing-page"><p class="label">404</p><h1>Page not found.</h1><p class="lead">The address may have changed. You can return home or browse the current projects.</p><div class="actions">${r.link('', 'Return home', primary)}${r.link('work/', 'Browse work', button)}</div></section>`;
 
   return [
-    { route: '', title: `${site.name} — Design, Technology & Research`, description: site.description, body: homeBody, pageClass: 'home-page' },
+    { route: '', title: `${site.name} — Industrial Design, HCI & Human–AI Interaction`, description: site.description, body: homeBody, imageId: homePortrait, pageClass: 'home-page' },
     { route: 'work/', title: `Work — ${site.name}`, description: 'Portfolio projects in product design, HCI, AI systems, learning technology and professional practice.', body: workBody },
     { route: 'research/', title: `Research — ${site.name}`, description: 'Research interests, publication and ongoing work in HCI, human–AI interaction, intelligent products and learning.', body: researchBody },
     { route: 'lab/', title: `Experimental Lab — ${site.name}`, description: 'A collection of personal experiments in simulation, interaction and privacy-first intelligent systems.', body: labBody },

@@ -38,12 +38,51 @@ test('all main navigation routes and active states', async ({ page }) => {
   await expect(nav.getByRole('link', { name: 'About', exact: true })).toHaveAttribute('aria-current', 'page');
 });
 
+test('homepage identity, portrait and actions fit above the desktop fold', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto(base);
+  await page.evaluate(() => document.fonts.ready);
+  const hero = page.getByRole('region', { name: "Hi, I'm Wan Boyang." });
+  await expect(hero.getByRole('heading', { level: 1 })).toBeInViewport({ ratio: 1 });
+  await expect(hero.getByText('Postgraduate Student at The University of Hong Kong')).toBeInViewport({ ratio: 1 });
+  const portrait = hero.getByRole('img', { name: 'Wan Boyang in front of the University of Hong Kong sign on campus' });
+  await expect(portrait).toBeInViewport({ ratio: 1 });
+  await expect(portrait).toHaveAttribute('srcset', /home-portrait-600\.webp.*home-portrait-1080\.webp/);
+  await expect(page.locator('.about-preview img')).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 2, name: 'From industrial design to intelligent interaction.' })).toBeVisible();
+  await expect(page.locator('.research-preview dt')).toHaveCount(5);
+  for (const [name, route] of [['Explore My Work', 'work/'], ['Research & Interests', 'research/'], ['About Me', 'about/']]) {
+    const action = hero.getByRole('link', { name, exact: true });
+    await expect(action).toBeInViewport({ ratio: 1 });
+    await action.click();
+    await expect(page).toHaveURL(base + route);
+    await page.goBack();
+    await expect(page).toHaveURL(base);
+  }
+  for (const [name, route] of [['View all work', 'work/'], ['Explore research', 'research/'], ['Explore the Lab', 'lab/'], ['More About Me', 'about/'], ['Get in touch', 'contact/']]) {
+    await page.getByRole('link', { name, exact: true }).click();
+    await expect(page).toHaveURL(base + route);
+    await page.goBack();
+  }
+});
+
 test('featured links, all case cards, external URLs and deep refresh', async ({ page }) => {
   await page.goto(base);
-  const live = destinations.kneeup[1];
-  await expect(page.getByRole('link', { name: 'Open the official KneeUp showcase' })).toHaveAttribute('href', live);
-  await expect(page.locator('[data-project="kneeup"]').getByRole('link', { name: 'Open live showcase' })).toHaveAttribute('href', live);
-  await expect(page.getByRole('link', { name: 'Research & Interests' })).toHaveAttribute('href', base + 'research/');
+  const featuredKnee = page.locator('#selected-work [data-project="kneeup"]');
+  await expect(featuredKnee.locator('img')).toHaveAttribute('src', /knee-exploded/);
+  for (const [section, slug] of [['work', 'kneeup'], ['work', 'pawthfinder'], ['work', 'cargo-commander'], ['lab', 'metrolab'], ['lab', 'digital-self']]) {
+    const [, official, repository] = destinations[slug];
+    const card = page.locator(`[data-project="${slug}"]`);
+    await expect(card.getByRole('link', { name: 'Read the case study', exact: true })).toHaveAttribute('href', `${base}${section}/${slug}/`);
+    if (official) {
+      await expect(card.locator('.card-actions a').nth(1)).toHaveAttribute('href', official);
+      await expect(card.getByRole('link', { name: 'GitHub', exact: true })).toHaveAttribute('href', repository);
+    } else {
+      await expect(card.getByText('In Development', { exact: true })).toBeVisible();
+      await expect(card.locator('.card-actions a')).toHaveCount(1);
+    }
+  }
+  await expect(featuredKnee.getByRole('link', { name: 'Open live showcase' })).toHaveAttribute('href', destinations.kneeup[1]);
   const mainNav = page.getByRole('navigation', { name: 'Main navigation' });
 
   for (const route of projectRoutes) {
