@@ -1,0 +1,84 @@
+{
+  "id": "metrolab",
+  "slug": "metrolab",
+  "title": "MetroLab",
+  "subtitle": "A railway planning and operations simulation set in Hong Kong",
+  "collection": "lab",
+  "category": "Transport Simulation",
+  "tags": [
+    "GIS",
+    "Railway Network Design",
+    "Operations Simulation"
+  ],
+  "status": "Active",
+  "featured": true,
+  "order": 1,
+  "summary": "A browser-based rail planning game where construction and service decisions meet the geography and demand of Hong Kong.",
+  "coverImage": "metro-cover",
+  "gallery": [],
+  "role": "Personal development project · Simulation and interaction",
+  "liveUrl": "https://bruce666-ppp.github.io/MetroLab/",
+  "liveLabel": "Play MetroLab",
+  "githubUrl": "https://github.com/Bruce666-ppp/MetroLab",
+  "relatedProjects": [
+    "cargo-commander",
+    "digital-self"
+  ],
+  "contributions": [
+    [
+      "System design and development",
+      "I use the project to explore how map tools, track geometry, passenger behaviour and operational feedback can coexist in a browser simulation."
+    ]
+  ],
+  "sections": [
+    {
+      "id": "setting",
+      "heading": "A railway inside a changing city",
+      "paragraphs": [
+        "The Hong Kong edition covers the island and Kowloon around Victoria Harbour. It starts with an empty railway in October 1979. The map uses current terrain and streets for placement, while population, employment and travel demand change with the game calendar.",
+        "Official geographic and demographic sources are combined with OpenStreetMap. Grid allocation and passenger demand are model estimates. The map attributions and the project data guide document the respective sources."
+      ],
+      "images": [
+        "metro-city"
+      ],
+      "links": [
+        {
+          "label": "Read the Hong Kong data and licensing guide",
+          "repoPath": "blob/main/docs/HONG-KONG-DATA.md"
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "heading": "Network design and engineering tools",
+      "paragraphs": [
+        "Players draw alignments, construct and edit stations, build interchanges, extend tracks or create loops and branches. Plans show costs and geometry issues before construction. Shared tracks, through running and speed-restricted curves shape how services can use the same physical network."
+      ],
+      "images": [
+        "metro-construction",
+        "metro-turnout"
+      ]
+    },
+    {
+      "id": "operations",
+      "heading": "Passenger flows, operations and time",
+      "paragraphs": [
+        "The simulation connects the built network with train purchases, dispatch intervals and fares. A modelled trip takes account of walking, service and transfer choices. Passenger flows, crowding, journeys and the daily balance feed back into operating decisions.",
+        "Career and Sandbox offer distinct funding constraints. Construction and service affect the budget, and the calendar supports operating reports and time jumps. Modelled city activity changes with history. The published application stores the network in a local save slot."
+      ]
+    },
+    {
+      "id": "roadmap",
+      "heading": "Roadmap and model boundaries",
+      "paragraphs": [
+        "The current engine models engineering geometry, demand, routing, service and finance at the game’s chosen level of detail. Signal blocks, junction conflicts, vertical profiles and transition spirals remain outside that model. Demand calibration and operational fidelity are areas for continued exploration."
+      ],
+      "links": [
+        {
+          "label": "Read the project’s simulation notes",
+          "repoPath": "blob/main/docs/HONG-KONG-HISTORY.md"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "torras",
+  "slug": "torras",
+  "title": "TORRAS Industry Intelligence Automation",
+  "subtitle": "An AI-assisted workflow for recurring industry updates",
+  "collection": "work",
+  "category": "Professional Experience",
+  "filters": [
+    "professional-experience"
+  ],
+  "tags": [
+    "Product Operations",
+    "Workflow Automation",
+    "AI Systems"
+  ],
+  "status": "Internship MVP",
+  "featured": false,
+  "order": 5,
+  "summary": "Product operations work that turned charging-industry news into structured, readable visual briefs.",
+  "coverImage": "torras-cover",
+  "gallery": [],
+  "role": "Internship · Tool evaluation, agent configuration and workflow prototyping",
+  "relatedProjects": [
+    "pawthfinder",
+    "digital-self"
+  ],
+  "legacyPath": "torras.html",
+  "contributions": [
+    [
+      "Set the information brief",
+      "I translated audience preferences into content priorities and evaluated the credibility and usefulness of sources."
+    ],
+    [
+      "Shape consistent outputs",
+      "I compared AI tools, refined the agent’s output format, tested structured uploads to Feishu tables and proposed using a shared agent to stabilise context."
+    ],
+    [
+      "Prototype and coordinate delivery",
+      "I validated a visual production MVP with WorkBuddy and Lovart and reviewed the remaining delivery steps with the efficiency engineering team."
+    ]
+  ],
+  "sections": [
+    {
+      "id": "context",
+      "heading": "Background and product thinking",
+      "paragraphs": [
+        "The team needed to follow charging accessories, competitor launches and regulatory changes. A published exploratory snapshot from seven internal responses helped shape the brief. Preferences favoured visual updates two or three times a week, with emphasis on new products and regulations.",
+        "In the published snapshot, three read updates daily, two on workdays, one occasionally and one almost never. Five preferred wider web search and two preferred fixed sources. These counts describe the scope of the original exploratory snapshot."
+      ]
+    },
+    {
+      "id": "process",
+      "heading": "Workflow and MVP",
+      "paragraphs": [
+        "I tested the workflow in separate steps so each output could be reviewed. A recurring brief used topic sections, explicit coverage dates, short entries and source links. A schematic delivery format grouped the dated visual above a readable item list."
+      ],
+      "flow": [
+        [
+          "Gather and structure",
+          "Generate text from public charging-industry sources and organise the content."
+        ],
+        [
+          "Store the fields",
+          "Validate structured transfer to Feishu tables."
+        ],
+        [
+          "Generate, save and identify",
+          "Create a visual brief using WorkBuddy and Lovart, then save it locally using a record-based filename."
+        ]
+      ],
+      "notice": "The original log records manual sending. Automatic image return and reliable scheduled delivery remained in progress."
+    },
+    {
+      "id": "outcomes",
+      "heading": "Public outputs",
+      "paragraphs": [
+        "The public charging-industry example shows separate panels for the Apple ecosystem and regulations. In the original case, I estimated approximately 60% less preparation time for my own workflow. This is a personal estimate for the scoped work."
+      ],
+      "images": [
+        "torras-cover"
+      ]
+    },
+    {
+      "id": "reflection",
+      "heading": "Reflection",
+      "paragraphs": [
+        "Scheduled tasks could lose earlier constraints. I learned to stabilise reporting, visual production and delivery as distinct steps, then connect them using outputs simple enough to inspect and correct."
+      ]
+    }
+  ]
+}

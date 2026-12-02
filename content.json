@@ -1,52 +1,133 @@
 {
   "name": "Wan Boyang",
-  "email": "",
-  "linkedin": "",
-  "projects": [
+  "github": "https://github.com/Bruce666-ppp",
+  "siteUrl": "https://bruce666-ppp.github.io/Wan/",
+  "description": "Wan Boyang is a postgraduate at the University of Hong Kong working across industrial design, HCI and human–AI interaction.",
+  "bio": "I’m Wan Boyang, a postgraduate student at the University of Hong Kong. With a background in industrial design, I explore human–computer interaction, human–AI interaction and intelligent product experiences through research, design and prototyping.",
+  "education": [
+    [
+      "Current · Master’s studies",
+      "The University of Hong Kong",
+      "Innovative Design and Technology",
+      "Postgraduate study in programming, AI and interaction prototyping. My projects connect physical computing, digital interfaces and ways to test design ideas."
+    ],
+    [
+      "Bachelor’s degree",
+      "Southern University of Science and Technology",
+      "Industrial Design",
+      "Studied user-centred research, form and product experience. Received the university-level Outstanding Graduate recognition."
+    ]
+  ],
+  "skills": [
+    [
+      "Design & prototyping",
+      "Industrial design, product form, CAD concepts, digital interfaces and physical mockups."
+    ],
+    [
+      "Product strategy",
+      "Problem framing, product definition, prioritisation and workflow prototyping."
+    ],
+    [
+      "Research & user studies",
+      "Literature and case-study synthesis, exploratory surveys, design personas and prototype observation."
+    ],
+    [
+      "AI & intelligent systems",
+      "Knowledge-based recommendation flows, explanation interfaces and AI-assisted workflows."
+    ],
+    [
+      "Software prototyping",
+      "Browser-based applications, interactive tests and prototyping with web technologies."
+    ],
+    [
+      "Physical computing",
+      "Arduino-based sensing and actuation, prototyping within multidisciplinary teams."
+    ],
+    [
+      "Interactive simulation",
+      "Learning objectives, game interactions and feedback in systems that model real-world constraints."
+    ]
+  ],
+  "interests": [
+    [
+      "Human–computer interaction",
+      "How can physical and digital feedback make change easier to notice while leaving people in control?",
+      "Physical interaction · Intelligent products"
+    ],
+    [
+      "Human–AI interaction",
+      "How can an AI interface distinguish a rule, a model score and the evidence a person can inspect?",
+      "Explainability · Human agency"
+    ],
+    [
+      "Learning and creativity",
+      "How can a simulation link choices to consequences and give learners room to revise or invent their own challenges?",
+      "AI-supported learning · Design education"
+    ]
+  ],
+  "publications": [
     {
-      "slug": "kneeup",
-      "name": "KneeUp",
-      "category": "Wearable · Interaction experience",
-      "summary": "A wearable knee support and its interaction experience.",
-      "contribution": "TODO: Confirm my responsibilities in the wearable and interaction design work.",
-      "outcome": "TODO: Add verified project outcomes and supporting evidence.",
-      "repository": "https://github.com/KINGKAZMAX/kneeup-aix-origin-2026-vital",
-      "prototype": "",
-      "image": "",
-      "imageAlt": "",
-      "context": "TODO: Describe the intended users, use context and problem addressed.",
-      "process": "TODO: Add the design decisions, iterations and work I personally completed.",
-      "evidence": "TODO: Add approved photos, interaction recordings and evaluation evidence."
-    },
-    {
-      "slug": "polyband",
-      "name": "PolyBand",
-      "category": "Wearable · Product design",
-      "summary": "A wearable product design project.",
-      "contribution": "TODO: Confirm my role, deliverables and individual contribution.",
-      "outcome": "TODO: Add verified outcomes; no performance claims are published yet.",
-      "repository": "",
-      "prototype": "",
-      "image": "",
-      "imageAlt": "",
-      "context": "TODO: Describe the product intent, intended users and design constraints.",
-      "process": "TODO: Add the decisions and iterations I contributed to the product design.",
-      "evidence": "TODO: Add approved product photographs, sketches and evaluation evidence."
-    },
-    {
-      "slug": "torras",
-      "name": "TORRAS",
-      "category": "Internship · Industry intelligence",
-      "summary": "Industry intelligence automation during my internship at TORRAS (图拉斯).",
-      "contribution": "Worked on industry intelligence automation. TODO: Confirm my exact responsibilities and deliverables.",
-      "outcome": "Approximately 60% less time spent on the related work.",
-      "repository": "",
-      "prototype": "",
-      "image": "",
-      "imageAlt": "",
-      "context": "Industry intelligence work during an internship at TORRAS. TODO: Add the approved scope and workflow context.",
-      "process": "TODO: Describe the automation approach and the steps I personally owned, using material approved for public sharing.",
-      "evidence": "TODO: Define the measurement baseline, time period and calculation behind the approximately 60% reduction. Add approved, non-confidential evidence."
+      "title": "A Study on the Mechanism of the Effect of Interpersonal Relationship Quality on Psychological Exhaustion Among College Students",
+      "authors": "Yufeng Huang, Boyang Wan, Baoxun Guo, Wenbin Dang, and Yuxin Qian",
+      "journal": "Scientific Journal of Humanities and Social Sciences",
+      "year": 2025,
+      "issue": "7(8), 172–180",
+      "contribution": "Equal-contribution co-author, listed second.",
+      "summary": "The study uses questionnaires and interviews to examine how family, friendship and romantic relationships relate to psychological exhaustion among university students.",
+      "url": "https://bcpublication.org/index.php/SJOHSS/article/view/8779",
+      "doi": "10.54691/y5wz4756"
     }
-  ]
+  ],
+  "researchProjects": [
+    [
+      "cargo-commander",
+      "Learning through consequences",
+      "How loading choices and replayable feedback make a physics model easier to explore."
+    ],
+    [
+      "pawthfinder",
+      "Reasons a person can inspect",
+      "How showing care constraints alongside a score supports informed decisions."
+    ],
+    [
+      "kneeup",
+      "Feedback around a moving joint",
+      "How a wearable’s physical form and digital feedback can support the same interaction."
+    ],
+    [
+      "calmpa",
+      "Calm physical feedback",
+      "How a peripheral cue makes time visible while leaving the decision to pause with the user."
+    ],
+    [
+      "digital-self",
+      "Personal AI and digital identity",
+      "How provenance and privacy can shape a personal agent’s account of what it knows."
+    ]
+  ],
+  "workFilters": [
+    [
+      "product-design",
+      "Product Design"
+    ],
+    [
+      "hci",
+      "HCI"
+    ],
+    [
+      "ai-systems",
+      "AI Systems"
+    ],
+    [
+      "learning-technology",
+      "Learning Technology"
+    ],
+    [
+      "professional-experience",
+      "Professional Experience"
+    ]
+  ],
+  "portfolio": "assets/Portfolio.pdf",
+  "ogImage": "assets/social-card.png",
+  "portrait": "portrait"
 }

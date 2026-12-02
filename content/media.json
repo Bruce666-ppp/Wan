@@ -1,0 +1,687 @@
+{
+  "portrait": {
+    "src": "assets/media/portrait-1280.webp",
+    "width": 1280,
+    "height": 960,
+    "variants": [
+      {
+        "src": "assets/media/portrait-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/portrait-1280.webp",
+        "width": 1280
+      }
+    ],
+    "alt": "Wan Boyang standing in front of the University of Hong Kong sign",
+    "caption": "Portrait at the University of Hong Kong",
+    "original": "assets/wan-boyang.jpg"
+  },
+  "knee-wear": {
+    "src": "assets/media/knee-wear-1280.webp",
+    "width": 1280,
+    "height": 720,
+    "variants": [
+      {
+        "src": "assets/media/knee-wear-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/knee-wear-1280.webp",
+        "width": 1280
+      }
+    ],
+    "alt": "KneeUp brace render fitted to a lower leg outdoors",
+    "caption": "On-leg product render from the current KneeUp showcase"
+  },
+  "knee-exploded": {
+    "src": "assets/media/knee-exploded-1280.webp",
+    "width": 1280,
+    "height": 720,
+    "variants": [
+      {
+        "src": "assets/media/knee-exploded-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/knee-exploded-1280.webp",
+        "width": 1280
+      }
+    ],
+    "alt": "Exploded KneeUp brace render showing the purple joint, straps and internal components",
+    "caption": "Team product rendering · Current KneeUp showcase"
+  },
+  "knee-bench": {
+    "src": "assets/media/knee-bench-960.webp",
+    "width": 960,
+    "height": 720,
+    "variants": [
+      {
+        "src": "assets/media/knee-bench-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/knee-bench-960.webp",
+        "width": 960
+      }
+    ],
+    "alt": "Two silicone air cells with tubing on a dark work surface",
+    "caption": "Pneumatic air cells during team assembly"
+  },
+  "knee-prototype": {
+    "src": "assets/media/knee-prototype-1280.webp",
+    "width": 1280,
+    "height": 960,
+    "variants": [
+      {
+        "src": "assets/media/knee-prototype-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/knee-prototype-1280.webp",
+        "width": 1280
+      }
+    ],
+    "alt": "Physical knee-brace prototype with integrated air cells and pneumatic tubing",
+    "caption": "Physical integration prototype · Team fabrication"
+  },
+  "knee-architecture": {
+    "src": "assets/media/knee-architecture-1280.webp",
+    "width": 1280,
+    "height": 720,
+    "variants": [
+      {
+        "src": "assets/media/knee-architecture-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/knee-architecture-1280.webp",
+        "width": 1280
+      }
+    ],
+    "layout": "contain",
+    "alt": "KneeUp system diagram showing sensing, interpretation, control logic and planned browser integration",
+    "caption": "System architecture from the public project showcase. See the case text for bench and web scope."
+  },
+  "knee-apps": {
+    "src": "assets/media/knee-apps-1265.webp",
+    "width": 1265,
+    "height": 712,
+    "variants": [
+      {
+        "src": "assets/media/knee-apps-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/knee-apps-1265.webp",
+        "width": 1265
+      }
+    ],
+    "layout": "contain",
+    "alt": "KneeUp patient dashboard showing a daily overview and training interface",
+    "caption": "Patient dashboard preview · Simulated data"
+  },
+  "knee-mobile": {
+    "src": "assets/media/knee-mobile-780.webp",
+    "width": 780,
+    "height": 1689,
+    "variants": [
+      {
+        "src": "assets/media/knee-mobile-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/knee-mobile-780.webp",
+        "width": 780
+      }
+    ],
+    "layout": "portrait",
+    "alt": "KneeUp patient dashboard displayed in a narrow phone viewport",
+    "caption": "Mobile patient view · Simulated data"
+  },
+  "knee-3d": {
+    "src": "assets/media/knee-3d-1280.webp",
+    "width": 1280,
+    "height": 900,
+    "variants": [
+      {
+        "src": "assets/media/knee-3d-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/knee-3d-1280.webp",
+        "width": 1280
+      }
+    ],
+    "layout": "contain",
+    "alt": "Brace CAD model in the KneeUp 3D Interactive Lab",
+    "caption": "Current 3D Interactive Lab · CAD-based view"
+  },
+  "knee-concept": {
+    "src": "assets/media/knee-concept-1024.webp",
+    "width": 1024,
+    "height": 1536,
+    "variants": [
+      {
+        "src": "assets/media/knee-concept-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/knee-concept-1024.webp",
+        "width": 1024
+      }
+    ],
+    "layout": "contain",
+    "alt": "Early concept render of the wearable KneeUp brace",
+    "caption": "Early product concept · Original portfolio",
+    "original": "assets/kneeup-concept.png"
+  },
+  "knee-sketch": {
+    "src": "assets/media/knee-sketch-1163.webp",
+    "width": 1163,
+    "height": 846,
+    "variants": [
+      {
+        "src": "assets/media/knee-sketch-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/knee-sketch-1163.webp",
+        "width": 1163
+      }
+    ],
+    "layout": "contain",
+    "alt": "Concept sketches exploring forms positioned around a bending knee",
+    "caption": "Early form exploration · Original project sketches",
+    "original": "assets/kneeup-sketch.jpg"
+  },
+  "knee-cad": {
+    "src": "assets/media/knee-cad-1280.webp",
+    "width": 1280,
+    "height": 618,
+    "variants": [
+      {
+        "src": "assets/media/knee-cad-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/knee-cad-1280.webp",
+        "width": 1280
+      }
+    ],
+    "layout": "contain",
+    "alt": "Four early CAD views of the KneeUp brace geometry",
+    "caption": "Early CAD views · Original team material",
+    "original": "assets/kneeup-cad.jpg"
+  },
+  "knee-early-interface": {
+    "src": "assets/media/knee-early-interface-1280.webp",
+    "width": 1280,
+    "height": 756,
+    "variants": [
+      {
+        "src": "assets/media/knee-early-interface-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/knee-early-interface-1280.webp",
+        "width": 1280
+      }
+    ],
+    "layout": "contain",
+    "alt": "Early KneeUp interface with a daily plan, records and movement trends",
+    "caption": "Early interaction prototype · Simulated data",
+    "original": "assets/kneeup-interface.png"
+  },
+  "paw-cover": {
+    "src": "assets/media/paw-cover-1280.webp",
+    "width": 1280,
+    "height": 800,
+    "variants": [
+      {
+        "src": "assets/media/paw-cover-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/paw-cover-1280.webp",
+        "width": 1280
+      }
+    ],
+    "layout": "contain",
+    "alt": "Public Pico landing page showing its companion introduction and an orange cat",
+    "caption": "Public Pico entry point · Browser capture"
+  },
+  "paw-desktop": {
+    "src": "assets/media/paw-desktop-1280.webp",
+    "width": 1280,
+    "height": 800,
+    "variants": [
+      {
+        "src": "assets/media/paw-desktop-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/paw-desktop-1280.webp",
+        "width": 1280
+      }
+    ],
+    "layout": "contain",
+    "alt": "Pico companion catalogue with care filters and individual pet profiles",
+    "caption": "Companion catalogue · Browser capture"
+  },
+  "paw-mobile": {
+    "src": "assets/media/paw-mobile-420.webp",
+    "width": 420,
+    "height": 900,
+    "variants": [
+      {
+        "src": "assets/media/paw-mobile-420.webp",
+        "width": 420
+      }
+    ],
+    "layout": "portrait",
+    "alt": "Pico landing page and companion illustration on a narrow phone screen",
+    "caption": "Mobile public entry point · Browser capture"
+  },
+  "cargo-cover": {
+    "src": "assets/media/cargo-cover-1280.webp",
+    "width": 1280,
+    "height": 651,
+    "variants": [
+      {
+        "src": "assets/media/cargo-cover-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/cargo-cover-1280.webp",
+        "width": 1280
+      }
+    ],
+    "alt": "Two actual game scenes showing Harbor Base and the developed Northstar island",
+    "caption": "Game gallery · Harbor Base and Northstar",
+    "layout": "contain"
+  },
+  "cargo-loading": {
+    "src": "assets/media/cargo-loading-1265.webp",
+    "width": 1265,
+    "height": 712,
+    "variants": [
+      {
+        "src": "assets/media/cargo-loading-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/cargo-loading-1265.webp",
+        "width": 1265
+      }
+    ],
+    "layout": "contain",
+    "alt": "Cargo Commander loading hold showing crate positions, centre-of-gravity feedback and safety checks",
+    "caption": "Cargo loading and live safety feedback · In-game capture"
+  },
+  "cargo-flight": {
+    "src": "assets/media/cargo-flight-1265.webp",
+    "width": 1265,
+    "height": 712,
+    "variants": [
+      {
+        "src": "assets/media/cargo-flight-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/cargo-flight-1265.webp",
+        "width": 1265
+      }
+    ],
+    "layout": "contain",
+    "alt": "Cargo Commander’s flight-comparison feedback alongside cargo details",
+    "caption": "Controlled flight comparison · In-game capture"
+  },
+  "cargo-training": {
+    "src": "assets/media/cargo-training-1265.webp",
+    "width": 1265,
+    "height": 712,
+    "variants": [
+      {
+        "src": "assets/media/cargo-training-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/cargo-training-1265.webp",
+        "width": 1265
+      }
+    ],
+    "layout": "contain",
+    "alt": "Guided Cargo Commander training showing the step-by-step loading interface",
+    "caption": "Quick Beginner Training · In-game capture"
+  },
+  "cargo-network": {
+    "src": "assets/media/cargo-network-797.webp",
+    "width": 797,
+    "height": 712,
+    "variants": [
+      {
+        "src": "assets/media/cargo-network-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/cargo-network-797.webp",
+        "width": 797
+      }
+    ],
+    "layout": "contain",
+    "alt": "Cargo Commander’s full network with seven islands and six established routes",
+    "caption": "Completed campaign network · In-game capture"
+  },
+  "calmpa-cover": {
+    "src": "assets/media/calmpa-cover-1280.webp",
+    "width": 1280,
+    "height": 960,
+    "variants": [
+      {
+        "src": "assets/media/calmpa-cover-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/calmpa-cover-1280.webp",
+        "width": 1280
+      }
+    ],
+    "alt": "Working Calmpa prototype with white radial petals and a front proximity sensor on a grey enclosure",
+    "caption": "Working Calmpa prototype · Public project documentation"
+  },
+  "calmpa-form": {
+    "src": "assets/media/calmpa-form-1280.webp",
+    "width": 1280,
+    "height": 767,
+    "variants": [
+      {
+        "src": "assets/media/calmpa-form-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/calmpa-form-1280.webp",
+        "width": 1280
+      }
+    ],
+    "layout": "contain",
+    "alt": "Calmpa’s original sketches from flower form to a hinged radial mechanism",
+    "caption": "Form and mechanism exploration · Calmpa report"
+  },
+  "calmpa-bench": {
+    "src": "assets/media/calmpa-bench-1280.webp",
+    "width": 1280,
+    "height": 960,
+    "variants": [
+      {
+        "src": "assets/media/calmpa-bench-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/calmpa-bench-1280.webp",
+        "width": 1280
+      }
+    ],
+    "alt": "Calmpa workbench showing the radial mechanism, sensor, microcontroller and wiring",
+    "caption": "Prototype assembly and wiring · Calmpa report"
+  },
+  "calmpa-states": {
+    "src": "assets/media/calmpa-states-1280.webp",
+    "width": 1280,
+    "height": 559,
+    "variants": [
+      {
+        "src": "assets/media/calmpa-states-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/calmpa-states-1280.webp",
+        "width": 1280
+      }
+    ],
+    "layout": "contain",
+    "alt": "Three photographs of Calmpa’s physical prototype with open, intermediate and closed petals",
+    "caption": "Petal states photographed in the working prototype"
+  },
+  "torras-cover": {
+    "src": "assets/media/torras-cover-1280.webp",
+    "width": 1280,
+    "height": 719,
+    "variants": [
+      {
+        "src": "assets/media/torras-cover-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/torras-cover-1280.webp",
+        "width": 1280
+      }
+    ],
+    "layout": "contain",
+    "alt": "Charging-industry visual update with dates and two panels for ecosystem news and regulations",
+    "caption": "Previously published TORRAS work sample",
+    "original": "assets/torras-industry-update.png"
+  },
+  "poly-cover": {
+    "src": "assets/media/poly-cover-1280.webp",
+    "width": 1280,
+    "height": 720,
+    "variants": [
+      {
+        "src": "assets/media/poly-cover-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/poly-cover-1280.webp",
+        "width": 1280
+      }
+    ],
+    "layout": "contain",
+    "alt": "PolyBand concept renders of the folding string instrument and a wind module",
+    "caption": "PolyBand system render · Original portfolio",
+    "original": "assets/polyband-system.png"
+  },
+  "poly-body": {
+    "src": "assets/media/poly-body-1024.webp",
+    "width": 1024,
+    "height": 1536,
+    "variants": [
+      {
+        "src": "assets/media/poly-body-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/poly-body-1024.webp",
+        "width": 1024
+      }
+    ],
+    "layout": "portrait",
+    "alt": "PolyBand’s white modular instrument body in a folded configuration",
+    "caption": "Foldable body concept · Original portfolio",
+    "original": "assets/polyband-body.png"
+  },
+  "poly-string": {
+    "src": "assets/media/poly-string-1024.webp",
+    "width": 1024,
+    "height": 1536,
+    "variants": [
+      {
+        "src": "assets/media/poly-string-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/poly-string-1024.webp",
+        "width": 1024
+      }
+    ],
+    "layout": "portrait",
+    "alt": "Unfolded PolyBand string module with a touch surface and chord controls",
+    "caption": "String · Select and strum",
+    "original": "assets/polyband-string.png"
+  },
+  "poly-wind": {
+    "src": "assets/media/poly-wind-1024.webp",
+    "width": 1024,
+    "height": 1536,
+    "variants": [
+      {
+        "src": "assets/media/poly-wind-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/poly-wind-1024.webp",
+        "width": 1024
+      }
+    ],
+    "layout": "portrait",
+    "alt": "PolyBand wind module with colour-coded controls",
+    "caption": "Wind · Press and blow",
+    "original": "assets/polyband-wind.png"
+  },
+  "poly-percussion": {
+    "src": "assets/media/poly-percussion-1024.webp",
+    "width": 1024,
+    "height": 1536,
+    "variants": [
+      {
+        "src": "assets/media/poly-percussion-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/poly-percussion-1024.webp",
+        "width": 1024
+      }
+    ],
+    "layout": "portrait",
+    "alt": "Two PolyBand drumsticks and three spatial locators",
+    "caption": "Percussion · Locate and strike",
+    "original": "assets/polyband-percussion.png"
+  },
+  "poly-concept": {
+    "src": "assets/media/poly-concept-905.webp",
+    "width": 905,
+    "height": 946,
+    "variants": [
+      {
+        "src": "assets/media/poly-concept-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/poly-concept-905.webp",
+        "width": 905
+      }
+    ],
+    "layout": "contain",
+    "alt": "PolyBand design concept illustration",
+    "caption": "Early concept visual · Original portfolio",
+    "original": "assets/polyband-concept.png"
+  },
+  "poly-app": {
+    "src": "assets/media/poly-app-1280.webp",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "src": "assets/media/poly-app-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/poly-app-1280.webp",
+        "width": 1280
+      }
+    ],
+    "layout": "contain",
+    "alt": "PolyBand app concepts for setup, library, guided play and accompaniment",
+    "caption": "Companion app concept · Original portfolio",
+    "original": "assets/polyband-app-concept.png"
+  },
+  "poly-feedback": {
+    "src": "assets/media/poly-feedback-1154.webp",
+    "width": 1154,
+    "height": 698,
+    "variants": [
+      {
+        "src": "assets/media/poly-feedback-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/poly-feedback-1154.webp",
+        "width": 1154
+      }
+    ],
+    "alt": "Teammates trying PolyBand physical mockups together",
+    "caption": "Early team feedback with the physical mockup",
+    "original": "assets/polyband-mockup-feedback.png"
+  },
+  "metro-cover": {
+    "src": "assets/media/metro-cover-1280.webp",
+    "width": 1280,
+    "height": 800,
+    "variants": [
+      {
+        "src": "assets/media/metro-cover-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/metro-cover-1280.webp",
+        "width": 1280
+      }
+    ],
+    "layout": "contain",
+    "alt": "MetroLab map showing a five-stop Hong Kong line and the Wan Chai interchange",
+    "caption": "Hong Kong track and interchange view · In-game capture"
+  },
+  "metro-city": {
+    "src": "assets/media/metro-city-1280.webp",
+    "width": 1280,
+    "height": 800,
+    "variants": [
+      {
+        "src": "assets/media/metro-city-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/metro-city-1280.webp",
+        "width": 1280
+      }
+    ],
+    "alt": "MetroLab overview of Hong Kong Island, Kowloon and Victoria Harbour",
+    "caption": "Hong Kong network setting · In-game capture"
+  },
+  "metro-construction": {
+    "src": "assets/media/metro-construction-1280.webp",
+    "width": 1280,
+    "height": 800,
+    "variants": [
+      {
+        "src": "assets/media/metro-construction-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/metro-construction-1280.webp",
+        "width": 1280
+      }
+    ],
+    "layout": "contain",
+    "alt": "MetroLab construction review with a proposed alignment across Victoria Harbour and its cost",
+    "caption": "Cross-harbour alignment and cost review · In-game capture"
+  },
+  "metro-turnout": {
+    "src": "assets/media/metro-turnout-1280.webp",
+    "width": 1280,
+    "height": 800,
+    "variants": [
+      {
+        "src": "assets/media/metro-turnout-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/metro-turnout-1280.webp",
+        "width": 1280
+      }
+    ],
+    "layout": "contain",
+    "alt": "MetroLab map showing a branch turnout preview and a speed-restricted curve",
+    "caption": "Branch alignment and turnout preview · In-game capture"
+  }
+}

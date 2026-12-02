@@ -1,0 +1,96 @@
+{
+  "id": "polyband",
+  "slug": "polyband",
+  "title": "PolyBand",
+  "subtitle": "A modular product concept for learning and making music",
+  "collection": "work",
+  "category": "Product Design",
+  "filters": [
+    "product-design"
+  ],
+  "tags": [
+    "Industrial Design",
+    "Physical Interaction",
+    "Product Innovation"
+  ],
+  "status": "Concept and mockup",
+  "featured": false,
+  "order": 6,
+  "summary": "A portable smart instrument concept that combines string, wind and percussion with guided play.",
+  "coverImage": "poly-cover",
+  "gallery": [],
+  "role": "Team project · Project lead, user research and product definition",
+  "relatedProjects": [
+    "calmpa",
+    "kneeup",
+    "cargo-commander"
+  ],
+  "legacyPath": "polyband.html",
+  "contributions": [
+    [
+      "Product direction",
+      "I helped translate the team’s research into a portable, modular product direction and led concept definition."
+    ],
+    [
+      "Team collaboration",
+      "I coordinated a multidisciplinary team around a shared musical experience. The project credits include a PolyBand-related design patent on which I am listed as a patentee."
+    ]
+  ],
+  "sections": [
+    {
+      "id": "background",
+      "heading": "Background and research",
+      "paragraphs": [
+        "Our team explored why music-curious beginners struggle to get started. The published portfolio reports 287 valid responses across online research and interviews. Lack of practice time (46%), high instrument prices (40%) and difficulty learning (40%) were the main barriers reported in that sample.",
+        "I helped use these inputs to frame an intuitive hardware concept with approachable digital guidance."
+      ]
+    },
+    {
+      "id": "concept",
+      "heading": "Three physical ways to play",
+      "paragraphs": [
+        "The string module proposes buttons and touch strumming on a foldable body. The wind module uses colour-coded controls with proposed pressure and airflow sensing. Drumsticks and locators define the percussion zone. The renders illustrate an interaction concept."
+      ],
+      "images": [
+        "poly-body",
+        "poly-string",
+        "poly-wind",
+        "poly-percussion",
+        "poly-concept"
+      ]
+    },
+    {
+      "id": "app",
+      "heading": "Companion app",
+      "paragraphs": [
+        "The app concept connects device setup, song choice and guided play. Proposed feedback and mixing tools tie the modules to the same experience."
+      ],
+      "images": [
+        "poly-app"
+      ]
+    },
+    {
+      "id": "mvp",
+      "heading": "MVP scope",
+      "paragraphs": [
+        "The core journey is to connect, choose a song, follow a visual guide and hear the result. Basic accompaniment was a stretch goal. Group play was reserved for after validation of the core experience and connection reliability."
+      ]
+    },
+    {
+      "id": "feedback",
+      "heading": "Mockup feedback and next steps",
+      "paragraphs": [
+        "Teammates tried the physical mockup and simulated collaborative music-making. They found the modular interactions engaging and identified improvements in grip, consistency and feedback. Testing with beginners remains the next step, alongside connection reliability and ergonomics."
+      ],
+      "images": [
+        "poly-feedback"
+      ],
+      "links": [
+        {
+          "label": "View the original portfolio PDF",
+          "asset": "assets/Portfolio.pdf"
+        }
+      ]
+    }
+  ]
+}
