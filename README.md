@@ -1,48 +1,45 @@
-# Wan Boyang — Portfolio
+# Wan Boyang Portfolio
 
-Static English portfolio built with HTML, CSS, vanilla JavaScript and Node.js (20+). No npm dependencies or database. Contact submissions use Formspree.
+Wan. is a static portfolio for Wan Boyang’s projects, research and technical experiments. Node.js 20 or later generates independent HTML pages for GitHub Pages. The site uses vanilla JavaScript and a locally hosted Space Grotesk font.
 
-## Local preview
+## Preview and test
 
-Run these commands from this folder:
+Run these commands from the repository root.
 
 ```sh
+npm ci
 npm run build
 npm run check
-node scripts/serve.mjs 4174
+npm run preview
 ```
 
-Open http://127.0.0.1:4174/. Rebuild after editing source files. Do not edit `dist/` directly.
+Open [the portfolio preview](http://127.0.0.1:4174/Wan/). Rebuild after source changes. The preview URL uses the same /Wan/ prefix as GitHub Pages. The preview server accepts an optional port through npm run preview -- 4175.
 
-## Source map
+Install Playwright’s Chromium once with npx playwright install chromium. Then run npm test to build, check static output and run browser tests. Set WAN_BROWSER_CHANNEL to chrome or msedge to use a local browser installation. The tests cover navigation, filters, legacy routes, responsive layout, image decoding, contact form outcomes and axe accessibility rules. Contact tests intercept the existing Formspree endpoint locally to verify the form without sending a message.
 
-- `scripts/build.mjs`: homepage, shared navigation/footer, page generation.
-- `content.json`: shared content and project data; custom page templates override some legacy fields.
-- `about-case.html`: About / Research.
-- `kneeup-case.html`, `torras-case.html`, `polyband-case.html`: project details.
-- `contact-form.html`, `contact.js`: inline form, validation and asynchronous submission to Formspree. Name optional; email and message required. Hidden subject included in FormData. Success requires a successful service response; failures retain inputs.
-- `styles.css`: responsive site styling.
-- `assets/`: local images, KneeUp promotional MP4 and Portfolio.pdf.
-- `scripts/check.mjs`: page, link, anchor and local asset checks.
-- `dist/`: generated deployable site, excluded from Git and produced by Actions.
+## Source and content
+
+| Path | Responsibility |
+| --- | --- |
+| content.json | Profile, education, research, publication, work filters and site links |
+| content/projects/ | One public JSON record per project |
+| content/media.json | Image paths, alternatives, captions and responsive variants |
+| scripts/pages.mjs | Main pages and case-study sections |
+| scripts/render.mjs | Shared page layout, navigation, images and cards |
+| scripts/build.mjs | Static HTML, canonical routes, public assets and sitemap |
+| styles.css and site.js | Design tokens, responsive styles, keyboard menu and Work filtering |
+| contact-form.html and contact.js | The existing Formspree form, validation and status messages |
+| scripts/check.mjs and tests/ | Static and browser regression checks |
+| assets/ and assets/media/ | Original public portfolio assets and optimised project visuals |
+
+Add a project record to content/projects/. Give it a unique id and slug, a collection of work or lab, a display order, a category, tags, a summary, a role, contributions and sections. A project with an associated cover uses an ID in content/media.json. Set featured to true to include it on Home. Projects appear automatically in their collection and receive an independent case-study page. The Lab status can be Active, In Development, Experimental or Archived. Add public live and source URLs to the project record when verified. Work filter codes come from content.json.
+
+For images, add a descriptive alternative and intrinsic dimensions. Use source-appropriate WebP variants and provide a caption when a visual needs context. A media entry can point to a larger original for inspection. Gallery and section image lists use these media IDs. The build copies page-referenced media and a small allowlist of originally published assets into dist/. Digital Self has a text-based public case study and no bundled project data.
+
+Project media is drawn from the original Wan portfolio, the KneeUp showcase and its documented captures, the PICO-Pet-AI public interface, the Cargo Commander in-game gallery, the Calmpa project archive, and the MetroLab in-game gallery. Photograph and rendering captions describe what is shown. MetroLab map sources and their terms are documented in its data guide. Space Grotesk is bundled with its SIL Open Font License. [KneeUp](https://github.com/Bruce666-ppp/KneeUp) · [PICO-Pet-AI](https://github.com/Bruce666-ppp/PICO-Pet-AI) · [Cargo Commander](https://github.com/Bruce666-ppp/Cargo-Commander) · [Calmpa](https://github.com/Bruce666-ppp/Calmpa) · [MetroLab data and licensing](https://github.com/Bruce666-ppp/MetroLab/blob/main/docs/HONG-KONG-DATA.md)
 
 ## GitHub Pages
 
-Repository: https://github.com/Bruce666-ppp/Wan
-Expected public site: https://bruce666-ppp.github.io/Wan/
+The production workflow builds and publishes dist/ from main. Repository Settings → Pages continues to use GitHub Actions as the source. Pull-request validation runs npm test and uploads a wan-portfolio-preview artifact for review. The preview artifact uses the /Wan/ subpath and can be extracted into dist/ in a checkout before running the local preview server. The canonical route is [the production portfolio](https://bruce666-ppp.github.io/Wan/).
 
-In repository Settings > Pages, choose GitHub Actions as the source. `.github/workflows/pages.yml` builds and checks the site on each push to `main`, then deploys `dist/`. All local URLs are relative to support the `/Wan/` project path. Each detail page is a standalone HTML document and supports direct navigation and refresh.
-
-## Updating
-
-```sh
-npm run build
-npm run check
-git add .
-git commit -m "Update portfolio"
-git push origin main
-```
-
-Wait for the Deploy portfolio to GitHub Pages workflow to succeed. If Pages was enabled after the first push, run the workflow manually in Actions.
-
-Keep secrets, `.env` and `node_modules` outside version control. The public Formspree endpoint is intentionally included; there are no email passwords in the frontend. Form submission requires internet access and the Formspree service.
+The original about.html, contact.html, kneeup.html, torras.html and polyband.html URLs remain available with their new canonical counterparts. The build serves each project from its own HTML file so it can be opened and refreshed directly.
