@@ -1,0 +1,93 @@
+{
+  "id": "calmpa",
+  "slug": "calmpa",
+  "title": "Calmpa",
+  "subtitle": "A calm physical interaction for noticing time at a desk",
+  "collection": "work",
+  "category": "HCI",
+  "filters": [
+    "hci",
+    "product-design"
+  ],
+  "tags": [
+    "Calm Technology",
+    "Physical Interaction",
+    "Design Research"
+  ],
+  "year": 2026,
+  "status": "Functional prototype",
+  "featured": false,
+  "order": 4,
+  "summary": "A working desktop object that represents time spent sitting through the slow movement of petals.",
+  "coverImage": "calmpa-cover",
+  "gallery": [],
+  "role": "Individual project · Research, interaction and physical prototyping",
+  "liveUrl": "https://bruce666-ppp.github.io/Calmpa/",
+  "liveLabel": "Explore Calmpa",
+  "githubUrl": "https://github.com/Bruce666-ppp/Calmpa",
+  "relatedProjects": [
+    "kneeup",
+    "polyband"
+  ],
+  "contributions": [
+    [
+      "Research and design",
+      "I synthesised literature and case studies, defined the intended user and developed the interaction, form and structure."
+    ],
+    [
+      "Prototype and communication",
+      "I integrated the working prototype, documented functional observations and prepared the exhibition materials."
+    ]
+  ],
+  "sections": [
+    {
+      "id": "context",
+      "heading": "Project overview and design context",
+      "paragraphs": [
+        "Focused desk work can make elapsed sitting time hard to notice. Calmpa explores a peripheral physical cue that lets someone notice that time and choose when to step away. A flower gave the interaction a legible form. Its petals close with continued presence and reopen after a break."
+      ]
+    },
+    {
+      "id": "research",
+      "heading": "Research approach",
+      "paragraphs": [
+        "I reviewed sedentary work, body awareness and calm technology and compared case examples. Design personas, stakeholder mapping and concept sketches helped translate the literature into design criteria. The report documents design synthesis and functional observation. A participant study remains future work."
+      ],
+      "images": [
+        "calmpa-form"
+      ]
+    },
+    {
+      "id": "concept",
+      "heading": "Interaction concept and prototype",
+      "paragraphs": [
+        "An ultrasonic sensor estimates presence at the desk. Arduino processes the input and drives a servo-controlled radial mechanism. Petal movement is the primary cue. The standalone site’s interaction simulator illustrates this behaviour. Its timings and geometry are explanatory."
+      ],
+      "images": [
+        "calmpa-bench",
+        "calmpa-states"
+      ]
+    },
+    {
+      "id": "reflection",
+      "heading": "Design reflection",
+      "paragraphs": [
+        "Bench observations established the presence-to-movement loop. Distance, angle and nearby objects affected detection, and the movement needed smoother calibration. A following study would examine noticeability, perceived interruption and how people choose to take breaks over time."
+      ],
+      "links": [
+        {
+          "label": "Read the technical report excerpt",
+          "livePath": "documents/calmpa-technical-excerpt.pdf"
+        },
+        {
+          "label": "View the exhibition sheet",
+          "livePath": "documents/calmpa-exhibition-sheet.pdf"
+        },
+        {
+          "label": "Read the source and evidence notes",
+          "livePath": "documents/project-notes.html"
+        }
+      ]
+    }
+  ]
+}

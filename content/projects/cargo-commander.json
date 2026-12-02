@@ -1,0 +1,102 @@
+{
+  "id": "cargo-commander",
+  "slug": "cargo-commander",
+  "title": "Cargo Commander",
+  "subtitle": "An interactive learning experience for aircraft loading and balance",
+  "collection": "work",
+  "category": "Learning Technology",
+  "filters": [
+    "learning-technology"
+  ],
+  "tags": [
+    "Interactive Simulation",
+    "Game-Based Learning",
+    "Learning Design"
+  ],
+  "status": "Playable release",
+  "featured": true,
+  "order": 3,
+  "summary": "A STEM game where players load aircraft, read real-time balance feedback and test their decisions in flight.",
+  "coverImage": "cargo-cover",
+  "gallery": [],
+  "role": "Independent project · Learning design, game design and development",
+  "liveUrl": "https://bruce666-ppp.github.io/Cargo-Commander/",
+  "liveLabel": "Play the game",
+  "githubUrl": "https://github.com/Bruce666-ppp/Cargo-Commander",
+  "relatedProjects": [
+    "metrolab",
+    "pawthfinder"
+  ],
+  "contributions": [
+    [
+      "Learning and interaction design",
+      "I aligned the learning objectives with loading, inspection, flight and reflection, and designed the progressive tutorial, hints and worked examples."
+    ],
+    [
+      "Independent development",
+      "I implemented the browser game, mission constraints, feedback, flight review, achievements, local saves and mission authoring flow."
+    ]
+  ],
+  "sections": [
+    {
+      "id": "challenge",
+      "heading": "Design challenge and learning objectives",
+      "paragraphs": [
+        "The design challenge was to make centre of gravity (CG) something learners can predict, observe and explain. Players read mass and position, move a load to achieve balance, apply safety and aircraft constraints, then explain the effect of a change or create a challenge of their own."
+      ]
+    },
+    {
+      "id": "gameplay",
+      "heading": "Core gameplay",
+      "paragraphs": [
+        "Players read a delivery brief, place crates in the aircraft and inspect the loaded hold before flight. The safety check combines payload, cargo type, allowed positions and a permitted CG range. Players can verify a safe load in an automatic flight or fly it manually. Practice flights let them experiment and retry apart from campaign progression."
+      ],
+      "images": [
+        "cargo-loading"
+      ]
+    },
+    {
+      "id": "simulation",
+      "heading": "Simulation and real-time feedback",
+      "paragraphs": [
+        "The game calculates CG from the mass-weighted positions of the empty aircraft and loaded crates. Keeping total mass constant while shifting a heavy crate makes the effect of its position visible. An in-range target, clear warnings and a flight review connect the result back to the layout.",
+        "The flight model uses simplified longitudinal behaviour and gusts for education. Its constraints and response are designed to help players reason through cause and effect."
+      ],
+      "images": [
+        "cargo-flight"
+      ]
+    },
+    {
+      "id": "progression",
+      "heading": "Learning progression and achievements",
+      "paragraphs": [
+        "Quick Beginner Training demonstrates place, balance and fly. Six campaign deliveries add restrictions such as closed or powered slots, wind and multiple safe solutions. Timed hints, worked examples and practice give learners ways back into a challenge without losing campaign rewards.",
+        "Achievements follow completion through aviation rank, routes and in-game skill certifications. The DIY Mission Studio asks players to create, solve, explain, test and optionally share a valid original mission."
+      ],
+      "images": [
+        "cargo-training",
+        "cargo-network"
+      ]
+    },
+    {
+      "id": "implementation",
+      "heading": "Technical implementation",
+      "paragraphs": [
+        "React and TypeScript separate the mission constraints, loading calculations and flight rules from the UI. The game uses browser-local persistence for progress and created missions. The Vite build runs from its own GitHub Pages project path."
+      ]
+    },
+    {
+      "id": "testing",
+      "heading": "Testing and iteration",
+      "paragraphs": [
+        "Project tests cover the CG calculation, boundary precision, solvability, input paths and saved progress. Browser playthroughs exposed an early rounding issue near the CG limit and drove a fix so the displayed value and safety checklist agree. The project test report documents technical and functional checks. Learning gains and classroom use remain open evaluation questions."
+      ],
+      "links": [
+        {
+          "label": "Read the gameplay test report",
+          "repoPath": "blob/main/TEST_REPORT.md"
+        }
+      ]
+    }
+  ]
+}

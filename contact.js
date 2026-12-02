@@ -4,12 +4,16 @@ const submit = form.querySelector('[type="submit"]');
 const status = form.querySelector('.form-status');
 let sending = false;
 form.addEventListener('input', () => {
-  if (!sending) status.textContent = '';
+  if (!sending) {
+    status.textContent = '';
+    delete status.dataset.outcome;
+  }
 });
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (sending || !form.reportValidity()) return;
   const body = new FormData(form);
+  const restoreFocus = document.activeElement === submit;
   sending = true;
   fields.disabled = true;
   submit.disabled = true;
@@ -24,11 +28,13 @@ form.addEventListener('submit', async event => {
     });
     if (!response.ok) throw new Error('Submission rejected');
     form.reset();
-    status.textContent = 'Message sent — thank you!';
+    status.dataset.outcome = 'success';
+    status.textContent = 'Message sent. Thank you!';
   } catch (error) {
+    status.dataset.outcome = 'error';
     status.textContent = error.name === 'AbortError'
-      ? 'Delivery could not be confirmed. Your message is still here; please try again.'
-      : 'Unable to send. Please try again — your message has been kept.';
+      ? 'Delivery could not be confirmed. Your message is still here. Please try again.'
+      : 'Unable to send. Your message is still here. Please try again.';
   } finally {
     clearTimeout(timeout);
     sending = false;
@@ -36,5 +42,6 @@ form.addEventListener('submit', async event => {
     submit.disabled = false;
     submit.textContent = 'Send message';
     form.removeAttribute('aria-busy');
+    if (restoreFocus && document.activeElement === document.body) submit.focus();
   }
 });

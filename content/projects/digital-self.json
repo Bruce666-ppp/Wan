@@ -1,0 +1,79 @@
+{
+  "id": "digital-self",
+  "slug": "digital-self",
+  "title": "Digital Self",
+  "subtitle": "Exploring personal AI agents, memory, and digital identity",
+  "collection": "lab",
+  "category": "Personal AI",
+  "tags": [
+    "Personal AI Agents",
+    "Hybrid Retrieval",
+    "Digital Identity"
+  ],
+  "status": "In Development",
+  "featured": true,
+  "order": 2,
+  "summary": "A privacy-first design exploration of personal agents that retrieve evidence and keep the owner in control of their digital identity.",
+  "coverImage": null,
+  "gallery": [],
+  "role": "Personal design and technical exploration",
+  "relatedProjects": [
+    "pawthfinder",
+    "metrolab"
+  ],
+  "contributions": [
+    [
+      "Public project framing",
+      "I’m exploring how a user-approved local knowledge base, retrieval evidence and explicit identity settings might work together in a personal agent."
+    ]
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Project overview",
+      "paragraphs": [
+        "Digital Self asks what a personal AI agent should remember, how it should show the evidence behind a response and how its owner can correct it. This public case describes the design direction and the questions the project is exploring."
+      ]
+    },
+    {
+      "id": "architecture",
+      "heading": "Architecture in exploration",
+      "paragraphs": [
+        "The proposed design keeps a user-approved knowledge base local. Hybrid retrieval pairs semantic similarity with keyword search so exact names and language variations can both be found. Responses would cite the retrieved evidence and surface gaps or uncertainty."
+      ],
+      "flow": [
+        [
+          "Local knowledge base",
+          "Select sources, define what can be indexed and keep a record of where each item came from."
+        ],
+        [
+          "Hybrid retrieval",
+          "Use semantic and keyword retrieval, then check candidates for relevance and source boundaries."
+        ],
+        [
+          "Behavioural calibration",
+          "Keep explicitly chosen tone and behaviour settings separate from factual claims."
+        ],
+        [
+          "Evidence and review",
+          "Show the sources behind an answer and give the owner ways to inspect, revise or remove memory."
+        ]
+      ]
+    },
+    {
+      "id": "privacy",
+      "heading": "Privacy by design",
+      "paragraphs": [
+        "Ownership and consent guide the project. The public case study contains authored descriptions of the exploration. A personal knowledge base, chat history, personality reports, indexes and credentials belong in the owner’s private environment."
+      ],
+      "notice": "Status · In Development. Public documentation describes proposed behaviour and privacy boundaries. A public demo or source release has yet to be verified."
+    },
+    {
+      "id": "research",
+      "heading": "Open questions",
+      "paragraphs": [
+        "When can an agent reasonably use a remembered preference, and when should it ask? Can a person understand which sources influenced an answer, see uncertainty and undo an incorrect assumption? These questions will guide evaluation of retrieval and identity settings."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "pawthfinder",
+  "slug": "pawthfinder",
+  "title": "Pawthfinder",
+  "subtitle": "An explainable AI expert system for pet care",
+  "collection": "work",
+  "category": "AI Systems",
+  "filters": [
+    "ai-systems",
+    "hci"
+  ],
+  "tags": [
+    "Human–AI Interaction",
+    "Expert Systems",
+    "Explainability"
+  ],
+  "status": "Team prototype",
+  "featured": true,
+  "order": 2,
+  "summary": "A pet-care guide that explains recommendations using lifestyle inputs, care requirements and explicit decision rules.",
+  "coverImage": "paw-cover",
+  "gallery": [],
+  "role": "Team project · Product design, system planning and interaction design",
+  "liveUrl": "https://bruce666-ppp.github.io/PICO-Pet-AI/",
+  "liveLabel": "Open Pico public demo",
+  "githubUrl": "https://github.com/Bruce666-ppp/PICO-Pet-AI",
+  "relatedProjects": [
+    "digital-self",
+    "cargo-commander",
+    "kneeup"
+  ],
+  "contributions": [
+    [
+      "Product and system planning",
+      "I helped frame the experience around care readiness and define how profiles, the questionnaire and recommendation states fit together."
+    ],
+    [
+      "Interaction design",
+      "I contributed to the flow between exploring care profiles, comparing options and understanding why a candidate was excluded."
+    ],
+    [
+      "Team collaboration",
+      "I coordinated product and interaction decisions with the team. The knowledge base, model and demo are presented as shared project outputs."
+    ]
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Project overview",
+      "paragraphs": [
+        "Pawthfinder is the portfolio name for the recommendation work available publicly as Pico Pet Lifestyle Guide. It helps prospective carers consider the practical commitments of caring for a pet through a catalogue, comparison flow and lifestyle quiz."
+      ]
+    },
+    {
+      "id": "research",
+      "heading": "Problem, opportunity and user research",
+      "paragraphs": [
+        "People preparing to care for a pet need to weigh practical commitments like time, costs, living space and backup care. The product exploration translated these questions into editable care profiles and a structured quiz. The public documentation describes assumptions and a synthetic evaluation dataset. A representative user study and expert validation remain future research."
+      ]
+    },
+    {
+      "id": "system",
+      "heading": "System architecture",
+      "paragraphs": [
+        "The public Pages entry provides pet profiles, a comparison list and virtual companions. The separately hosted Flask application implements the expert logic, a PyTorch ranking model and session-scoped feedback persistence in SQLite."
+      ],
+      "flow": [
+        [
+          "Describe a lifestyle",
+          "The quiz turns space, time, budget, housing permission and other care inputs into a structured profile."
+        ],
+        [
+          "Apply the knowledge base",
+          "Explicit rules check the profile against each pet type’s care requirements."
+        ],
+        [
+          "Explain the decision",
+          "Eligible types are ranked, excluded types display specific reasons and an optional virtual companion offers another way to continue."
+        ]
+      ],
+      "links": [
+        {
+          "label": "Open the full recommendation app",
+          "url": "https://idat7215-pawthfinder-demo.onrender.com/"
+        }
+      ]
+    },
+    {
+      "id": "reasoning",
+      "heading": "Knowledge and reasoning",
+      "paragraphs": [
+        "The rules filter for eligibility before the model ranks the remaining real pet types. The application shows triggered rules, the inputs behind them and a separate rule baseline. The model’s bundled weights were trained on simulated data with rule-derived labels. The explanation text describes the rules that fired, while the learned score expresses relative compatibility in demo conditions."
+      ],
+      "notice": "The demo supports exploration of care commitments. Pet health, allergy and adoption decisions require qualified guidance. The demo dataset establishes no real-world suitability or clinical efficacy."
+    },
+    {
+      "id": "interaction",
+      "heading": "Interaction design and key features",
+      "paragraphs": [
+        "Catalogue filters, care profiles and a three-item comparison list let visitors examine trade-offs. In the full app, visitors can compare lifestyle scenarios, review the rule rationale or download a report. The virtual companion has a distinct introduction and desktop interaction."
+      ],
+      "images": [
+        "paw-desktop",
+        "paw-mobile"
+      ]
+    },
+    {
+      "id": "reflection",
+      "heading": "Design reflection",
+      "paragraphs": [
+        "A compatibility score can read like advice even when it comes from synthetic examples. I would test whether the interface helps people distinguish hard exclusions, the scope of the knowledge base and the limits of the ranking. I would also evaluate the virtual fallback as a separate experience."
+      ]
+    }
+  ]
+}
