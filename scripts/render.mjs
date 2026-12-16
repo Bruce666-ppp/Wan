@@ -78,6 +78,10 @@ export function createRenderer({ site, media, basePath, assets }) {
     return `<ul class="tags" aria-label="Project topics">${list.map(tag => `<li>${esc(tag)}</li>`).join('')}</ul>`;
   }
 
+  function metrics(list) {
+    return list?.length ? `<dl class="impact-metrics">${list.map(([value, label]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>` : '';
+  }
+
   function projectActions(project, location = 'hero') {
     return [
       project.liveUrl && external(project.liveUrl, project.liveLabel ?? 'Open project', location === 'hero' ? 'button button--primary' : 'text-link'),
@@ -99,6 +103,7 @@ export function createRenderer({ site, media, basePath, assets }) {
         <h3>${link(route, project.title, 'title-link')}</h3>
         <p>${esc(project.summary)}</p>
         <p class="project-card__contribution">${esc(project.cardContribution)}</p>
+        ${metrics(project.metrics)}
         ${tags(project.tags)}
         <div class="actions card-actions">${caseLink}${projectActions(project, 'card')}</div>
       </div>
@@ -179,7 +184,7 @@ export function createRenderer({ site, media, basePath, assets }) {
   }
 
   const coverCaption = project => media[project.coverImage]?.caption;
-  return { asset, cover, coverCaption, external, figure, image, link, local, page, projectActions, projectCard, status, tags };
+  return { asset, cover, coverCaption, external, figure, image, link, local, metrics, page, projectActions, projectCard, status, tags };
 }
 
 export const paragraphs = (values = []) => values.map(text => `<p>${esc(text)}</p>`).join('\n');

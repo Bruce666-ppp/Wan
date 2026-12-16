@@ -19,7 +19,7 @@
   "order": 3,
   "summary": "A playable STEM simulation where learners arrange aircraft cargo, read live balance feedback and test their loading decisions in flight.",
   "role": "Learning design, simulation and software development",
-  "cardContribution": "I built the browser game, including the balance model, flight feedback and a studio for creating missions.",
+  "cardContribution": "I built the balance model, flight feedback, six-mission campaign and a studio for creating missions.",
   "coverImage": "cargo-cover",
   "gallery": [],
   "liveUrl": "https://bruce666-ppp.github.io/Cargo-Commander/",

@@ -107,7 +107,8 @@ ${pageIntro('Research', 'I explore how people understand and shape their experie
     <div>${site.publications.map(paper => `<article class="publication">
       <p class="label">${esc(paper.journal)} · ${paper.year} · ${esc(paper.issue)}</p><h3>${esc(paper.title)}</h3>
       <p>${esc(paper.authors)}</p><p class="publication-contribution">${esc(paper.contribution)}</p><p>${esc(paper.summary)}</p>
-      <div class="actions">${r.external(paper.url, 'Read publication', button)}${r.external('https://doi.org/' + paper.doi, 'DOI ' + paper.doi)}</div>
+      ${r.metrics(paper.metrics)}
+      <div class="actions">${r.external(paper.url, 'Read publication', button)}${paper.methodsUrl ? r.external(paper.methodsUrl, 'Sample methods (PDF)') : ''}${r.external('https://doi.org/' + paper.doi, 'DOI ' + paper.doi)}</div>
     </article>`).join('')}</div>
   </section>
   <section class="content-section editorial-split" id="ongoing">
@@ -151,7 +152,7 @@ ${callout(r, 'Research collaboration', 'Compare questions and methods.', 'I welc
   <section class="content-section editorial-split" aria-labelledby="achievements-title">
     <div><h2 id="achievements-title">Recognition</h2></div>
     <div class="award-stack">
-      <article><p class="label">2026 · Team award</p><h3>AIX Origin Hackathon · Third Place</h3><p>For ${r.link(projectPath(knee), 'KneeUp')}. I contributed the I-shaped motion structure concept and produced the team film.</p></article>
+      <article><p class="label">2026 · Early-stage team award</p><h3>AIX Origin Hackathon · Third Place</h3><p>The ${r.link(projectPath(knee), 'KneeUp')} team earned this award for its initial concept. I developed the I-shaped motion structure and produced the team film.</p></article>
       <article><p class="label">Research recognition</p><h3>Challenge Cup · University-level First Prize</h3><p>For ${r.link('research/#publications', 'research on interpersonal relationships and psychological exhaustion')}. I am an equal-contribution co-author of the related paper.</p></article>
       <article><p class="label">Design patent</p><h3>PolyBand · Design patent holder</h3><p>I am listed as a patentee on a design patent related to ${r.link(projectPath(byId.get('polyband')), 'PolyBand')}. I led the project’s concept direction and team collaboration.</p></article>
     </div>
@@ -248,7 +249,9 @@ export function createCase({ site, renderer: r, project, collection, byId }) {
         <div class="project-card__meta"><p class="label">${esc(project.category)} · ${esc(project.projectType)}</p>${r.status(project)}</div>
         <h1>${esc(project.title)}</h1><p class="lead">${esc(project.subtitle)}</p>
         <div class="case-hero__aside">
-          <p>${esc(project.summary)}</p><p class="case-role"><strong>My role</strong> ${esc(project.role)}</p>
+          <p>${esc(project.summary)}</p>
+          ${r.metrics(project.metrics)}
+          <p class="case-role"><strong>My role</strong> ${esc(project.role)}</p>
         </div>
         ${openingFilm ? '' : caseActions}
       </div>

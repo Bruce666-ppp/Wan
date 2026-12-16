@@ -126,6 +126,27 @@ test('featured links, all case cards, external URLs and deep refresh', async ({ 
   await expect(page.getByRole('navigation', { name: 'Project navigation' }).locator('a[rel="next"]')).toHaveAttribute('href', base + 'work/calmpa/');
 });
 
+test('quantified impact shows internship results and keeps observed and simulated data distinct', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(base);
+  const torras = page.locator('#selected-work [data-project="torras"]');
+  const pico = page.locator('#selected-work [data-project="pico"]');
+  await expect(torras.locator('.impact-metrics dt')).toHaveText(['Reduction in manual processing time', 'Intelligence columns launched']);
+  await expect(torras.locator('.impact-metrics dd')).toHaveText(['≈60%', '3']);
+  await expect(pico.locator('.impact-metrics dt')).toHaveText(['Valid questionnaire responses', 'Simulated profiles']);
+  await expect(pico.locator('.impact-metrics dd')).toHaveText(['156', '6,000']);
+  await torras.getByRole('link', { name: 'Read the case study' }).click();
+  await expect(page.locator('.case-hero .impact-metrics dd')).toHaveText(['≈60%', '3']);
+  await expect(page.locator('#outcomes')).toContainText('reduced manual processing time by approximately 60%');
+  await expect(page.locator('#outcomes')).toContainText('The team launched three intelligence columns.');
+  await expect(page.locator('#outcomes')).toContainText('Final sending remained manual.');
+  await page.goto(base + 'work/pico/');
+  await expect(page.locator('.case-hero .impact-metrics dd')).toHaveText(['156', '6,000']);
+  await expect(page.locator('#research')).toContainText('156 valid responses through an exploratory questionnaire');
+  await expect(page.locator('#research')).toContainText('generate 6,000 simulated profiles');
+  await expect(page.locator('#research').getByRole('link', { name: 'Read the survey and simulation data notes' })).toHaveAttribute('href', destinations.pico[2] + '/blob/main/docs/DATA_PROVENANCE.md');
+});
+
 test('KneeUp prioritises the film, personal contributions and prototype boundaries', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const errors = browserErrors(page);
@@ -145,6 +166,8 @@ test('KneeUp prioritises the film, personal contributions and prototype boundari
   await expect(page.locator('#at-a-glance')).toContainText('separate digital prototype');
   await expect(page.locator('#contribution h3')).toHaveText(['Work I completed individually', 'Collaborative contributions']);
   await expect(page.locator('#contribution')).toContainText('55-second project film');
+  await expect(page.locator('#structure')).toContainText('Early hackathon concept');
+  await expect(page.locator('#structure')).toContainText('Third Place at the 2026 AIX Origin Hackathon');
   await expect(page.locator('#system')).toContainText('bench');
   await expect(page.locator('#interface')).toContainText('simulated');
   await expect(page.getByRole('link', { name: 'Try the simulated training demo' })).toHaveAttribute('href', destinations.kneeup[1] + 'demo.html#demo');
@@ -176,8 +199,14 @@ test('research evidence, publication details and optional CV links', async ({ pa
   const paper = page.locator('#publications');
   await expect(paper).toContainText('Yufeng Huang, Boyang Wan, Baoxun Guo, Wenbin Dang, and Yuxin Qian');
   await expect(paper).toContainText('Equal-contribution co-author, listed second.');
+  await expect(paper.locator('.impact-metrics dt')).toHaveText('Valid questionnaires in the romantic attachment analysis');
+  await expect(paper.locator('.impact-metrics dd')).toHaveText('197');
+  await expect(paper.getByRole('link', { name: 'Sample methods (PDF)' })).toHaveAttribute('href', 'https://bcpublication.org/index.php/SJOHSS/article/download/8779/8722/11549#page=6');
   await expect(paper.getByRole('link', { name: 'DOI 10.54691/y5wz4756' })).toHaveAttribute('href', 'https://doi.org/10.54691/y5wz4756');
   await page.goto(base + 'about/');
+  await expect(page.locator('.award-stack')).toContainText('Early-stage team award');
+  await expect(page.locator('.award-stack')).toContainText('AIX Origin Hackathon · Third Place');
+  await expect(page.locator('.award-stack')).toContainText('PolyBand · Design patent holder');
   await expect(page.locator('main').getByRole('link', { name: 'Download portfolio PDF' })).toHaveAttribute('href', base + 'assets/Portfolio.pdf');
   for (const route of ['about/', '']) {
     await page.goto(base + route);

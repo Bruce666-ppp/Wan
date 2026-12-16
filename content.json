@@ -57,6 +57,10 @@
       "issue": "7(8), 172–180",
       "contribution": "Equal-contribution co-author, listed second.",
       "summary": "The study uses questionnaires and interviews to examine how family, friendship and romantic relationships relate to psychological exhaustion among university students.",
+      "metrics": [
+        ["197", "Valid questionnaires in the romantic attachment analysis"]
+      ],
+      "methodsUrl": "https://bcpublication.org/index.php/SJOHSS/article/download/8779/8722/11549#page=6",
       "url": "https://bcpublication.org/index.php/SJOHSS/article/view/8779",
       "doi": "10.54691/y5wz4756"
     }

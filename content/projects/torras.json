@@ -17,9 +17,13 @@
   "status": "Internship MVP",
   "featured": true,
   "order": 5,
-  "summary": "An internship workflow prototype that turns charging-industry updates into structured visual briefs for internal readers.",
+  "summary": "An AI-powered workflow that turns charging-industry updates into structured visual briefs for internal readers.",
   "role": "Tool evaluation, agent configuration and workflow prototyping",
   "cardContribution": "I tested AI tools, structured the brief in Feishu and prototyped its visual production.",
+  "metrics": [
+    ["≈60%", "Reduction in manual processing time"],
+    ["3", "Intelligence columns launched"]
+  ],
   "coverImage": "torras-cover",
   "gallery": [],
   "relatedProjects": [
@@ -73,9 +77,10 @@
     },
     {
       "id": "outcomes",
-      "heading": "Verified output and delivery limits",
+      "heading": "Results and delivery scope",
       "paragraphs": [
-        "The published visual example separates Apple ecosystem news from regulatory updates. The MVP established a repeatable preparation process from structured notes to a saved visual. Final sending still required a manual step."
+        "The AI-powered industry intelligence workflow I prototyped reduced manual processing time by approximately 60%. The team launched three intelligence columns.",
+        "The published visual example separates Apple ecosystem news from regulatory updates. The workflow made preparation repeatable from structured notes to a saved visual. Final sending remained manual."
       ],
       "images": [
         "torras-cover"

@@ -21,6 +21,10 @@
   "summary": "Pico helps prospective carers assess companion suitability using lifestyle inputs, care requirements and transparent decision rules.",
   "role": "Product definition, system planning and interaction design",
   "cardContribution": "I helped define the quiz, comparison flow and how the system explains a recommendation or an exclusion.",
+  "metrics": [
+    ["156", "Valid questionnaire responses"],
+    ["6,000", "Simulated profiles"]
+  ],
   "coverImage": "paw-cover",
   "gallery": [],
   "liveUrl": "https://bruce666-ppp.github.io/PICO-Pet-AI/",
@@ -57,7 +61,13 @@
       "id": "research",
       "heading": "Research inputs and limits",
       "paragraphs": [
-        "The team translated everyday care constraints into editable profiles and a structured quiz. The public repository documents an exploratory questionnaire and evaluation of the ranking against rule-derived synthetic targets. Representative user research and expert validation remain future work."
+        "The team collected 156 valid responses through an exploratory questionnaire. We used patterns in those responses to generate 6,000 simulated profiles and tested the ranking against targets derived from the expert rules. Representative user research and expert validation remain future work."
+      ],
+      "links": [
+        {
+          "label": "Read the survey and simulation data notes",
+          "repoPath": "blob/main/docs/DATA_PROVENANCE.md"
+        }
       ]
     },
     {
