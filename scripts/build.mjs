@@ -27,6 +27,7 @@ for (const project of projects) {
   const id = `${project.collection}/${project.slug}`;
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.slug) || slugs.has(id)
     || !project.title || !project.summary || !project.subtitle || !project.role || !project.tags?.length
+    || !project.projectType || !project.cardContribution
     || !Number.isInteger(project.order) || !project.sections?.length || !project.contributions?.length
     || !['work', 'lab'].includes(project.collection) || byId.size !== projects.length) {
     throw new Error(`Incomplete or duplicate project: ${id}`);
@@ -41,9 +42,13 @@ for (const project of projects) {
   }
 }
 
+if (site.cv && (!/\.pdf$/i.test(site.cv) || site.cv.toLowerCase() === site.portfolio.toLowerCase())) {
+  throw new Error('The CV must be a separate public PDF.');
+}
+
 const assets = new Set([
   'assets/fonts/space-grotesk-OFL.txt',
-  'assets/wan-boyang.jpg', 'assets/wan-logo.png',
+  'assets/wan-boyang.jpg', 'assets/wan-logo.png', 'assets/social-card.png',
 ]);
 const renderer = createRenderer({ site, media, basePath, assets });
 const pages = [

@@ -1,12 +1,14 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { readFile } from 'node:fs/promises';
 
 const base = '/Wan/';
+const { cv } = JSON.parse(await readFile(new URL('../content.json', import.meta.url), 'utf8'));
 const destinations = {
   kneeup: ['KneeUp', 'https://bruce666-ppp.github.io/KneeUp/', 'https://github.com/Bruce666-ppp/KneeUp'],
-  pawthfinder: ['Pawthfinder', 'https://bruce666-ppp.github.io/PICO-Pet-AI/', 'https://github.com/Bruce666-ppp/PICO-Pet-AI'],
-  'cargo-commander': ['Cargo Commander', 'https://bruce666-ppp.github.io/Cargo-Commander/', 'https://github.com/Bruce666-ppp/Cargo-Commander'],
   calmpa: ['Calmpa', 'https://bruce666-ppp.github.io/Calmpa/', 'https://github.com/Bruce666-ppp/Calmpa'],
+  'cargo-commander': ['Cargo Commander', 'https://bruce666-ppp.github.io/Cargo-Commander/', 'https://github.com/Bruce666-ppp/Cargo-Commander'],
+  pico: ['Pico', 'https://bruce666-ppp.github.io/PICO-Pet-AI/', 'https://github.com/Bruce666-ppp/PICO-Pet-AI'],
   torras: ['TORRAS Industry Intelligence Automation'],
   polyband: ['PolyBand'],
   metrolab: ['MetroLab', 'https://bruce666-ppp.github.io/MetroLab/', 'https://github.com/Bruce666-ppp/MetroLab'],
@@ -42,15 +44,19 @@ test('homepage identity, portrait and actions fit above the desktop fold', async
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto(base);
   await page.evaluate(() => document.fonts.ready);
-  const hero = page.getByRole('region', { name: "Hi, I'm Wan Boyang." });
+  const hero = page.getByRole('region', { name: 'Designing interactions. Bridging hardware and software.' });
   await expect(hero.getByRole('heading', { level: 1 })).toBeInViewport({ ratio: 1 });
-  await expect(hero.getByText('Postgraduate Student at The University of Hong Kong')).toBeInViewport({ ratio: 1 });
+  await expect(hero.getByText('Design × Engineering × AI')).toBeInViewport({ ratio: 1 });
+  await expect(hero.getByText(/I’m Wan Boyang, an MSc Engineering student at The University of Hong Kong/)).toBeInViewport({ ratio: 1 });
   const portrait = hero.getByRole('img', { name: 'Wan Boyang in front of the University of Hong Kong sign on campus' });
   await expect(portrait).toBeInViewport({ ratio: 1 });
   await expect(portrait).toHaveAttribute('srcset', /home-portrait-600\.webp.*home-portrait-1080\.webp/);
   await expect(page.locator('.about-preview img')).toHaveCount(0);
   await expect(page.getByRole('heading', { level: 2, name: 'From industrial design to intelligent interaction.' })).toBeVisible();
-  await expect(page.locator('.research-preview dt')).toHaveCount(5);
+  await expect(page.locator('.research-preview dt')).toHaveCount(3);
+  const capabilities = page.getByRole('region', { name: 'Capabilities and project evidence' });
+  await expect(capabilities.locator('dt')).toHaveText(['Hardware & Physical Computing', 'Software & Intelligent Systems', 'Human-Centred Design & Research']);
+  await expect(capabilities.getByRole('link', { name: 'Cargo Commander' })).toHaveAttribute('href', base + 'work/cargo-commander/');
   for (const [name, route] of [['Explore My Work', 'work/'], ['Research & Interests', 'research/'], ['About Me', 'about/']]) {
     const action = hero.getByRole('link', { name, exact: true });
     await expect(action).toBeInViewport({ ratio: 1 });
@@ -70,15 +76,19 @@ test('featured links, all case cards, external URLs and deep refresh', async ({ 
   await page.goto(base);
   const featuredKnee = page.locator('#selected-work [data-project="kneeup"]');
   await expect(featuredKnee.locator('img')).toHaveAttribute('src', /knee-exploded/);
-  for (const [section, slug] of [['work', 'kneeup'], ['work', 'pawthfinder'], ['work', 'cargo-commander'], ['lab', 'metrolab'], ['lab', 'digital-self']]) {
+  await expect(page.locator('#selected-work h3')).toHaveText(['KneeUp', 'Calmpa', 'Cargo Commander', 'Pico', 'TORRAS Industry Intelligence Automation', 'PolyBand']);
+  await expect(featuredKnee.getByText(/Team project/)).toBeVisible();
+  for (const slug of ['calmpa', 'cargo-commander']) await expect(page.locator(`[data-project="${slug}"]`).getByText(/Individual project/)).toBeVisible();
+  for (const route of projectRoutes) {
+    const [section, slug] = route.split('/');
     const [, official, repository] = destinations[slug];
     const card = page.locator(`[data-project="${slug}"]`);
+    await expect(card.locator('.project-card__contribution')).not.toBeEmpty();
     await expect(card.getByRole('link', { name: 'Read the case study', exact: true })).toHaveAttribute('href', `${base}${section}/${slug}/`);
     if (official) {
       await expect(card.locator('.card-actions a').nth(1)).toHaveAttribute('href', official);
       await expect(card.getByRole('link', { name: 'GitHub', exact: true })).toHaveAttribute('href', repository);
     } else {
-      await expect(card.getByText('In Development', { exact: true })).toBeVisible();
       await expect(card.locator('.card-actions a')).toHaveCount(1);
     }
   }
@@ -95,10 +105,14 @@ test('featured links, all case cards, external URLs and deep refresh', async ({ 
     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();
     await expect(mainNav.getByRole('link', { name: section === 'work' ? 'Work' : 'Lab', exact: true })).toHaveAttribute('aria-current', 'location');
     if (official) {
-      await expect(page.locator('.case-hero__aside a').first()).toHaveAttribute('href', official);
-      await expect(page.locator('.case-hero__aside').getByRole('link', { name: 'View source on GitHub' })).toHaveAttribute('href', repository);
+      await expect(page.locator('.case-hero__actions a').first()).toHaveAttribute('href', official);
+      await expect(page.locator('.case-hero__actions').getByRole('link', { name: 'View source on GitHub' })).toHaveAttribute('href', repository);
     }
     await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toBeVisible();
+    await expect(page.locator('.case-sections > section').first()).toHaveAttribute('id', 'contribution');
+    const contribution = page.locator('#contribution');
+    await expect(contribution.getByRole('heading', { level: 2, name: 'My contributions' })).toBeVisible();
+    await expect(contribution.locator('dl > div').first()).not.toBeEmpty();
     await expect(page.getByRole('heading', { name: 'Related projects' })).toBeVisible();
     expect((await page.reload()).status()).toBe(200);
     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();
@@ -106,10 +120,71 @@ test('featured links, all case cards, external URLs and deep refresh', async ({ 
 
   await page.goto(base + 'lab/digital-self/');
   await expect(page.getByText('In Development', { exact: true }).first()).toBeVisible();
-  await expect(page.locator('.case-hero__aside a')).toHaveAttribute('href', '#architecture');
+  await expect(page.getByRole('link', { name: 'Explore the architecture' })).toHaveAttribute('href', '#architecture');
   await page.goto(base + 'work/kneeup/');
   await expect(page.locator('a[href*="kingkazmax" i]')).toHaveCount(0);
-  await expect(page.getByRole('navigation', { name: 'Project navigation' }).locator('a[rel="next"]')).toHaveAttribute('href', base + 'work/pawthfinder/');
+  await expect(page.getByRole('navigation', { name: 'Project navigation' }).locator('a[rel="next"]')).toHaveAttribute('href', base + 'work/calmpa/');
+});
+
+test('KneeUp prioritises the film, personal contributions and prototype boundaries', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const errors = browserErrors(page);
+  await page.goto(base + 'work/kneeup/');
+  const film = page.locator('.case-hero #film video');
+  await expect(film).toBeInViewport({ ratio: 0.8 });
+  await expect(film).toHaveAttribute('preload', 'none');
+  await expect(film).toHaveAttribute('controls', '');
+  await expect(film).toHaveAttribute('playsinline', '');
+  await expect(film).not.toHaveAttribute('autoplay', '');
+  await expect(page.getByRole('link', { name: 'Open video file' })).toHaveAttribute('href', base + 'assets/kneeup-promo.mp4');
+  const description = page.locator('.film-description');
+  await description.locator('summary').click();
+  await expect(description).toHaveAttribute('open', '');
+  await expect(description.locator('p')).toContainText('Arduino UNO');
+  await expect(page.locator('#at-a-glance dt')).toHaveText(['Project type', 'My role', 'Hardware', 'Software', 'Key deliverables', 'Prototype status']);
+  await expect(page.locator('#at-a-glance')).toContainText('separate digital prototype');
+  await expect(page.locator('#contribution h3')).toHaveText(['Work I completed individually', 'Collaborative contributions']);
+  await expect(page.locator('#contribution')).toContainText('55-second project film');
+  await expect(page.locator('#system')).toContainText('bench');
+  await expect(page.locator('#interface')).toContainText('simulated');
+  await expect(page.getByRole('link', { name: 'Try the simulated training demo' })).toHaveAttribute('href', destinations.kneeup[1] + 'demo.html#demo');
+  expect(await film.evaluate(element => element.paused)).toBe(true);
+  await film.evaluate(async element => {
+    element.muted = true;
+    await element.play();
+  });
+  await expect.poll(() => film.evaluate(element => element.currentTime)).toBeGreaterThan(0);
+  const duration = await film.evaluate(element => {
+    element.pause();
+    return element.duration;
+  });
+  expect(duration).toBeGreaterThan(53);
+  expect(duration).toBeLessThan(57);
+  expect(errors).toEqual([]);
+});
+
+test('research evidence, publication details and optional CV links', async ({ page }) => {
+  await page.goto(base + 'research/');
+  const directions = page.locator('#interests article');
+  await expect(directions.locator('h3')).toHaveText([
+    'Physical Computing & Intelligent Interactive Systems', 'Human–AI Interaction', 'Interactive Learning & Simulation',
+  ]);
+  await expect(directions.nth(0).getByRole('link')).toHaveText(['KneeUp', 'Calmpa']);
+  await expect(directions.nth(1).getByRole('link')).toHaveText(['Pico', 'Digital Self']);
+  await expect(directions.nth(2).getByRole('link')).toHaveText(['Cargo Commander']);
+  await expect(directions.getByRole('link', { name: 'Pico' })).toHaveAttribute('href', base + 'work/pico/');
+  const paper = page.locator('#publications');
+  await expect(paper).toContainText('Yufeng Huang, Boyang Wan, Baoxun Guo, Wenbin Dang, and Yuxin Qian');
+  await expect(paper).toContainText('Equal-contribution co-author, listed second.');
+  await expect(paper.getByRole('link', { name: 'DOI 10.54691/y5wz4756' })).toHaveAttribute('href', 'https://doi.org/10.54691/y5wz4756');
+  await page.goto(base + 'about/');
+  await expect(page.locator('main').getByRole('link', { name: 'Download portfolio PDF' })).toHaveAttribute('href', base + 'assets/Portfolio.pdf');
+  for (const route of ['about/', '']) {
+    await page.goto(base + route);
+    const download = page.getByRole('link', { name: 'Download CV' });
+    if (cv) await expect(download).toHaveAttribute('href', base + cv);
+    else await expect(download).toHaveCount(0);
+  }
 });
 
 test('Work filters persist through refresh, direct URL and history', async ({ page }) => {
@@ -197,11 +272,18 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
 }
 
 test('legacy URLs, custom nested 404, PDF and partial video download', async ({ page, request }) => {
-  for (const [legacy, canonical] of [['kneeup.html', 'work/kneeup/'], ['polyband.html', 'work/polyband/'], ['torras.html', 'work/torras/'], ['about.html', 'about/'], ['contact.html', 'contact/']]) {
+  for (const [legacy, canonical] of [['kneeup.html', 'work/kneeup/'], ['polyband.html', 'work/polyband/'], ['torras.html', 'work/torras/'], ['about.html', 'about/'], ['contact.html', 'contact/'], ['work/pawthfinder/', 'work/pico/']]) {
     expect((await page.goto(base + legacy)).status()).toBe(200);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://bruce666-ppp.github.io/Wan/' + canonical);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
   }
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pico');
+  await expect(page).toHaveTitle('Pico — Wan Boyang');
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Pico — Wan Boyang');
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^Pico helps/);
+  const sitemap = await (await request.get(base + 'sitemap.xml')).text();
+  expect(sitemap).toContain('https://bruce666-ppp.github.io/Wan/work/pico/');
+  expect(sitemap).not.toContain('work/pawthfinder/');
   expect((await page.goto(base + 'work/missing/another/')).status()).toBe(404);
   await expect(page.getByRole('heading', { name: 'Page not found.' })).toBeVisible();
   await page.getByRole('link', { name: 'Return home' }).click();

@@ -5,6 +5,7 @@
   "subtitle": "A railway planning and operations simulation set in Hong Kong",
   "collection": "lab",
   "category": "Transport Simulation",
+  "projectType": "Individual project",
   "tags": [
     "GIS",
     "Railway Network Design",
@@ -13,10 +14,11 @@
   "status": "Active",
   "featured": true,
   "order": 1,
-  "summary": "A browser-based rail planning game where construction and service decisions meet the geography and demand of Hong Kong.",
+  "summary": "A playable railway planning and operations simulation that connects construction, service decisions and passenger demand on a Hong Kong map.",
+  "role": "Simulation design and interactive development",
+  "cardContribution": "I develop the map-based tools that connect railway construction, passenger demand and service decisions.",
   "coverImage": "metro-cover",
   "gallery": [],
-  "role": "Personal development project · Simulation and interaction",
   "liveUrl": "https://bruce666-ppp.github.io/MetroLab/",
   "liveLabel": "Play MetroLab",
   "githubUrl": "https://github.com/Bruce666-ppp/MetroLab",
@@ -27,7 +29,7 @@
   "contributions": [
     [
       "System design and development",
-      "I use the project to explore how map tools, track geometry, passenger behaviour and operational feedback can coexist in a browser simulation."
+      "I develop the browser simulation, with an emphasis on how map tools, track geometry, passenger behaviour and operations feedback work together."
     ]
   ],
   "sections": [

@@ -5,6 +5,7 @@
   "subtitle": "An interactive learning experience for aircraft loading and balance",
   "collection": "work",
   "category": "Learning Technology",
+  "projectType": "Individual project",
   "filters": [
     "learning-technology"
   ],
@@ -16,10 +17,11 @@
   "status": "Playable release",
   "featured": true,
   "order": 3,
-  "summary": "A STEM game where players load aircraft, read real-time balance feedback and test their decisions in flight.",
+  "summary": "A playable STEM simulation where learners arrange aircraft cargo, read live balance feedback and test their loading decisions in flight.",
+  "role": "Learning design, simulation and software development",
+  "cardContribution": "I built the browser game, including the balance model, flight feedback and a studio for creating missions.",
   "coverImage": "cargo-cover",
   "gallery": [],
-  "role": "Independent project · Learning design, game design and development",
   "liveUrl": "https://bruce666-ppp.github.io/Cargo-Commander/",
   "liveLabel": "Play the game",
   "githubUrl": "https://github.com/Bruce666-ppp/Cargo-Commander",
@@ -34,7 +36,7 @@
     ],
     [
       "Independent development",
-      "I implemented the browser game, mission constraints, feedback, flight review, achievements, local saves and mission authoring flow."
+      "I implemented the game in React and TypeScript, including the centre-of-gravity calculation, inspection rules, flight simulation, local saves and mission authoring."
     ]
   ],
   "sections": [
@@ -87,7 +89,7 @@
     },
     {
       "id": "testing",
-      "heading": "Testing and iteration",
+      "heading": "Technical checks and learning questions",
       "paragraphs": [
         "Project tests cover the CG calculation, boundary precision, solvability, input paths and saved progress. Browser playthroughs exposed an early rounding issue near the CG limit and drove a fix so the displayed value and safety checklist agree. The project test report documents technical and functional checks. Learning gains and classroom use remain open evaluation questions."
       ],

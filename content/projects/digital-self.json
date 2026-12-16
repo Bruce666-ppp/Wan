@@ -5,6 +5,7 @@
   "subtitle": "Exploring personal AI agents, memory, and digital identity",
   "collection": "lab",
   "category": "Personal AI",
+  "projectType": "Individual exploration",
   "tags": [
     "Personal AI Agents",
     "Hybrid Retrieval",
@@ -13,10 +14,11 @@
   "status": "In Development",
   "featured": true,
   "order": 2,
-  "summary": "A privacy-first design exploration of personal agents that retrieve evidence and keep the owner in control of their digital identity.",
+  "summary": "A personal AI exploration of how people could manage an agent’s memory and inspect the sources it uses to represent them.",
+  "role": "Research framing and system design",
+  "cardContribution": "I’m defining how a personal agent could show its sources and let the owner inspect and correct its memory.",
   "coverImage": null,
   "gallery": [],
-  "role": "Personal design and technical exploration",
   "relatedProjects": [
     "pawthfinder",
     "metrolab"
@@ -24,15 +26,15 @@
   "contributions": [
     [
       "Public project framing",
-      "I’m exploring how a user-approved local knowledge base, retrieval evidence and explicit identity settings might work together in a personal agent."
+      "I framed the retrieval approach around sources the owner chooses, visible provenance and separate settings for tone and behaviour."
     ]
   ],
   "sections": [
     {
       "id": "overview",
-      "heading": "Project overview",
+      "heading": "Memory and identity",
       "paragraphs": [
-        "Digital Self asks what a personal AI agent should remember, how it should show the evidence behind a response and how its owner can correct it. This public case describes the design direction and the questions the project is exploring."
+        "A personal agent can present earlier information as though it is still current. Digital Self explores when it should draw on memory, when it should ask, and how the owner could correct what it uses."
       ]
     },
     {

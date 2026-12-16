@@ -81,27 +81,26 @@ export function createRenderer({ site, media, basePath, assets }) {
   function projectActions(project, location = 'hero') {
     return [
       project.liveUrl && external(project.liveUrl, project.liveLabel ?? 'Open project', location === 'hero' ? 'button button--primary' : 'text-link'),
-      project.githubUrl && location !== 'card' && external(project.githubUrl, location === 'preview' ? 'GitHub' : 'View source on GitHub', location === 'hero' ? 'button button--secondary' : 'text-link'),
+      project.githubUrl && external(project.githubUrl, location === 'card' ? 'GitHub' : 'View source on GitHub', location === 'hero' ? 'button button--secondary' : 'text-link'),
     ].filter(Boolean).join('');
   }
 
-  function projectCard(project, { featured = false, preview = false, imageId } = {}) {
+  function projectCard(project, { featured = false, imageId } = {}) {
     const route = projectPath(project);
     const classes = featured ? 'project-card project-card--feature' : 'project-card';
     const filters = project.filters?.join(' ') ?? '';
     const coverLink = `<a class="project-card__image image-link" href="${local(route)}" aria-label="Read the ${esc(project.title)} case study">${cover(project, { id: imageId, decorative: true, sizes: featured ? featureSizes : workCardSizes })}</a>`;
     const caption = imageId && media[imageId]?.caption;
-    const links = featured || preview
-      ? `<div class="actions card-actions">${link(route, 'Read the case study', featured ? 'button button--secondary' : 'text-link')}${projectActions(project, 'preview')}</div>`
-      : project.liveUrl ? `<div class="card-live">${projectActions(project, 'card')}</div>` : '';
+    const caseLink = link(route, 'Read the case study', featured ? 'button button--primary' : 'text-link');
     return `<article class="${classes}" data-project="${esc(project.slug)}" data-filters="${esc(filters)}">
       ${caption ? `<figure class="project-card__figure">${coverLink}<figcaption>${esc(caption)}</figcaption></figure>` : coverLink}
       <div class="project-card__body">
-        <div class="project-card__meta"><p class="label">${esc(project.category)}${project.year ? ` <span class="meta-divider">·</span> <time datetime="${project.year}">${project.year}</time>` : ''}</p>${status(project)}</div>
+        <div class="project-card__meta"><p class="label">${esc(project.category)} <span class="meta-divider">·</span> ${esc(project.projectType)}</p>${status(project)}</div>
         <h3>${link(route, project.title, 'title-link')}</h3>
         <p>${esc(project.summary)}</p>
+        <p class="project-card__contribution">${esc(project.cardContribution)}</p>
         ${tags(project.tags)}
-        ${links}
+        <div class="actions card-actions">${caseLink}${projectActions(project, 'card')}</div>
       </div>
     </article>`;
   }
@@ -120,7 +119,7 @@ export function createRenderer({ site, media, basePath, assets }) {
   function footer() {
     return `<footer class="site-footer"><div class="shell">
       <div class="footer-content">
-        <div class="footer-identity">${brand()}<p>${esc(site.name)}<br>Design · Technology · Research</p></div>
+        <div class="footer-identity">${brand()}<p>${esc(site.name)}<br>${esc(site.tagline)}</p></div>
         <nav aria-label="Footer navigation"><ul>${navItems.slice(1).map(([route, label]) => `<li>${link(route, label, 'footer-link')}</li>`).join('')}</ul></nav>
         <div class="footer-links">${external(site.github, 'GitHub', 'footer-link')}<a class="footer-link" href="${asset(site.portfolio)}" download>Portfolio PDF</a></div>
       </div>
@@ -130,11 +129,11 @@ export function createRenderer({ site, media, basePath, assets }) {
 
   function page({ title, description, route, active = route, body, imageId, inSection = false, noIndex = false, pageClass = '' }) {
     const canonical = esc(new URL(route, primaryUrl).href);
-    const social = imageId ? media[imageId] : null;
-    const socialSource = social?.src ?? site.ogImage;
-    asset(socialSource);
-    const og = esc(new URL(socialSource, primaryUrl).href);
-    const socialAlt = esc(social?.alt ?? 'Wan Boyang. Design, technology and research.');
+    const socialId = imageId ?? site.ogImage;
+    const social = media[socialId];
+    if (!social?.alt) throw new Error(`Missing social image or alt text: ${socialId}`);
+    asset(social.src);
+    const og = esc(new URL(social.src, primaryUrl).href);
     const completeTitle = esc(title);
     return `<!doctype html>
 <html lang="en">
@@ -150,7 +149,9 @@ export function createRenderer({ site, media, basePath, assets }) {
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${og}">
-  <meta property="og:image:alt" content="${socialAlt}">
+  <meta property="og:image:alt" content="${esc(social.alt)}">
+  <meta property="og:image:width" content="${social.width}">
+  <meta property="og:image:height" content="${social.height}">
   <meta name="twitter:card" content="summary_large_image">
   <title>${completeTitle}</title>
   <link rel="canonical" href="${canonical}">

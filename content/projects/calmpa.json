@@ -2,9 +2,10 @@
   "id": "calmpa",
   "slug": "calmpa",
   "title": "Calmpa",
-  "subtitle": "A calm physical interaction for noticing time at a desk",
+  "subtitle": "A working physical prototype for calmer breaks",
   "collection": "work",
   "category": "HCI",
+  "projectType": "Individual project",
   "filters": [
     "hci",
     "product-design"
@@ -16,12 +17,13 @@
   ],
   "year": 2026,
   "status": "Functional prototype",
-  "featured": false,
-  "order": 4,
-  "summary": "A working desktop object that represents time spent sitting through the slow movement of petals.",
+  "featured": true,
+  "order": 2,
+  "summary": "Calmpa makes long stretches of desk work visible. It detects continued presence, gradually closes its petals and opens them again when the person steps away.",
+  "role": "Research, interaction design and hardware prototyping",
+  "cardContribution": "I built the petal mechanism and integrated ultrasonic sensing, Arduino control and servo actuation.",
   "coverImage": "calmpa-cover",
   "gallery": [],
-  "role": "Individual project · Research, interaction and physical prototyping",
   "liveUrl": "https://bruce666-ppp.github.io/Calmpa/",
   "liveLabel": "Explore Calmpa",
   "githubUrl": "https://github.com/Bruce666-ppp/Calmpa",
@@ -32,19 +34,23 @@
   "contributions": [
     [
       "Research and design",
-      "I synthesised literature and case studies, defined the intended user and developed the interaction, form and structure."
+      "I synthesised literature and case studies, developed personas and mapped the interaction from sensing desk presence to a gradual, peripheral cue."
     ],
     [
-      "Prototype and communication",
-      "I integrated the working prototype, documented functional observations and prepared the exhibition materials."
+      "Hardware development",
+      "I designed the enclosure and hinged radial form, integrated ultrasonic sensing with Arduino and servo motion, and built the working desktop prototype."
+    ],
+    [
+      "Functional observations",
+      "I varied detection distance, angle and motion speed, documented the device behaviour and prepared the exhibition materials."
     ]
   ],
   "sections": [
     {
       "id": "context",
-      "heading": "Project overview and design context",
+      "heading": "Design context",
       "paragraphs": [
-        "Focused desk work can make elapsed sitting time hard to notice. Calmpa explores a peripheral physical cue that lets someone notice that time and choose when to step away. A flower gave the interaction a legible form. Its petals close with continued presence and reopen after a break."
+        "Focused desk work can make elapsed sitting time hard to notice. I explored how something at the edge of vision could make time visible while leaving the decision to pause with the person. That led to a form inspired by a flower rather than a timer or notification."
       ]
     },
     {
@@ -59,18 +65,25 @@
     },
     {
       "id": "concept",
-      "heading": "Interaction concept and prototype",
+      "heading": "Sensing, control and actuation",
       "paragraphs": [
-        "An ultrasonic sensor estimates presence at the desk. Arduino processes the input and drives a servo-controlled radial mechanism. Petal movement is the primary cue. The standalone site’s interaction simulator illustrates this behaviour. Its timings and geometry are explanatory."
+        "A front-facing ultrasonic sensor estimates desk presence. Arduino uses that input to track continued presence and control the servo-driven hinged petals. Leaving the desk resets the duration and reopens the petals."
       ],
       "images": [
         "calmpa-bench",
         "calmpa-states"
+      ],
+      "notice": "The web simulation illustrates the physical behaviour with illustrative timing and geometry. The photos document the working device.",
+      "links": [
+        {
+          "label": "Try the web interaction simulation",
+          "livePath": "#experience"
+        }
       ]
     },
     {
       "id": "reflection",
-      "heading": "Design reflection",
+      "heading": "Functional observations and future evaluation",
       "paragraphs": [
         "Bench observations established the presence-to-movement loop. Distance, angle and nearby objects affected detection, and the movement needed smoother calibration. A following study would examine noticeability, perceived interruption and how people choose to take breaks over time."
       ],

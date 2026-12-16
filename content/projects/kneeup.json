@@ -2,9 +2,10 @@
   "id": "kneeup",
   "slug": "kneeup",
   "title": "KneeUp",
-  "subtitle": "A sensing and pneumatic knee support prototype",
+  "subtitle": "A pneumatic knee brace and digital training prototype",
   "collection": "work",
   "category": "Product Design",
+  "projectType": "Team project",
   "filters": [
     "product-design",
     "hci"
@@ -18,12 +19,13 @@
   "status": "Team prototype",
   "featured": true,
   "order": 1,
-  "summary": "A wearable knee support combining a physical pneumatic prototype with interactive app and 3D experiences.",
+  "summary": "KneeUp explores how a wearable can cue and support everyday knee movement. The team tested sensing and pneumatic actuation on a bench and built a separate interactive app and 3D showcase.",
+  "role": "Product strategy, interaction design and prototyping",
+  "cardContribution": "I developed the I-shaped motion concept, produced the 55-second film and helped map the digital training experience.",
   "coverImage": "knee-wear",
   "gallery": [
     "knee-exploded"
   ],
-  "role": "Team project · Product strategy, interaction design and prototyping",
   "liveUrl": "https://bruce666-ppp.github.io/KneeUp/",
   "liveLabel": "Open live showcase",
   "githubUrl": "https://github.com/Bruce666-ppp/KneeUp",
@@ -36,76 +38,83 @@
   "contributions": [
     [
       "Market and user research",
-      "I contributed to the design research and helped translate movement scenarios into product requirements."
+      "I contributed to exploratory research and helped translate everyday movement scenarios into requirements for the brace and training experience."
     ],
     [
-      "Product strategy and interaction",
-      "I helped shape intended use and developed the I-shaped motion concept around the knee."
+      "Product strategy and interaction design",
+      "I helped define the intended use and how the fit, movement cues and session feedback should support it."
     ],
     [
-      "Software prototyping and system design",
-      "I contributed to mapping the interactions across the wearable, training feedback and the digital experience."
+      "Digital experience and software prototyping",
+      "I helped map the training flow and how the app could represent activity and feedback from the wearable."
     ],
     [
       "Project coordination and documentation",
-      "I helped coordinate integration and produced the 55-second promotional film that documents our team’s concept and prototype."
+      "I helped coordinate and document design decisions across the physical and digital work."
     ]
   ],
   "sections": [
     {
       "id": "problem",
-      "heading": "Design context and user needs",
+      "heading": "Human interaction and design context",
       "paragraphs": [
-        "The team began by exploring prolonged sitting and the need for approachable ways to resume movement. The later KneeUp showcase focuses on older adults who are independently mobile and want to maintain everyday walking and recreational activity.",
-        "Our design research framed two connected challenges. The brace had to work around a bending joint, and the associated interface had to make an activity session understandable. The original team material records this as exploratory research and concept development."
+        "The early team explored approachable ways to resume movement after long periods of sitting. The later showcase focuses on independently mobile older adults who want to keep walking and doing recreational activities.",
+        "We worked from two design questions: how can a brace fit around a joint in motion, and how can feedback help someone make sense of a training session? These questions shaped choices about fit, movement cues and the information shown in the app."
       ]
     },
     {
       "id": "structure",
       "heading": "Form, movement and iteration",
       "paragraphs": [
-        "I developed an I-shaped motion concept as part of the team’s form exploration. Sketches and four-view CAD made the geometry and wearing relationship easier to compare. The team then integrated silicone air cells and pneumatic tubing into a physical brace."
+        "The design progressed from sketches and four-view CAD to a physical brace. The team cast silicone air cells and fitted the pneumatic tubing around the knee, exploring the relationship between form, movement and component placement."
       ],
       "images": [
         "knee-sketch",
         "knee-cad",
+        "knee-wear",
         "knee-concept",
         "knee-prototype"
       ],
       "flow": [
         [
-          "Early concept",
-          "Sketches, motion structure and the initial team showcase. The early KneeUp team received Third Place at the 2026 AIX Origin Hackathon."
+          "Early hackathon concept",
+          "The team developed the initial motion concept and presentation and received Third Place at the 2026 AIX Origin Hackathon."
         ],
         [
-          "Physical integration",
-          "CAD, air-channel moulds, cast silicone air cells and a powered bench prototype."
+          "Later mechatronics project",
+          "The later course project documented the moulds, cast air cells and powered bench prototype. The early team award belongs to the hackathon stage."
         ],
         [
-          "Current showcase",
-          "An English public project site brings the training flow, web apps, presentation and CAD-based interactive lab together."
+          "Public showcase",
+          "The English showcase assembles the training flow, interactive apps, presentation and CAD-based 3D Lab."
         ]
       ]
     },
     {
       "id": "system",
-      "heading": "System architecture",
+      "heading": "Physical system and bench evidence",
       "paragraphs": [
-        "The documented bench chain acquires a surface EMG signal, amplifies and filters it, then checks a threshold on an Arduino UNO. A relay, pump and three-way valve drive air into the cells. The team demonstrated this hardware chain on the bench.",
-        "The public software uses simulated sEMG, pressure and knee-angle streams to demonstrate feedback and assist-level states. Browser-based pose estimation is a separate camera input. Live Arduino-to-web integration and the experimental BLE and Serial paths still require validation with the physical prototype."
+        "Surface EMG measures muscle activity. In the documented bench setup, amplification and filtering feed the signal to an Arduino UNO threshold check. A relay then drives the pump and three-way valve to inflate the brace’s air cells.",
+        "The team demonstrated that chain on the bench. The architecture figure distinguishes the tested chain from the planned connection to digital feedback."
       ],
       "images": [
         "knee-bench",
         "knee-architecture"
       ],
-      "notice": "Prototype evidence covers bench operation and interaction demonstrations. Clinical benefit, real-time end-to-end hardware integration and AI-controlled actuation have yet to be established."
+      "notice": "The public software runs independently of the bench setup. Live Arduino-to-web integration, AI-controlled actuation and clinical benefit remain unverified.",
+      "links": [
+        {
+          "label": "Watch the technical submission (bench footage)",
+          "livePath": "assets/video/kneeup-submission-3min-en.mp4"
+        }
+      ]
     },
     {
       "id": "interface",
-      "heading": "Digital interaction and 3D lab",
+      "heading": "Digital system and 3D Lab",
       "paragraphs": [
-        "The app showcase brings together a patient view, coach view, assist-level panel, body map and training experience. A session view uses daily plans and movement trends to make the intended feedback loop easier to follow.",
-        "The 3D Interactive Lab uses the team’s CAD model to show the product and wearing relationship. It also offers schematic internal and heat-map views. The gallery captions distinguish the current showcase from the early interface."
+        "The app prototype uses patient, coach and assist-level views, a body map and training exercises to show how someone could interpret a session. Its sEMG, pressure and angle streams are simulated. The browser pose demo offers a separate camera input.",
+        "The 3D Lab uses the team’s CAD to show the brace and how it is worn. Internal and heat-map views are schematic. The images distinguish the live showcase from the earlier interface work."
       ],
       "images": [
         "knee-apps",
@@ -121,6 +130,10 @@
         {
           "label": "Explore the app showcase",
           "livePath": "apps.html"
+        },
+        {
+          "label": "Try the simulated training demo",
+          "livePath": "demo.html#demo"
         }
       ]
     },
@@ -128,16 +141,46 @@
       "id": "film",
       "heading": "Project film",
       "paragraphs": [
-        "I made the 55-second film to explain how the wearable concept moves from sketches and product form to prototype footage."
+        "Product renders introduce the concept, followed by footage of the team’s sensor and air-cell bench setup."
+      ],
+      "description": [
+        "The film begins with sports imagery, a rendering of the brace and an illustration of the knee. It then shows a surface muscle sensor on a person’s leg, wiring to an Arduino UNO and the pump setup. A close-up shows a silicone air cell inflating in the bench demonstration. The final shot returns to the KneeUp mark."
       ],
       "video": "knee"
     },
     {
       "id": "next-steps",
-      "heading": "Future research",
+      "heading": "Research potential",
       "paragraphs": [
-        "I would start by measuring fit, range of motion, cue comprehension and perceived control in representative walking tasks. A separate engineering track would characterise actuation and sensing, then verify a live data path before testing the integrated interaction."
+        "How could a wearable combine pneumatic movement and visual cues so users can tell what the system is doing and remain in control? I would compare cue comprehension, perceived control and comfort during representative walking tasks.",
+        "How reliably can sensed movement drive an appropriate response? A separate engineering study would measure the sensing and actuation loop, verify live hardware–software integration and then test the combined experience."
       ]
     }
-  ]
+  ],
+  "glance": [
+    [
+      "Hardware",
+      "A wearable brace, surface EMG sensing, Arduino control and pneumatic silicone air cells."
+    ],
+    [
+      "Software",
+      "Training and feedback interfaces, simulated sensor streams, a browser pose option and a CAD-based 3D Lab."
+    ],
+    [
+      "Key deliverables",
+      "Physical prototype, English interactive showcase, and a 55-second project film."
+    ]
+  ],
+  "prototypeScope": "Bench-tested actuation and a separate digital prototype. Live hardware-to-web integration and clinical effects remain untested.",
+  "individualContributions": [
+    [
+      "I-shaped motion structure concept",
+      "I developed the I-shaped geometry to explore how the structure could sit around a bending knee. The early sketch and four-view CAD show this design direction."
+    ],
+    [
+      "55-second project film",
+      "I produced the short film to introduce the design intent, show the wearing relationship and bring together footage of the team prototype."
+    ]
+  ],
+  "teamDeliverables": "The brace, electronics, pneumatic integration, web app and 3D Lab were team outputs."
 }

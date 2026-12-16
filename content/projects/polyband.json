@@ -5,6 +5,7 @@
   "subtitle": "A modular product concept for learning and making music",
   "collection": "work",
   "category": "Product Design",
+  "projectType": "Team project",
   "filters": [
     "product-design"
   ],
@@ -14,12 +15,13 @@
     "Product Innovation"
   ],
   "status": "Concept and mockup",
-  "featured": false,
+  "featured": true,
   "order": 6,
-  "summary": "A portable smart instrument concept that combines string, wind and percussion with guided play.",
+  "summary": "A modular instrument concept combining string, wind and percussion modules with a companion interface for guided play.",
+  "role": "Project lead, user research and product definition",
+  "cardContribution": "I led the modular product direction and coordinated how three instrument concepts fit into a shared guided-play experience.",
   "coverImage": "poly-cover",
   "gallery": [],
-  "role": "Team project · Project lead, user research and product definition",
   "relatedProjects": [
     "calmpa",
     "kneeup",
@@ -71,16 +73,16 @@
     },
     {
       "id": "mvp",
-      "heading": "MVP scope",
+      "heading": "Proposed prototype scope",
       "paragraphs": [
-        "The core journey is to connect, choose a song, follow a visual guide and hear the result. Basic accompaniment was a stretch goal. Group play was reserved for after validation of the core experience and connection reliability."
+        "The proposed core journey was to connect a module, choose a song, follow a visual guide and hear the result. Group play depended on future validation of the core experience and connection reliability."
       ]
     },
     {
       "id": "feedback",
-      "heading": "Mockup feedback and next steps",
+      "heading": "Physical mockup and next steps",
       "paragraphs": [
-        "Teammates tried the physical mockup and simulated collaborative music-making. They found the modular interactions engaging and identified improvements in grip, consistency and feedback. Testing with beginners remains the next step, alongside connection reliability and ergonomics."
+        "The team used a physical mockup to explore grip, handling and simulated collaborative play. This informed changes to grip, consistency and feedback. Testing with beginners, implementing the proposed sensors and verifying a playable connection with the app remain future work."
       ],
       "images": [
         "poly-feedback"

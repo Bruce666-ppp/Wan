@@ -5,6 +5,7 @@
   "subtitle": "An AI-assisted workflow for recurring industry updates",
   "collection": "work",
   "category": "Professional Experience",
+  "projectType": "Internship project",
   "filters": [
     "professional-experience"
   ],
@@ -14,12 +15,13 @@
     "AI Systems"
   ],
   "status": "Internship MVP",
-  "featured": false,
+  "featured": true,
   "order": 5,
-  "summary": "Product operations work that turned charging-industry news into structured, readable visual briefs.",
+  "summary": "An internship workflow prototype that turns charging-industry updates into structured visual briefs for internal readers.",
+  "role": "Tool evaluation, agent configuration and workflow prototyping",
+  "cardContribution": "I tested AI tools, structured the brief in Feishu and prototyped its visual production.",
   "coverImage": "torras-cover",
   "gallery": [],
-  "role": "Internship · Tool evaluation, agent configuration and workflow prototyping",
   "relatedProjects": [
     "pawthfinder",
     "digital-self"
@@ -67,18 +69,18 @@
           "Generate, save and identify",
           "Create a visual brief using WorkBuddy and Lovart, then save it locally using a record-based filename."
         ]
-      ],
-      "notice": "The original log records manual sending. Automatic image return and reliable scheduled delivery remained in progress."
+      ]
     },
     {
       "id": "outcomes",
-      "heading": "Public outputs",
+      "heading": "Verified output and delivery limits",
       "paragraphs": [
-        "The public charging-industry example shows separate panels for the Apple ecosystem and regulations. In the original case, I estimated approximately 60% less preparation time for my own workflow. This is a personal estimate for the scoped work."
+        "The published visual example separates Apple ecosystem news from regulatory updates. The MVP established a repeatable preparation process from structured notes to a saved visual. Final sending still required a manual step."
       ],
       "images": [
         "torras-cover"
-      ]
+      ],
+      "notice": "Automatic image return and reliable scheduled delivery remained in development."
     },
     {
       "id": "reflection",

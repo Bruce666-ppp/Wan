@@ -2,7 +2,7 @@ import { esc, paragraphs, projectPath, sectionHeading } from './render.mjs';
 
 const button = 'button button--secondary';
 const primary = 'button button--primary';
-const collaborationCopy = 'I’m interested in research collaboration, assistantships and product teams exploring interaction, learning or intelligent systems.';
+const collaborationCopy = 'I’m open to research collaboration and technical work in human–computer interaction, physical computing and intelligent interactive systems.';
 
 function listRows(items, className = 'list-rows') {
   return `<dl class="${className}">${items.map(([title, detail]) => `<div><dt>${esc(title)}</dt><dd>${esc(detail)}</dd></div>`).join('')}</dl>`;
@@ -23,44 +23,51 @@ export function createPages({ site, renderer: r, work, lab, byId, contactForm })
   const knee = byId.get('kneeup');
   const selected = work.filter(project => project.featured && project !== knee);
   const homePortrait = 'home-portrait';
+  const downloadCv = site.cv ? `<a class="${button}" href="${r.asset(site.cv)}" download>Download CV</a>` : '';
+  const linkToProject = id => {
+    const project = byId.get(id);
+    return r.link(projectPath(project), project.title);
+  };
 
   const homeBody = `
 <section class="shell home-hero" aria-labelledby="home-title">
   <div class="home-hero__copy">
-    <p class="label hero-kicker">Design <span>×</span> Technology <span>×</span> Research</p>
-    <h1 id="home-title">Hi, I'm <span class="hero-name">${esc(site.name)}.</span></h1>
-    <p class="hero-statement">Designing interactions. <span>Building intelligent systems.</span></p>
-    <p class="hero-education">Postgraduate Student at The University of Hong Kong</p>
-    <p class="hero-fields">Industrial Design <span>·</span> HCI <span>·</span> Human–AI Interaction</p>
-    <p class="home-bio">${esc(site.bio)}</p>
-    <div class="actions">${r.link('work/', 'Explore My Work', primary)}${r.link('research/', 'Research & Interests', button)}${r.link('about/', 'About Me', 'text-link hero-about')}</div>
+    <p class="label hero-kicker">${esc(site.tagline)}</p>
+    <h1 id="home-title">Designing interactions. <span>Bridging hardware and software.</span></h1>
+    <p class="home-bio">I’m <strong>${esc(site.name)}</strong>, an MSc Engineering student at ${esc(site.education[0][1])} with a background in industrial design. ${esc(site.bio)}</p>
+    <div class="actions">${r.link('work/', 'Explore My Work', primary)}${r.link('research/', 'Research & Interests', button)}${r.link('about/', 'About Me', 'text-link hero-about')}${downloadCv}</div>
   </div>
   <figure class="hero-portrait image-frame">
     ${r.image(homePortrait, { eager: true, sizes: '(max-width: 53rem) min(90vw, 640px), (max-width: 85rem) 36vw, 490px' })}
     <figcaption>The University of Hong Kong · Hong Kong SAR</figcaption>
   </figure>
 </section>
-<section class="section shell selected-work" aria-labelledby="work-title" id="selected-work">
-  ${sectionHeading('', 'Selected Work', 'work-title', r.link('work/', 'View all work'))}
-  ${r.projectCard(knee, { featured: true, imageId: 'knee-exploded' })}
-  <div class="project-grid">${selected.map(project => r.projectCard(project, { preview: true })).join('')}</div>
+<section class="shell capabilities" aria-label="Capabilities and project evidence">
+  <dl>${site.capabilities.map(([title, detail, ids]) => `<div>
+    <dt>${esc(title)}</dt><dd>${esc(detail)}<ul aria-label="Related projects">${ids.map(id => `<li>${linkToProject(id)}</li>`).join('')}</ul></dd>
+  </div>`).join('')}</dl>
 </section>
-<section class="research-preview band" aria-labelledby="research-preview">
+<section class="section shell selected-work" aria-labelledby="work-title" id="selected-work">
+  ${sectionHeading('', 'Selected Projects', 'work-title', r.link('work/', 'View all work'))}
+  ${r.projectCard(knee, { featured: true, imageId: 'knee-exploded' })}
+  <div class="project-grid">${selected.map(project => r.projectCard(project)).join('')}</div>
+</section>
+<section class="research-preview band" aria-labelledby="research-preview" id="research-interests">
   <div class="shell research-preview__inner">
-    <div><h2 id="research-preview">Research &amp; Interests</h2><p>I’m interested in how feedback shapes what people can understand, create, and control across physical and intelligent systems.</p>${r.link('research/', 'Explore research', button)}</div>
-    <dl>${site.interests.map(([title, question]) => `<div><dt>${esc(title)}</dt><dd>${esc(question)}</dd></div>`).join('')}</dl>
+    <div><h2 id="research-preview">Research &amp; Interests</h2><p>I ask how people interpret feedback, make decisions and stay in control.</p>${r.link('research/', 'Explore research', button)}</div>
+    <dl>${site.researchDirections.map(({ title, question }) => `<div><dt>${esc(title)}</dt><dd>${esc(question)}</dd></div>`).join('')}</dl>
   </div>
 </section>
 <section class="shell section" aria-labelledby="lab-preview">
   ${sectionHeading('', 'Lab & Experiments', 'lab-preview', r.link('lab/', 'Explore the Lab'))}
   <p class="section-intro">Personal experiments with interactive systems, simulation and emerging technologies.</p>
-  <div class="project-grid">${lab.filter(project => project.featured).map(project => r.projectCard(project, { preview: true })).join('')}</div>
+  <div class="project-grid">${lab.filter(project => project.featured).map(project => r.projectCard(project)).join('')}</div>
 </section>
 <section class="section shell about-preview" aria-labelledby="about-preview">
   <div><p class="label">About Me</p><h2 id="about-preview">From industrial design to intelligent interaction.</h2></div>
   <div class="prose">
-    <p>I began with industrial design and the question of how a product’s form tells someone what to do. At The University of Hong Kong, I’m exploring how that question changes when an interface can sense, adapt, or offer a recommendation.</p>
-    <p>I work across digital interfaces, AI systems, and prototypes that connect hardware and software. I’m drawn to collaborations where a research question can become an interaction people can try and respond to.</p>
+    <p>I studied industrial design at Southern University of Science and Technology, where I learned to connect product form with the way people use it. My engineering studies at HKU extend that practice to systems that sense, respond and offer recommendations.</p>
+    <p>I use working prototypes to investigate what people can understand and control, whether the feedback comes from a moving mechanism or an intelligent interface.</p>
     ${r.link('about/', 'More About Me', button)}
   </div>
 </section>
@@ -86,11 +93,14 @@ ${pageIntro('Experimental Lab', 'A space for personal experiments, emerging tech
 ${pageIntro('Research', 'I explore how people understand and shape their experiences with interactive and intelligent systems. The questions here guide my design and prototyping practice.')}
 <div class="shell">
   <nav class="jump-nav" aria-label="Research sections">
-    <a href="#interests">Interests & questions</a><a href="#publications">Publications</a><a href="#research-projects">Research-oriented projects</a><a href="#ongoing">Ongoing exploration</a>
+    <a href="#interests">Research directions</a><a href="#publications">Publications</a><a href="#ongoing">Ongoing exploration</a>
   </nav>
   <section class="content-section editorial-split" id="interests">
-    <div><p class="label">Research directions</p><h2>Interests & questions</h2></div>
-    <div class="research-directions">${site.interests.map(([title, question, topics]) => `<article><p class="label">${esc(topics)}</p><h3>${esc(title)}</h3><p>${esc(question)}</p></article>`).join('')}</div>
+    <div><h2>Research directions</h2></div>
+    <div class="research-directions" id="research-projects">${site.researchDirections.map(({ title, question, projects }) => `<article>
+      <h3>${esc(title)}</h3><p>${esc(question)}</p>
+      <ul class="research-evidence" aria-label="Related project evidence">${projects.map(([id, detail]) => `<li>${linkToProject(id)}<p>${esc(detail)}</p></li>`).join('')}</ul>
+    </article>`).join('')}</div>
   </section>
   <section class="content-section editorial-split" id="publications">
     <div><h2 id="publication-title">Publications</h2></div>
@@ -99,13 +109,6 @@ ${pageIntro('Research', 'I explore how people understand and shape their experie
       <p>${esc(paper.authors)}</p><p class="publication-contribution">${esc(paper.contribution)}</p><p>${esc(paper.summary)}</p>
       <div class="actions">${r.external(paper.url, 'Read publication', button)}${r.external('https://doi.org/' + paper.doi, 'DOI ' + paper.doi)}</div>
     </article>`).join('')}</div>
-  </section>
-  <section class="content-section editorial-split" id="research-projects">
-    <div><h2>Research-oriented projects</h2></div>
-    <div class="research-projects">${site.researchProjects.map(([id, title, detail]) => {
-      const project = byId.get(id);
-      return `<article><p class="label">${esc(project.title)}</p><h3>${r.link(projectPath(project), title, 'title-link')}</h3><p>${esc(detail)}</p></article>`;
-    }).join('')}</div>
   </section>
   <section class="content-section editorial-split" id="ongoing">
     <div><h2 id="research-title">Ongoing exploration</h2></div><div class="prose">
@@ -118,8 +121,10 @@ ${callout(r, 'Research collaboration', 'Compare questions and methods.', 'I welc
 
   const aboutBody = `
 <section class="shell about-intro" aria-labelledby="about-title">
-  <div><h1 id="about-title">${esc(site.name)}</h1><p class="lead">Postgraduate student at the University of Hong Kong.<br>Background in industrial design.</p><p>I’m interested in how people make sense of products, interfaces and emerging technologies. My practice moves between research, design and building prototypes people can use and discuss.</p>
-    <div class="actions"><a class="${button}" href="${r.asset(site.portfolio)}" download>Download portfolio PDF</a>${r.link('contact/', 'Get in touch')}</div>
+  <div><h1 id="about-title">${esc(site.name)}</h1><p class="lead">MSc Engineering student at The University of Hong Kong.<br>Background in industrial design.</p>
+    <p>At SUSTech, I learned to study how people use everyday objects and translate those observations into product form and interaction. At HKU, I’m bringing electronics, software and AI into that practice.</p>
+    <p>I work from both sides of a prototype: how a system senses or acts, and how someone interprets that behaviour. I’m interested in human-centred intelligent systems where that relationship can be designed, built and evaluated.</p>
+    <div class="actions">${downloadCv}<a class="${button}" href="${r.asset(site.portfolio)}" download>Download portfolio PDF</a>${r.link('contact/', 'Get in touch')}</div>
   </div>
   <figure class="image-frame">${r.image(site.portrait, { eager: true, sizes: '(max-width: 38rem) calc(100vw - 2.5rem), 490px' })}<figcaption>Wan Boyang at the University of Hong Kong</figcaption></figure>
 </section>
@@ -164,11 +169,11 @@ ${callout(r, 'Research collaboration', 'Compare questions and methods.', 'I welc
   const missingBody = `<section class="shell missing-page"><p class="label">404</p><h1>Page not found.</h1><p class="lead">The address may have changed. You can return home or browse the current projects.</p><div class="actions">${r.link('', 'Return home', primary)}${r.link('work/', 'Browse work', button)}</div></section>`;
 
   return [
-    { route: '', title: `${site.name} — Industrial Design, HCI & Human–AI Interaction`, description: site.description, body: homeBody, imageId: homePortrait, pageClass: 'home-page' },
+    { route: '', title: `${site.name} — Design, Engineering & AI`, description: site.description, body: homeBody, imageId: homePortrait, pageClass: 'home-page' },
     { route: 'work/', title: `Work — ${site.name}`, description: 'Portfolio projects in product design, HCI, AI systems, learning technology and professional practice.', body: workBody },
-    { route: 'research/', title: `Research — ${site.name}`, description: 'Research interests, publication and ongoing work in HCI, human–AI interaction, intelligent products and learning.', body: researchBody },
+    { route: 'research/', title: `Research — ${site.name}`, description: 'Wan Boyang’s research interests in physical computing, human–AI interaction and learning through simulation, with project evidence and publication details.', body: researchBody },
     { route: 'lab/', title: `Experimental Lab — ${site.name}`, description: 'A collection of personal experiments in simulation, interaction and privacy-first intelligent systems.', body: labBody },
-    { route: 'about/', title: `About — ${site.name}`, description: 'Education, industry experience and design practice of Wan Boyang, postgraduate student at the University of Hong Kong.', body: aboutBody, imageId: site.portrait, legacyPath: 'about.html' },
+    { route: 'about/', title: `About — ${site.name}`, description: 'Wan Boyang’s path from industrial design at SUSTech to engineering at HKU and human-centred hardware and software prototypes.', body: aboutBody, imageId: site.portrait, legacyPath: 'about.html' },
     { route: 'contact/', title: `Contact — ${site.name}`, description: 'Contact Wan Boyang about design and research collaboration, new opportunities or a portfolio project.', body: contactBody, legacyPath: 'contact.html' },
     { route: '404.html', title: `Page not found — ${site.name}`, description: 'This portfolio address could not be found.', body: missingBody, noIndex: true },
   ];
@@ -188,12 +193,21 @@ function projectResource(r, project, entry) {
 
 function video(r, key) {
   if (key !== 'knee') throw new Error(`Unrecognised case-study video: ${key}`);
+  const film = r.asset('assets/kneeup-promo.mp4');
   return `<figure class="video-figure">
-    <video controls playsinline preload="none" poster="${r.asset('assets/kneeup-video-poster.jpg')}" width="1280" height="720" aria-label="KneeUp project film by Wan Boyang" src="${r.asset('assets/kneeup-promo.mp4')}">
-      <a href="${r.asset('assets/kneeup-promo.mp4')}">Download the KneeUp project film</a>
-    </video>
-    <figcaption>Concept and prototype footage · 55 seconds · Film by Wan Boyang</figcaption>
+    <video controls playsinline preload="none" poster="${r.asset('assets/kneeup-video-poster.jpg')}" width="1280" height="720" aria-label="KneeUp project film by Wan Boyang" src="${film}"></video>
+    <figcaption><span>55 seconds · Film by Wan Boyang</span><a class="text-link" href="${film}">Open video file</a></figcaption>
   </figure>`;
+}
+
+function renderContributions(project) {
+  const className = 'list-rows contribution-rows';
+  return `<section class="case-section prose" id="contribution">
+    <h2>My contributions</h2>
+    ${project.individualContributions ? `<h3>Work I completed individually</h3>${listRows(project.individualContributions, className)}<h3>Collaborative contributions</h3>` : ''}
+    ${listRows(project.contributions, className)}
+    ${project.teamDeliverables ? `<p class="case-note"><strong>Team deliverables</strong> ${esc(project.teamDeliverables)}</p>` : ''}
+  </section>`;
 }
 
 export function createCase({ site, renderer: r, project, collection, byId }) {
@@ -202,40 +216,64 @@ export function createCase({ site, renderer: r, project, collection, byId }) {
   const index = collection.indexOf(project);
   const previous = collection[index - 1];
   const next = collection[index + 1];
-  const sectionList = [...project.sections, {
-    id: 'contribution', heading: 'My contributions', flow: project.contributions, isContribution: true,
-  }];
+  const openingFilm = project.sections.find(section => section.video);
+  const sectionList = project.sections.filter(section => section !== openingFilm);
   const showGallery = project.gallery?.length > 0;
   const hasActions = Boolean(project.liveUrl || project.githubUrl);
   const accentCase = project.slug === 'digital-self' ? ' case--digital' : '';
+  const caseActions = `<div class="actions case-hero__actions">
+    ${hasActions ? r.projectActions(project) : project.slug === 'digital-self' ? '<a class="button button--secondary" href="#architecture">Explore the architecture</a>' : ''}
+    <a class="text-link" href="#contribution">My contributions</a>
+  </div>`;
+  const openingMedia = openingFilm ? `<section class="case-hero__film" id="${esc(openingFilm.id)}" aria-labelledby="film-title">
+    <h2 id="film-title">${esc(openingFilm.heading)}</h2>
+    ${video(r, openingFilm.video)}
+    ${paragraphs(openingFilm.paragraphs)}
+    ${openingFilm.description ? `<details class="film-description"><summary>Film description</summary>${paragraphs(openingFilm.description)}</details>` : ''}
+  </section>` : `<figure class="case-hero__image">
+    ${r.cover(project, { eager: true, sizes: '(max-width: 53rem) 90vw, (max-width: 82rem) 47vw, 610px' })}
+    ${r.coverCaption(project) ? `<figcaption>${esc(r.coverCaption(project))}</figcaption>` : ''}
+  </figure>`;
+  const projectGlance = project.glance ? `<section class="shell case-glance" id="at-a-glance" aria-labelledby="glance-title">
+    <h2 id="glance-title">Project at a glance</h2>
+    ${listRows([['Project type', project.projectType], ['My role', project.role], ...project.glance, ['Prototype status', project.prototypeScope]], 'list-rows glance-rows')}
+  </section>` : '';
   const body = `<article class="case-page${accentCase}">
   <header class="shell case-hero">
     <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
       <li>${r.link('', 'Home')}</li><li>${r.link(parent, parentLabel)}</li><li><span aria-current="page">${esc(project.title)}</span></li>
     </ol></nav>
-    <div class="case-hero__intro">
-      <div><div class="project-card__meta"><p class="label">${esc(project.category)}${project.year ? ` · ${project.year}` : ''}</p>${r.status(project)}</div><h1>${esc(project.title)}</h1><p class="lead">${esc(project.subtitle)}</p></div>
-      <div class="case-hero__aside"><p>${esc(project.summary)}</p><p class="case-role">${esc(project.role)}</p><div class="actions">
-        ${hasActions ? r.projectActions(project) : project.slug === 'digital-self' ? '<a class="button button--secondary" href="#architecture">Explore the architecture</a>' : ''}
-      </div></div>
+    <div class="case-hero__intro${openingFilm ? ' case-hero__intro--film' : ''}">
+      <div class="case-hero__copy">
+        <div class="project-card__meta"><p class="label">${esc(project.category)} · ${esc(project.projectType)}</p>${r.status(project)}</div>
+        <h1>${esc(project.title)}</h1><p class="lead">${esc(project.subtitle)}</p>
+        <div class="case-hero__aside">
+          <p>${esc(project.summary)}</p><p class="case-role"><strong>My role</strong> ${esc(project.role)}</p>
+        </div>
+        ${openingFilm ? '' : caseActions}
+      </div>
+      ${openingMedia}
+      ${openingFilm ? caseActions : ''}
     </div>
-    <figure class="case-hero__image">${r.cover(project, { eager: true, sizes: '(max-width: 84rem) 94vw, 1200px' })}
-      ${r.coverCaption(project) ? `<figcaption>${esc(r.coverCaption(project))}</figcaption>` : ''}
-    </figure>
     <div class="case-meta">${project.collection === 'work' ? `<span>${esc(project.status)}</span>` : ''}${r.tags(project.tags)}</div>
   </header>
+  ${projectGlance}
   <div class="shell case-layout">
     <aside class="case-toc">
       <nav aria-label="On this page"><p class="label">On this page</p><ul>
+        ${openingFilm ? `<li><a href="#${esc(openingFilm.id)}">${esc(openingFilm.heading)}</a></li>` : ''}
+        ${project.glance ? '<li><a href="#at-a-glance">Project at a glance</a></li>' : ''}
+        <li><a href="#contribution">My contributions</a></li>
         ${sectionList.map(section => `<li><a href="#${esc(section.id)}">${esc(section.heading)}</a></li>`).join('')}
         ${showGallery ? '<li><a href="#gallery">Gallery</a></li>' : ''}
       </ul></nav>
     </aside>
     <div class="case-sections">
+      ${renderContributions(project)}
       ${sectionList.map(section => `<section class="case-section prose" id="${esc(section.id)}">
         <h2>${esc(section.heading)}</h2>
         ${paragraphs(section.paragraphs)}
-        ${section.flow ? listRows(section.flow, section.isContribution ? 'list-rows contribution-rows' : 'list-rows process-rows') : ''}
+        ${section.flow ? listRows(section.flow, 'list-rows process-rows') : ''}
         ${section.notice ? `<p class="case-note">${esc(section.notice)}</p>` : ''}
         ${figures(r, section.images)}
         ${section.video ? video(r, section.video) : ''}

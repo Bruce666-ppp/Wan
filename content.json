@@ -2,26 +2,26 @@
   "name": "Wan Boyang",
   "github": "https://github.com/Bruce666-ppp",
   "siteUrl": "https://bruce666-ppp.github.io/Wan/",
-  "description": "Wan Boyang, a postgraduate student at The University of Hong Kong, explores industrial design, HCI, and human–AI interaction through research and prototyping.",
-  "bio": "With a background in industrial design, I explore human–computer interaction and human–AI interaction through research, design, and interactive prototyping. My work bridges physical products, intelligent interfaces, and emerging technologies to create meaningful human experiences.",
+  "description": "Wan Boyang, MSc Engineering student at The University of Hong Kong, builds physical prototypes and interactive software and explores human-centred intelligent systems.",
+  "bio": "I explore intelligent interactive systems through physical computing, software development, and human-centred research.",
   "education": [
     [
       "Current · Master’s studies",
       "The University of Hong Kong",
-      "Innovative Design and Technology",
-      "Postgraduate study in programming, AI and interaction prototyping. My projects connect physical computing, digital interfaces and ways to test design ideas."
+      "MSc Engineering · Innovative Design and Technology",
+      "I’m extending my industrial design practice into programming, AI and interaction prototyping, with an emphasis on how physical and digital systems work together."
     ],
     [
       "Bachelor’s degree",
       "Southern University of Science and Technology",
       "Industrial Design",
-      "Studied user-centred research, form and product experience. Received the university-level Outstanding Graduate recognition."
+      "I studied user-centred research, form and product experience. I received the university-level Outstanding Graduate recognition."
     ]
   ],
   "skills": [
     [
       "Design & prototyping",
-      "Industrial design, product form, CAD concepts, digital interfaces and physical mockups."
+      "Industrial design, CAD, physical mockups and iterative product development."
     ],
     [
       "Product strategy",
@@ -29,7 +29,7 @@
     ],
     [
       "Research & user studies",
-      "Literature and case-study synthesis, exploratory surveys, design personas and prototype observation."
+      "Literature and case-study synthesis, exploratory surveys, design personas and prototype evaluation."
     ],
     [
       "AI & intelligent systems",
@@ -37,42 +37,15 @@
     ],
     [
       "Software prototyping",
-      "Browser-based applications, interactive tests and prototyping with web technologies."
+      "Interactive web applications, React and TypeScript, browser-based simulations and digital prototyping."
     ],
     [
       "Physical computing",
-      "Arduino-based sensing and actuation, prototyping within multidisciplinary teams."
+      "Arduino, ultrasonic sensing, servo actuation and functional prototype integration."
     ],
     [
       "Interactive simulation",
       "Learning objectives, game interactions and feedback in systems that model real-world constraints."
-    ]
-  ],
-  "interests": [
-    [
-      "Human–Computer Interaction",
-      "How can physical and digital feedback make change easier to notice while leaving people in control?",
-      "Interaction design · User agency"
-    ],
-    [
-      "Human–AI Interaction",
-      "How can an AI interface distinguish a rule, a model score and the evidence a person can inspect?",
-      "Explainability · Human agency"
-    ],
-    [
-      "Intelligent Interactive Systems",
-      "How can interactive systems adapt to context while keeping their behaviour understandable to the people using them?",
-      "Context-aware interaction · System feedback"
-    ],
-    [
-      "AI-supported Learning and Creative Expression",
-      "How can AI and simulation help learners test ideas, see the consequences of their choices, and invent their own challenges?",
-      "Interactive simulation · Design education"
-    ],
-    [
-      "Physical Computing and Interactive Prototyping",
-      "How can sensors, actuators, and physical controls turn a research question into an interaction people can try?",
-      "Physical interaction · Hardware and software"
     ]
   ],
   "publications": [
@@ -87,33 +60,6 @@
       "url": "https://bcpublication.org/index.php/SJOHSS/article/view/8779",
       "doi": "10.54691/y5wz4756"
     }
-  ],
-  "researchProjects": [
-    [
-      "cargo-commander",
-      "Learning through consequences",
-      "How loading choices and replayable feedback make a physics model easier to explore."
-    ],
-    [
-      "pawthfinder",
-      "Reasons a person can inspect",
-      "How showing care constraints alongside a score supports informed decisions."
-    ],
-    [
-      "kneeup",
-      "Feedback around a moving joint",
-      "How a wearable’s physical form and digital feedback can support the same interaction."
-    ],
-    [
-      "calmpa",
-      "Calm physical feedback",
-      "How a peripheral cue makes time visible while leaving the decision to pause with the user."
-    ],
-    [
-      "digital-self",
-      "Personal AI and digital identity",
-      "How provenance and privacy can shape a personal agent’s account of what it knows."
-    ]
   ],
   "workFilters": [
     [
@@ -138,6 +84,74 @@
     ]
   ],
   "portfolio": "assets/Portfolio.pdf",
-  "ogImage": "assets/social-card.png",
-  "portrait": "portrait"
+  "ogImage": "home-portrait",
+  "portrait": "portrait",
+  "tagline": "Design × Engineering × AI",
+  "capabilities": [
+    [
+      "Hardware & Physical Computing",
+      "Arduino, sensors, actuators, CAD and physical prototyping.",
+      [
+        "calmpa",
+        "kneeup"
+      ]
+    ],
+    [
+      "Software & Intelligent Systems",
+      "Interactive web applications, simulations, AI systems and digital prototyping.",
+      [
+        "cargo-commander",
+        "pawthfinder"
+      ]
+    ],
+    [
+      "Human-Centred Design & Research",
+      "User research, interaction design, product development and prototype evaluation.",
+      [
+        "kneeup",
+        "calmpa"
+      ]
+    ]
+  ],
+  "researchDirections": [
+    {
+      "title": "Physical Computing & Intelligent Interactive Systems",
+      "question": "How can sensed movement and changes in physical form provide feedback people notice without taking away their control?",
+      "projects": [
+        [
+          "kneeup",
+          "A pneumatic wearable and a simulated training interface for exploring cues around knee movement."
+        ],
+        [
+          "calmpa",
+          "A desk prototype that turns elapsed sitting time into gradual petal motion."
+        ]
+      ]
+    },
+    {
+      "title": "Human–AI Interaction",
+      "question": "How can people tell what an intelligent system is basing a recommendation on and decide when to question or correct it?",
+      "projects": [
+        [
+          "pawthfinder",
+          "A care recommender that shows rule-based exclusions separately from compatibility scores."
+        ],
+        [
+          "digital-self",
+          "An exploration of source visibility, memory and correction in personal AI agents."
+        ]
+      ]
+    },
+    {
+      "title": "Interactive Learning & Simulation",
+      "question": "What feedback helps learners predict, test and explain the consequences of a decision in a simulation?",
+      "projects": [
+        [
+          "cargo-commander",
+          "A playable simulation connecting cargo placement to live balance feedback and flight outcomes."
+        ]
+      ]
+    }
+  ],
+  "cv": null
 }
