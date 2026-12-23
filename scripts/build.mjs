@@ -17,7 +17,7 @@ const [site, media, contactForm, ...projects] = await Promise.all([
 ]);
 
 const work = projects.filter(project => project.collection === 'work').sort((left, right) => left.order - right.order);
-const lab = projects.filter(project => project.collection === 'lab').sort((left, right) => left.order - right.order);
+const lab = projects.filter(project => project.collection === 'lab' && !project.unlisted).sort((left, right) => left.order - right.order);
 const byId = new Map(projects.map(project => [project.id, project]));
 const slugs = new Set();
 const filters = new Set(site.workFilters.map(([id]) => id));
@@ -53,6 +53,10 @@ const assets = new Set([
 const renderer = createRenderer({ site, media, basePath, assets });
 const pages = [
   ...createPages({ site, renderer, work, lab, byId, contactForm }),
+  // Keep existing Lab bookmarks working without listing paused projects in discovery or search.
+  ...projects.filter(project => project.unlisted).map(project => ({
+    ...createCase({ site, renderer, project, collection: [project], byId }), noIndex: true,
+  })),
   ...[...work, ...lab].map(project => createCase({ site, renderer, project, collection: project.collection === 'work' ? work : lab, byId })),
 ];
 

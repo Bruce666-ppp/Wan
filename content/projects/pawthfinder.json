@@ -2,13 +2,13 @@
   "id": "pawthfinder",
   "slug": "pico",
   "title": "Pico",
-  "subtitle": "An explainable expert system for pet lifestyle guidance",
+  "subtitle": "Hybrid AI Recommendation System",
   "collection": "work",
   "category": "AI Systems",
   "projectType": "Team project",
   "filters": [
     "ai-systems",
-    "hci"
+    "software"
   ],
   "tags": [
     "Human–AI Interaction",
@@ -17,10 +17,10 @@
   ],
   "status": "Team prototype",
   "featured": true,
-  "order": 4,
-  "summary": "Pico helps prospective carers assess companion suitability using lifestyle inputs, care requirements and transparent decision rules.",
-  "role": "Product definition, system planning and interaction design",
-  "cardContribution": "I helped define the quiz, comparison flow and how the system explains a recommendation or an exclusion.",
+  "order": 1,
+  "summary": "Pico helps prospective pet owners compare care needs with their daily routines. Expert rules screen out unsuitable matches before a neural network ranks the remaining options.",
+  "role": "Project Lead · Product definition, system planning and interaction design",
+  "cardContribution": "As project lead, I coordinated the team and helped design the quiz, comparison flow and explanations.",
   "metrics": [
     ["156", "Valid questionnaire responses"],
     ["6,000", "Simulated profiles"]
@@ -31,7 +31,7 @@
   "liveLabel": "Open Pico public demo",
   "githubUrl": "https://github.com/Bruce666-ppp/PICO-Pet-AI",
   "relatedProjects": [
-    "digital-self",
+    "uav-motion-planning-skill",
     "cargo-commander",
     "kneeup"
   ],
@@ -61,7 +61,9 @@
       "id": "research",
       "heading": "Research inputs and limits",
       "paragraphs": [
-        "The team collected 156 valid responses through an exploratory questionnaire. We used patterns in those responses to generate 6,000 simulated profiles and tested the ranking against targets derived from the expert rules. Representative user research and expert validation remain future work."
+        "The team collected 156 valid responses through an exploratory questionnaire. We used patterns in those responses to generate 6,000 simulated profiles. Pairing each with eight real pet types produced 48,000 user–companion pairs.",
+        "The earlier dataset contained 54,000 pairs across nine categories, including a virtual companion placeholder. The survey-informed experiment excludes that placeholder and uses a separate model from the one bundled with the demo.",
+        "We used mean squared error (MSE) to compare predicted scores with rule-derived targets and NDCG@3 to evaluate the top three results. These measures describe agreement with the rules on synthetic data. Real-world suitability remains untested."
       ],
       "links": [
         {
@@ -74,7 +76,7 @@
       "id": "system",
       "heading": "System architecture",
       "paragraphs": [
-        "The public Pages entry provides pet profiles, a comparison list and virtual companions. The separately hosted Flask application implements the expert logic, a PyTorch ranking model and session-scoped feedback persistence in SQLite."
+        "The public Pages entry provides pet profiles, a comparison list and virtual companions. The separately hosted Flask application implements the expert logic, a multilayer perceptron (MLP) for ranking in PyTorch and session-scoped feedback persistence in SQLite."
       ],
       "flow": [
         [
@@ -92,8 +94,8 @@
       ],
       "links": [
         {
-          "label": "Open the full recommendation app",
-          "url": "https://idat7215-pawthfinder-demo.onrender.com/"
+          "label": "Run the Flask app locally (macOS)",
+          "repoPath": "#2-run-locally-on-a-macbook-cpu"
         }
       ]
     },

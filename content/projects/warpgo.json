@@ -1,0 +1,70 @@
+{
+  "id": "warpgo",
+  "slug": "warpgo",
+  "title": "WarpGo",
+  "subtitle": "Interstellar Ride-Hailing Simulator",
+  "collection": "work",
+  "category": "Creative computing / Interactive simulation",
+  "projectType": "Individual experiment",
+  "filters": [
+    "software",
+    "creative-computing"
+  ],
+  "tags": [
+    "React",
+    "TypeScript",
+    "3D visualisation"
+  ],
+  "status": "Experimental simulation",
+  "featured": false,
+  "showInLab": true,
+  "order": 8,
+  "summary": "WarpGo turns an interstellar trip into a ride request. Compare fares and routes, book a ship and follow the same journey on a 2D chart or from a 3D chase camera.",
+  "role": "Product design and interactive simulation development",
+  "cardContribution": "I adapted the familiar steps of booking a ride to an experimental model of interstellar travel.",
+  "coverImage": "warp-route",
+  "gallery": [],
+  "liveUrl": "https://bruce666-ppp.github.io/WarpGo/",
+  "liveLabel": "Live demo",
+  "githubUrl": "https://github.com/Bruce666-ppp/WarpGo",
+  "relatedProjects": [
+    "sign-madness",
+    "quadrotor"
+  ],
+  "contributions": [
+    [
+      "Trip planning",
+      "I brought ship class, route risk, waiting time and fare into the booking decision."
+    ],
+    [
+      "Flight feedback",
+      "I connected the navigation chart and chase view to a shared trajectory so that each view shows the same flight phase."
+    ]
+  ],
+  "sections": [
+    {
+      "id": "route",
+      "heading": "Choosing a route",
+      "paragraphs": [
+        "From Hong Kong Interstellar Spaceport, compare a conventional route with one that uses wormhole gates. Tolls, energy, demand and ship class affect the quote in fictional Galactic Credits. A lane closure can change the arrival time while the booked fare stays fixed."
+      ]
+    },
+    {
+      "id": "flight",
+      "heading": "Following the flight",
+      "paragraphs": [
+        "Curved departures and gravity assists use simplified orbital calculations. The planner checks paths against exclusion zones around hazards including black holes. Switch views to follow a turn or a wormhole passage."
+      ],
+      "notice": "The simulation uses a fixed astronomical snapshot and approximates orbital motion. Distances are rescaled for viewing, and the economy, wormholes and travel times are fictional.",
+      "images": [
+        "warp-chase",
+        "warp-jump"
+      ]
+    }
+  ],
+  "coverSet": [
+    "warp-route",
+    "warp-chase",
+    "warp-jump"
+  ]
+}

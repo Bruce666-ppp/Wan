@@ -24,7 +24,6 @@
   --display-font: "Space Grotesk", "Segoe UI", sans-serif;
   --body-font: system-ui, -apple-system, "Segoe UI", sans-serif;
   --meta-font: ui-monospace, "Cascadia Mono", Consolas, monospace;
-  --display: clamp(2.75rem, 4.3vw, 4.15rem);
   --h1: clamp(3.375rem, 7vw, 7.1rem);
   --h2: clamp(2.15rem, 4vw, 3.55rem);
   --h3: clamp(1.35rem, 2.45vw, 2.05rem);
@@ -139,7 +138,7 @@ main:focus { outline: none; }
   padding-block: clamp(2.8rem, 4.4vw, 4.6rem) clamp(2.5rem, 4.3vw, 4rem);
 }
 .hero-kicker { margin-bottom: 1.1rem; }
-.home-hero h1 { font-size: var(--display); line-height: 1.04; letter-spacing: -.058em; }
+.home-hero h1 { font-size: clamp(2rem, 4.1vw, 3.45rem); line-height: 1.04; letter-spacing: -.058em; }
 .home-hero h1 span { display: block; color: var(--accent); text-wrap: balance; }
 .home-bio { max-width: 58ch; margin-block: 1.1rem 1.45rem; }
 .home-bio strong { color: var(--text); }
@@ -168,7 +167,24 @@ main:focus { outline: none; }
 .project-card__image:hover { border-color: var(--control); }
 .project-media { overflow: hidden; background: var(--secondary); position: relative; aspect-ratio: 1.66; isolation: isolate; }
 .project-media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--slow) var(--ease); }
-.project-media--contain img { object-fit: contain; }
+.project-media--contain img { object-fit: contain; min-width: 0; min-height: 0; }
+.project-media--warpgo, .project-media--qingtodo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 3%;
+  padding: 3% 9%;
+}
+.project-media--qingtodo {
+  grid-template-columns: 42% 54%;
+  grid-template-rows: minmax(0, 3fr) minmax(0, 1fr);
+  padding: 5% 12%;
+}
+.project-media--qingtodo img:first-child { grid-row: 1 / -1; }
+.project-media--qingtodo img:nth-child(2) { object-position: center bottom; }
+.project-media--qingtodo img:last-child { object-position: center top; }
+.project-media--uav-motion-planning-skill { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.skill-label { color: var(--accent); padding: .6rem 1rem; font: .875rem ui-monospace, monospace; border-left: 3px solid currentColor; }
 .project-media--pico { background: #f2f3f4; }
 .project-media--cargo-commander { background: #10304a; }
 .project-media--polyband { background: #242a36; }
@@ -274,6 +290,7 @@ main:focus { outline: none; }
 .research-evidence { display: grid; gap: .7rem; margin-top: .75rem; padding: 0 0 0 .95rem; list-style: none; border-left: 1px solid var(--control); font-size: .9375rem; }
 .research-evidence a { min-height: 1.75rem; align-items: center; }
 .publication { border-left: 2px solid var(--accent); padding: .15rem 0 .15rem 1.15rem; }
+.publication + .publication { margin-top: 2.5rem; }
 .publication h3 { margin-block: .45rem .8rem; text-wrap: pretty; }
 .publication p + p { margin-top: .45rem; }
 .publication .publication-contribution { color: var(--text); }
@@ -336,6 +353,10 @@ main:focus { outline: none; }
 .case-role strong, .case-note strong { color: var(--text); margin-right: .38rem; }
 .case-hero__actions .text-link { align-items: center; min-height: 2.25rem; }
 .case-hero__image { border: 1px solid var(--border); }
+.case-page[data-case="quadrotor"] h1, .case-page[data-case="uav-motion-planning-skill"] h1 {
+  font-size: clamp(1.85rem, 8.2vw, 3.1rem);
+  text-wrap: balance;
+}
 .case-hero__image .project-media { aspect-ratio: 16 / 10; }
 .case-hero__image .project-media--calmpa { aspect-ratio: 4 / 3; }
 .case-hero__image .project-media--calmpa img { object-fit: contain; }
@@ -408,7 +429,7 @@ main:focus { outline: none; }
 
 @media (max-width: 53rem) {
   .home-hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-top: 3.2rem; }
-  .home-hero h1 { font-size: clamp(2.7rem, 7.5vw, 4.35rem); max-width: 38rem; }
+  .home-hero h1 { font-size: clamp(2rem, 7.45vw, 3.6rem); }
   .hero-portrait { width: min(100%, 40rem); }
   .case-hero__intro { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .case-hero__intro--film { grid-template-areas: "copy" "film" "actions"; }
@@ -440,7 +461,7 @@ main:focus { outline: none; }
 
 @media (max-width: 38rem) {
   .home-hero { padding-top: 2.1rem; gap: 1.3rem; }
-  .home-hero h1 { font-size: clamp(2.05rem, 8.85vw, 3.45rem); }
+  .home-hero h1 { font-size: clamp(1.5rem, 7.25vw, 2.8rem); }
   .hero-kicker { margin-bottom: .85rem; }
   .home-bio { margin-block: .85rem 1.15rem; line-height: 1.55; }
   .home-hero .actions { gap: .5rem .55rem; }
@@ -468,7 +489,6 @@ main:focus { outline: none; }
 
 @media (max-width: 22rem) {
   :root { --gutter: 1rem; }
-  .home-hero h1 { font-size: clamp(1.85rem, 9.3vw, 2.05rem); }
   .home-hero .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
   .home-hero .actions .button { width: 100%; padding-inline: .5rem; }
   .hero-kicker { letter-spacing: .07em; }

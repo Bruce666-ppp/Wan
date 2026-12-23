@@ -1,0 +1,62 @@
+{
+  "id": "sign-madness",
+  "slug": "sign-madness",
+  "title": "Sign Madness",
+  "subtitle": "Interactive Digital Expression Platform",
+  "collection": "work",
+  "category": "Web application / Creative computing",
+  "projectType": "Individual project",
+  "filters": [
+    "software",
+    "creative-computing"
+  ],
+  "tags": [
+    "Three.js",
+    "TypeScript",
+    "Canvas"
+  ],
+  "status": "Interactive web app",
+  "featured": false,
+  "order": 7,
+  "summary": "Each fan hands you a different object to sign. Draw a signature or doodle on paper, a T-shirt, a framed landscape or a curved vase, then see how the fan reacts.",
+  "role": "Independent product design, AI-assisted development and deployment",
+  "cardContribution": "I designed the signing interaction and used AI-assisted development to bring it to the browser.",
+  "coverImage": "sign-art",
+  "gallery": [],
+  "liveUrl": "https://bruce666-ppp.github.io/sign-madness/",
+  "liveLabel": "Live demo",
+  "githubUrl": "https://github.com/Bruce666-ppp/sign-madness",
+  "relatedProjects": [
+    "warpgo",
+    "cargo-commander"
+  ],
+  "contributions": [
+    [
+      "Drawing controls",
+      "I designed a compact palette with six ink colours, three stroke widths and a clear action."
+    ],
+    [
+      "Localisation",
+      "I adapted the signing flow for English, Simplified Chinese and Traditional Chinese, including Cantonese dialogue."
+    ]
+  ],
+  "sections": [
+    {
+      "id": "surface",
+      "heading": "Drawing on a curved surface",
+      "paragraphs": [
+        "The app casts a ray from the pointer into the Three.js scene. Texture coordinates at the hit point tell the drawing canvas where to put the ink. The updated texture follows the object’s surface as it moves."
+      ],
+      "images": [
+        "sign-vase"
+      ]
+    },
+    {
+      "id": "interaction",
+      "heading": "A small performance",
+      "paragraphs": [
+        "A random object changes the space available for each signature. Put it back to see the ink in context, or finish signing to trigger a fan reaction."
+      ]
+    }
+  ]
+}

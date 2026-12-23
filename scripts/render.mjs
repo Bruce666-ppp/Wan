@@ -64,7 +64,8 @@ export function createRenderer({ site, media, basePath, assets }) {
     if (!id) return `<div class="project-media type-cover" aria-hidden="true"><span>${esc(project.title)}</span></div>`;
     const layout = media[id]?.layout === 'contain' ? ' project-media--contain' : '';
     return `<div class="project-media project-media--${esc(project.slug)}${layout}">
-      ${image(id, options)}
+      ${project.coverLabel ? `<span class="skill-label">${esc(project.coverLabel)}</span>` : ''}
+      ${(project.coverSet ?? [id]).map(source => image(source, options)).join('')}
     </div>`;
   }
 
@@ -93,7 +94,7 @@ export function createRenderer({ site, media, basePath, assets }) {
     const route = projectPath(project);
     const classes = featured ? 'project-card project-card--feature' : 'project-card';
     const filters = project.filters?.join(' ') ?? '';
-    const coverLink = `<a class="project-card__image image-link" href="${local(route)}" aria-label="Read the ${esc(project.title)} case study">${cover(project, { id: imageId, decorative: true, sizes: featured ? featureSizes : workCardSizes })}</a>`;
+    const coverLink = `<a class="project-card__image image-link" href="${local(route)}" aria-label="${project.coverLabel ? esc(project.coverLabel) + ' · ' : ''}Read the ${esc(project.title)} case study">${cover(project, { id: imageId, decorative: true, sizes: featured ? featureSizes : workCardSizes })}</a>`;
     const caption = imageId && media[imageId]?.caption;
     const caseLink = link(route, 'Read the case study', featured ? 'button button--primary' : 'text-link');
     return `<article class="${classes}" data-project="${esc(project.slug)}" data-filters="${esc(filters)}">
@@ -126,7 +127,7 @@ export function createRenderer({ site, media, basePath, assets }) {
       <div class="footer-content">
         <div class="footer-identity">${brand()}<p>${esc(site.name)}<br>${esc(site.tagline)}</p></div>
         <nav aria-label="Footer navigation"><ul>${navItems.slice(1).map(([route, label]) => `<li>${link(route, label, 'footer-link')}</li>`).join('')}</ul></nav>
-        <div class="footer-links">${external(site.github, 'GitHub', 'footer-link')}<a class="footer-link" href="${asset(site.portfolio)}" download>Portfolio PDF</a></div>
+        <div class="footer-links">${external(site.github, 'GitHub', 'footer-link')}${external(site.linkedin, 'LinkedIn', 'footer-link')}<a class="footer-link" href="${asset(site.portfolio)}" download>Portfolio PDF</a></div>
       </div>
       <p class="footer-bottom">© <span data-year>${new Date().getFullYear()}</span> ${esc(site.name)}</p>
     </div></footer>`;

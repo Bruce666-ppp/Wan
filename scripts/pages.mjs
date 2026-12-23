@@ -21,7 +21,9 @@ function callout(renderer, label, heading, copy, secondary = '') {
 
 export function createPages({ site, renderer: r, work, lab, byId, contactForm }) {
   const knee = byId.get('kneeup');
-  const selected = work.filter(project => project.featured && project !== knee);
+  const selected = work.filter(project => project.featured);
+  const experiments = [...lab, ...work.filter(project => project.showInLab)];
+  const skill = byId.get('uav-motion-planning-skill');
   const homePortrait = 'home-portrait';
   const downloadCv = site.cv ? `<a class="${button}" href="${r.asset(site.cv)}" download>Download CV</a>` : '';
   const linkToProject = id => {
@@ -33,8 +35,8 @@ export function createPages({ site, renderer: r, work, lab, byId, contactForm })
 <section class="shell home-hero" aria-labelledby="home-title">
   <div class="home-hero__copy">
     <p class="label hero-kicker">${esc(site.tagline)}</p>
-    <h1 id="home-title">Designing interactions. <span>Bridging hardware and software.</span></h1>
-    <p class="home-bio">I’m <strong>${esc(site.name)}</strong>, an MSc Engineering student at ${esc(site.education[0][1])} with a background in industrial design. ${esc(site.bio)}</p>
+    <h1 id="home-title">AI Product Management <span>AI Agents &amp; Automation</span> Product Development</h1>
+    <p class="home-bio">I’m <strong>${esc(site.name)}</strong>, a multidisciplinary product developer with a background in industrial design. I study engineering at ${esc(site.education[0][1])}. ${esc(site.bio)}</p>
     <div class="actions">${r.link('work/', 'Explore My Work', primary)}${r.link('research/', 'Research & Interests', button)}${r.link('about/', 'About Me', 'text-link hero-about')}${downloadCv}</div>
   </div>
   <figure class="hero-portrait image-frame">
@@ -49,8 +51,7 @@ export function createPages({ site, renderer: r, work, lab, byId, contactForm })
 </section>
 <section class="section shell selected-work" aria-labelledby="work-title" id="selected-work">
   ${sectionHeading('', 'Selected Projects', 'work-title', r.link('work/', 'View all work'))}
-  ${r.projectCard(knee, { featured: true, imageId: 'knee-exploded' })}
-  <div class="project-grid">${selected.map(project => r.projectCard(project)).join('')}</div>
+  <div class="project-grid">${selected.map(project => r.projectCard(project, project === knee ? { imageId: 'knee-exploded' } : {})).join('')}</div>
 </section>
 <section class="research-preview band" aria-labelledby="research-preview" id="research-interests">
   <div class="shell research-preview__inner">
@@ -61,7 +62,7 @@ export function createPages({ site, renderer: r, work, lab, byId, contactForm })
 <section class="shell section" aria-labelledby="lab-preview">
   ${sectionHeading('', 'Lab & Experiments', 'lab-preview', r.link('lab/', 'Explore the Lab'))}
   <p class="section-intro">Personal experiments with interactive systems, simulation and emerging technologies.</p>
-  <div class="project-grid">${lab.filter(project => project.featured).map(project => r.projectCard(project)).join('')}</div>
+  <div class="project-grid">${experiments.filter(project => project.featured || project.showInLab).map(project => r.projectCard(project)).join('')}</div>
 </section>
 <section class="section shell about-preview" aria-labelledby="about-preview">
   <div><p class="label">About Me</p><h2 id="about-preview">From industrial design to intelligent interaction.</h2></div>
@@ -74,7 +75,7 @@ export function createPages({ site, renderer: r, work, lab, byId, contactForm })
 ${callout(r, 'Contact', 'Let’s work together.', collaborationCopy, r.external(site.github, 'GitHub'))}`;
 
   const workBody = `
-${pageIntro('Work', 'Selected projects and professional practice across industrial design, human–AI interaction, product operations and learning technology.')}
+${pageIntro('Work', 'Explore AI workflows, desktop and web applications, physical prototypes and engineering research. Choose a field to narrow the list.')}
 <section class="shell directory" aria-label="Project directory">
   <div class="filter-bar" data-filter-group hidden>
     <div class="filters" role="group" aria-label="Filter work by field">
@@ -87,13 +88,19 @@ ${pageIntro('Work', 'Selected projects and professional practice across industri
 
   const labBody = `
 ${pageIntro('Experimental Lab', 'A space for personal experiments, emerging technologies, interactive systems, and ideas in development.')}
-<section class="shell directory" aria-label="Lab projects"><div class="project-grid lab-grid">${lab.map(project => r.projectCard(project)).join('')}</div></section>`;
+<section class="shell directory" aria-label="Lab projects"><div class="project-grid lab-grid">${experiments.map(project => r.projectCard(project)).join('')}</div></section>
+<section class="shell content-section editorial-split" aria-labelledby="skills-lab">
+  <h2 id="skills-lab">Open Source &amp; AI Skills</h2>
+  <div class="prose"><h3>${linkToProject(skill.id)}</h3><p>${esc(skill.summary)}</p>
+    <div class="actions">${r.projectActions(skill, 'card')}</div>
+  </div>
+</section>`;
 
   const researchBody = `
 ${pageIntro('Research', 'I explore how people understand and shape their experiences with interactive and intelligent systems. The questions here guide my design and prototyping practice.')}
 <div class="shell">
   <nav class="jump-nav" aria-label="Research sections">
-    <a href="#interests">Research directions</a><a href="#publications">Publications</a><a href="#ongoing">Ongoing exploration</a>
+    <a href="#interests">Research directions</a><a href="#publications">Publication &amp; patent</a><a href="#ongoing">Ongoing exploration</a>
   </nav>
   <section class="content-section editorial-split" id="interests">
     <div><h2>Research directions</h2></div>
@@ -103,13 +110,19 @@ ${pageIntro('Research', 'I explore how people understand and shape their experie
     </article>`).join('')}</div>
   </section>
   <section class="content-section editorial-split" id="publications">
-    <div><h2 id="publication-title">Publications</h2></div>
+    <div><h2 id="publication-title">Publication &amp; patent</h2></div>
     <div>${site.publications.map(paper => `<article class="publication">
       <p class="label">${esc(paper.journal)} · ${paper.year} · ${esc(paper.issue)}</p><h3>${esc(paper.title)}</h3>
       <p>${esc(paper.authors)}</p><p class="publication-contribution">${esc(paper.contribution)}</p><p>${esc(paper.summary)}</p>
       ${r.metrics(paper.metrics)}
       <div class="actions">${r.external(paper.url, 'Read publication', button)}${paper.methodsUrl ? r.external(paper.methodsUrl, 'Sample methods (PDF)') : ''}${r.external('https://doi.org/' + paper.doi, 'DOI ' + paper.doi)}</div>
-    </article>`).join('')}</div>
+    </article>`).join('')}
+    <article class="publication">
+      <p class="label">Chinese design patent · Granted ${site.patent.year}</p>
+      <h3>${esc(site.patent.title)}</h3>
+      <p>${esc(site.patent.number)}</p>
+      <div class="actions">${r.link(projectPath(byId.get('polyband')), 'Explore PolyBand')}</div>
+    </article></div>
   </section>
   <section class="content-section editorial-split" id="ongoing">
     <div><h2 id="research-title">Ongoing exploration</h2></div><div class="prose">
@@ -122,9 +135,9 @@ ${callout(r, 'Research collaboration', 'Compare questions and methods.', 'I welc
 
   const aboutBody = `
 <section class="shell about-intro" aria-labelledby="about-title">
-  <div><h1 id="about-title">${esc(site.name)}</h1><p class="lead">MSc Engineering student at The University of Hong Kong.<br>Background in industrial design.</p>
+  <div><h1 id="about-title">${esc(site.name)}</h1><p class="lead">Multidisciplinary product developer studying engineering at The University of Hong Kong.</p>
     <p>At SUSTech, I learned to study how people use everyday objects and translate those observations into product form and interaction. At HKU, I’m bringing electronics, software and AI into that practice.</p>
-    <p>I work from both sides of a prototype: how a system senses or acts, and how someone interprets that behaviour. I’m interested in human-centred intelligent systems where that relationship can be designed, built and evaluated.</p>
+    <p>My interest in AI product management starts with how people work. I interview users, write product requirements and build prototypes to test specific decisions, such as when to automate a task and when to ask someone to review the result.</p>
     <div class="actions">${downloadCv}<a class="${button}" href="${r.asset(site.portfolio)}" download>Download portfolio PDF</a>${r.link('contact/', 'Get in touch')}</div>
   </div>
   <figure class="image-frame">${r.image(site.portrait, { eager: true, sizes: '(max-width: 38rem) calc(100vw - 2.5rem), 490px' })}<figcaption>Wan Boyang at the University of Hong Kong</figcaption></figure>
@@ -136,14 +149,17 @@ ${callout(r, 'Research collaboration', 'Compare questions and methods.', 'I welc
   </section>
   <section class="content-section editorial-split" aria-labelledby="experience-title">
     <div><h2 id="experience-title">Experience</h2></div><div class="prose">
-      <p class="label">Internship · TORRAS</p><h3>${r.link(projectPath(byId.get('torras')), byId.get('torras').title, 'title-link')}</h3>
-      <p>Evaluated AI tools, structured information outputs and prototyped a visual reporting workflow for charging-industry updates.</p>
+      <h3>TORRAS · AI Product Intern</h3>
+      <p>I defined an industry intelligence product and wrote its requirements. Connecting Feishu AI Agents, WorkBuddy and Lovart reduced manual processing time by approximately 60%. I led three rounds of user feedback and iteration, helped launch three intelligence channels and supported their internal rollout.</p>
+      ${r.link(projectPath(byId.get('torras')), 'Explore the TORRAS workflow')}
+      <h3>UBTECH Robotics · Interaction Design Intern</h3>
+      <p>I developed a framework for defining AI personas through personality, behaviour and emotion. I built five agent prototypes in Coze and refined prompts and interactions over 32 rounds of dialogue testing. I also helped integrate and debug the agents on physical robots.</p>
     </div>
   </section>
   <section class="content-section editorial-split" aria-labelledby="research-title">
     <div><h2 id="research-title">Research</h2></div><div class="prose">
       <p>My current interests include physical and digital feedback, human–AI interaction, and learning through simulation.</p>
-      <div class="actions about-research-links">${r.link('research/', 'Research interests')}<a class="text-link" id="publication-title" href="${r.local('research/#publications')}">Publication and contribution</a></div>
+      <div class="actions about-research-links">${r.link('research/', 'Research interests')}<a class="text-link" id="publication-title" href="${r.local('research/#publications')}">Publication and patent</a></div>
     </div>
   </section>
   <section class="content-section editorial-split" aria-labelledby="skills-title">
@@ -152,7 +168,7 @@ ${callout(r, 'Research collaboration', 'Compare questions and methods.', 'I welc
   <section class="content-section editorial-split" aria-labelledby="achievements-title">
     <div><h2 id="achievements-title">Recognition</h2></div>
     <div class="award-stack">
-      <article><p class="label">2026 · Early-stage team award</p><h3>AIX Origin Hackathon · Third Place</h3><p>The ${r.link(projectPath(knee), 'KneeUp')} team earned this award for its initial concept. I developed the I-shaped motion structure and produced the team film.</p></article>
+      <article><p class="label">2026 · Early-stage team award</p><h3>AIx Origin Hackathon · Third Prize</h3><p>The ${r.link(projectPath(knee), 'KneeUp')} team earned this award for its initial concept. I developed the I-shaped motion structure and produced the team film.</p></article>
       <article><p class="label">Research recognition</p><h3>Challenge Cup · University-level First Prize</h3><p>For ${r.link('research/#publications', 'research on interpersonal relationships and psychological exhaustion')}. I am an equal-contribution co-author of the related paper.</p></article>
       <article><p class="label">Design patent</p><h3>PolyBand · Design patent holder</h3><p>I am listed as a patentee on a design patent related to ${r.link(projectPath(byId.get('polyband')), 'PolyBand')}. I led the project’s concept direction and team collaboration.</p></article>
     </div>
@@ -163,7 +179,7 @@ ${callout(r, 'Research collaboration', 'Compare questions and methods.', 'I welc
 </div>`;
 
   const contactBody = `<section class="shell contact-page" aria-labelledby="contact-title">
-    <div><h1 id="contact-title">Let’s talk.</h1><p class="lead">${esc(collaborationCopy)}</p>${r.external(site.github, 'Find me on GitHub')}</div>
+    <div><h1 id="contact-title">Let’s talk.</h1><p class="lead">${esc(collaborationCopy)}</p><div class="actions">${r.external(site.github, 'Find me on GitHub')}${r.external(site.linkedin, 'LinkedIn')}</div></div>
     <div class="form-panel"><h2>Send a message</h2>${contactForm}</div>
   </section>`;
 
@@ -171,9 +187,9 @@ ${callout(r, 'Research collaboration', 'Compare questions and methods.', 'I welc
 
   return [
     { route: '', title: `${site.name} — Design, Engineering & AI`, description: site.description, body: homeBody, imageId: homePortrait, pageClass: 'home-page' },
-    { route: 'work/', title: `Work — ${site.name}`, description: 'Portfolio projects in product design, HCI, AI systems, learning technology and professional practice.', body: workBody },
+    { route: 'work/', title: `Work — ${site.name}`, description: 'AI and automation, product design, software, engineering research and creative computing projects by Wan Boyang.', body: workBody },
     { route: 'research/', title: `Research — ${site.name}`, description: 'Wan Boyang’s research interests in physical computing, human–AI interaction and learning through simulation, with project evidence and publication details.', body: researchBody },
-    { route: 'lab/', title: `Experimental Lab — ${site.name}`, description: 'A collection of personal experiments in simulation, interaction and privacy-first intelligent systems.', body: labBody },
+    { route: 'lab/', title: `Experimental Lab — ${site.name}`, description: 'Interactive simulations and open-source tools for AI agents.', body: labBody },
     { route: 'about/', title: `About — ${site.name}`, description: 'Wan Boyang’s path from industrial design at SUSTech to engineering at HKU and human-centred hardware and software prototypes.', body: aboutBody, imageId: site.portrait, legacyPath: 'about.html' },
     { route: 'contact/', title: `Contact — ${site.name}`, description: 'Contact Wan Boyang about design and research collaboration, new opportunities or a portfolio project.', body: contactBody, legacyPath: 'contact.html' },
     { route: '404.html', title: `Page not found — ${site.name}`, description: 'This portfolio address could not be found.', body: missingBody, noIndex: true },
@@ -239,7 +255,7 @@ export function createCase({ site, renderer: r, project, collection, byId }) {
     <h2 id="glance-title">Project at a glance</h2>
     ${listRows([['Project type', project.projectType], ['My role', project.role], ...project.glance, ['Prototype status', project.prototypeScope]], 'list-rows glance-rows')}
   </section>` : '';
-  const body = `<article class="case-page${accentCase}">
+  const body = `<article class="case-page${accentCase}" data-case="${esc(project.slug)}">
   <header class="shell case-hero">
     <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
       <li>${r.link('', 'Home')}</li><li>${r.link(parent, parentLabel)}</li><li><span aria-current="page">${esc(project.title)}</span></li>

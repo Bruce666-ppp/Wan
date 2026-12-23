@@ -15,8 +15,8 @@
     "Product Innovation"
   ],
   "status": "Concept and mockup",
-  "featured": true,
-  "order": 6,
+  "featured": false,
+  "order": 11,
   "summary": "A modular instrument concept combining string, wind and percussion modules with a companion interface for guided play.",
   "role": "Project lead, user research and product definition",
   "cardContribution": "I led the modular product direction and coordinated how three instrument concepts fit into a shared guided-play experience.",

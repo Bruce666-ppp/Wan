@@ -1,0 +1,95 @@
+{
+  "id": "uav-motion-planning-skill",
+  "slug": "uav-motion-planning-skill",
+  "title": "UAV Motion Planning and Simulation Skill",
+  "subtitle": "Reusable planning and validation workflows for AI agents",
+  "collection": "work",
+  "category": "AI agent skills / Open source",
+  "projectType": "Engineering tool",
+  "filters": [
+    "ai-systems",
+    "engineering-research",
+    "software"
+  ],
+  "tags": [
+    "SKILL.md",
+    "Python",
+    "MATLAB"
+  ],
+  "status": "Open-source skill",
+  "featured": false,
+  "order": 6,
+  "summary": "An AI agent can use this skill to turn a UAV mission description into a timed path, diagnose tracking errors and check whether the simulated flight meets its constraints.",
+  "role": "Workflow design, agent instructions and simulation tools",
+  "cardContribution": "I packaged the planning workflow into instructions, worked examples and numerical checks for reuse across simulation tasks.",
+  "coverLabel": "SKILL.md · Agent workflow",
+  "coverImage": "skill-paths",
+  "gallery": [],
+  "liveUrl": "https://github.com/Bruce666-ppp/uav-motion-planning-skill/blob/main/SKILL.md",
+  "liveLabel": "Agent instructions",
+  "githubUrl": "https://github.com/Bruce666-ppp/uav-motion-planning-skill",
+  "relatedProjects": [
+    "quadrotor",
+    "pawthfinder"
+  ],
+  "contributions": [
+    [
+      "Engineering workflow",
+      "I separated path feasibility, trajectory timing and controller tracking so an agent can identify which step caused a failure."
+    ],
+    [
+      "Validation",
+      "I made clearance, checkpoint order and the final hold explicit checks before comparing completion times."
+    ]
+  ],
+  "sections": [
+    {
+      "id": "workflow",
+      "heading": "How an agent uses the skill",
+      "paragraphs": [
+        "Start with the mission geometry, units and success criteria. The agent reads the relevant workflow in SKILL.md and chooses the tools for the available data."
+      ],
+      "flow": [
+        [
+          "Plan",
+          "Build a collision-free path and generate a time-indexed reference."
+        ],
+        [
+          "Diagnose",
+          "Compare the reference with simulation logs. Check timing and tracking errors before tuning the controller."
+        ],
+        [
+          "Verify",
+          "Inspect the full return interval and report failed constraints alongside any timing improvement."
+        ]
+      ],
+      "images": [
+        "skill-comparison"
+      ],
+      "links": [
+        {
+          "repoPath": "blob/main/references/tools.md",
+          "label": "Numerical tool reference"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "heading": "Install and try an example",
+      "paragraphs": [
+        "For a project using the .agents/skills directory, place the repository contents in .agents/skills/uav-motion-planning/ with SKILL.md directly inside. Install requirements.txt in a Python environment if you need the numerical tools.",
+        "Try asking the agent to compare two return trajectories and report the first entry, any later exit and the earliest sustained hold. The examples use simulated data."
+      ],
+      "links": [
+        {
+          "repoPath": "#install",
+          "label": "Installation guide"
+        },
+        {
+          "repoPath": "blob/main/examples/README.md",
+          "label": "Worked examples"
+        }
+      ]
+    }
+  ]
+}

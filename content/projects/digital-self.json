@@ -12,7 +12,7 @@
     "Digital Identity"
   ],
   "status": "In Development",
-  "featured": true,
+  "featured": false,
   "order": 2,
   "summary": "A personal AI exploration of how people could manage an agent’s memory and inspect the sources it uses to represent them.",
   "role": "Research framing and system design",
@@ -77,5 +77,6 @@
         "When can an agent reasonably use a remembered preference, and when should it ask? Can a person understand which sources influenced an answer, see uncertainty and undo an incorrect assumption? These questions will guide evaluation of retrieval and identity settings."
       ]
     }
-  ]
+  ],
+  "unlisted": true
 }

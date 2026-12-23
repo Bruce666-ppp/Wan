@@ -704,5 +704,179 @@
     "layout": "contain",
     "alt": "MetroLab map showing a branch turnout preview and a speed-restricted curve",
     "caption": "Branch alignment and turnout preview · In-game capture"
+  },
+  "sign-art": {
+    "src": "assets/media/sign-art-960.webp",
+    "width": 960,
+    "height": 600,
+    "variants": [
+      {
+        "src": "assets/media/sign-art-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/sign-art-960.webp",
+        "width": 960
+      }
+    ],
+    "alt": "An autograph drawn across a framed landscape in Sign Madness",
+    "caption": "A completed signature on one of the random signing surfaces.",
+    "layout": "contain"
+  },
+  "sign-vase": {
+    "src": "assets/media/sign-vase-390.webp",
+    "width": 390,
+    "height": 844,
+    "variants": [
+      {
+        "src": "assets/media/sign-vase-390.webp",
+        "width": 390
+      }
+    ],
+    "alt": "Mobile signing controls below a curved vase",
+    "caption": "The same pen controls work on a curved surface.",
+    "layout": "portrait"
+  },
+  "warp-route": {
+    "src": "assets/media/warp-route-390.webp",
+    "width": 390,
+    "height": 844,
+    "variants": [
+      {
+        "src": "assets/media/warp-route-390.webp",
+        "width": 390
+      }
+    ],
+    "alt": "WarpGo route chart from Earth to Mars",
+    "caption": "From left to right, the route map, orbital chase view and wormhole passage.",
+    "layout": "contain"
+  },
+  "warp-chase": {
+    "src": "assets/media/warp-chase-390.webp",
+    "width": 390,
+    "height": 844,
+    "variants": [
+      {
+        "src": "assets/media/warp-chase-390.webp",
+        "width": 390
+      }
+    ],
+    "alt": "Ship in the 3D orbital chase view",
+    "caption": "The chase camera follows the booked route.",
+    "layout": "portrait"
+  },
+  "warp-jump": {
+    "src": "assets/media/warp-jump-430.webp",
+    "width": 430,
+    "height": 932,
+    "variants": [
+      {
+        "src": "assets/media/warp-jump-430.webp",
+        "width": 430
+      }
+    ],
+    "alt": "Wormhole transit on a ride to Andromeda",
+    "caption": "A speculative shortcut on the way to Andromeda.",
+    "layout": "portrait"
+  },
+  "uav-replay": {
+    "src": "assets/media/uav-replay-1600.webp",
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "src": "assets/media/uav-replay-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/uav-replay-1600.webp",
+        "width": 1600
+      }
+    ],
+    "alt": "3D flight replay with obstacles, five checkpoints and the return region",
+    "caption": "The interactive replay uses recorded simulation data.",
+    "layout": "contain"
+  },
+  "skill-paths": {
+    "src": "assets/media/skill-paths-1600.webp",
+    "width": 1600,
+    "height": 765,
+    "variants": [
+      {
+        "src": "assets/media/skill-paths-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/skill-paths-1600.webp",
+        "width": 1600
+      }
+    ],
+    "alt": "Planned routes through a synthetic obstacle course",
+    "caption": "A synthetic planning example from the skill documentation.",
+    "layout": "contain"
+  },
+  "skill-comparison": {
+    "src": "assets/media/skill-comparison-1600.webp",
+    "width": 1600,
+    "height": 797,
+    "variants": [
+      {
+        "src": "assets/media/skill-comparison-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/skill-comparison-1600.webp",
+        "width": 1600
+      }
+    ],
+    "alt": "Comparison chart of candidate plans in the simulated example",
+    "caption": "Example comparison generated with the skill’s numerical tools.",
+    "layout": "contain"
+  },
+  "qing-list": {
+    "src": "assets/media/qing-list-816.webp",
+    "width": 816,
+    "height": 1272,
+    "variants": [
+      {
+        "src": "assets/media/qing-list-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/qing-list-816.webp",
+        "width": 816
+      }
+    ],
+    "alt": "QingToDo task list and desktop controls in dark mode",
+    "caption": "The full list, three-task view and single-task strip share one task order.",
+    "layout": "contain"
+  },
+  "qing-compact": {
+    "src": "assets/media/qing-compact-640.webp",
+    "width": 640,
+    "height": 424,
+    "variants": [
+      {
+        "src": "assets/media/qing-compact-640.webp",
+        "width": 640
+      }
+    ],
+    "alt": "Compact window showing the top three tasks",
+    "caption": "The compact window keeps three priorities in view.",
+    "layout": "contain"
+  },
+  "qing-micro": {
+    "src": "assets/media/qing-micro-532.webp",
+    "width": 532,
+    "height": 88,
+    "variants": [
+      {
+        "src": "assets/media/qing-micro-532.webp",
+        "width": 532
+      }
+    ],
+    "alt": "QingToDo single-task strip",
+    "caption": "The narrowest mode keeps just the first task visible.",
+    "layout": "contain"
   }
 }

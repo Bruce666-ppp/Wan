@@ -1,0 +1,98 @@
+{
+  "id": "quadrotor",
+  "slug": "quadrotor",
+  "title": "Quadrotor Trajectory Planning & Control Simulation",
+  "subtitle": "A six-stage flight mission in MATLAB and Simulink",
+  "collection": "work",
+  "category": "Engineering research / Robotics",
+  "projectType": "Independent study",
+  "filters": [
+    "engineering-research",
+    "software"
+  ],
+  "tags": [
+    "MATLAB",
+    "Simulink",
+    "Motion planning"
+  ],
+  "status": "Simulation study",
+  "featured": true,
+  "order": 4,
+  "summary": "After five checkpoints, a simulated quadrotor reached its target in 6.48 s but drifted out. A second flight took 6.90 s and stayed inside.",
+  "role": "Independent research extension of my UAV coursework at The University of Hong Kong",
+  "cardContribution": "I compared 23 simulated flights and built a 3D replay to show why the fastest entry failed.",
+  "coverImage": "uav-replay",
+  "gallery": [],
+  "liveUrl": "https://bruce666-ppp.github.io/Quadrotor-Motion-Planning/",
+  "liveLabel": "Interactive replay",
+  "githubUrl": "https://github.com/Bruce666-ppp/Quadrotor-Motion-Planning",
+  "relatedProjects": [
+    "uav-motion-planning-skill",
+    "warpgo"
+  ],
+  "contributions": [
+    [
+      "Planning and control",
+      "I developed the planner and timing logic in MATLAB and evaluated tracking with the supplied Simulink dynamics model. I kept that model unchanged."
+    ],
+    [
+      "Analysis and visualisation",
+      "I compared crossing order, clearance and return stability, then turned recorded trajectories into a browser replay with synchronised views."
+    ]
+  ],
+  "sections": [
+    {
+      "id": "mission",
+      "heading": "Five crossings and a hold",
+      "paragraphs": [
+        "The vehicle must cross Ring 1, Gate 1, Ring 2, Ring 3 and Gate 2 in order. The sixth stage is a return to the target region. The clock rewards early entry only if the vehicle stays inside until the run ends."
+      ],
+      "flow": [
+        [
+          "Plan",
+          "An eight-neighbour A* search finds routes around obstacles. Dynamic programming selects a sequence of crossing directions."
+        ],
+        [
+          "Smooth",
+          "A constrained cubic B-spline preserves checkpoint centres and crossing tangents while smoothing the path."
+        ],
+        [
+          "Test",
+          "I varied trajectory timing, then checked the simulated flight against the mission constraints at 100 Hz."
+        ]
+      ]
+    },
+    {
+      "id": "return",
+      "heading": "Why 0.42 seconds mattered",
+      "paragraphs": [
+        "Only two of the 23 final trials passed all selection criteria. Trial 4 entered at 6.48 s but crossed back out at 6.54 s. Trial 3 entered at 6.90 s and stayed inside through 30 s. That 0.42 s difference changed which trajectory qualified as the fastest successful return."
+      ],
+      "notice": "All results come from simulation. The public repository provides replay data and visualisation code. The coursework model and controller implementation are excluded.",
+      "links": [
+        {
+          "livePath": "#failure",
+          "label": "Compare both returns"
+        },
+        {
+          "livePath": "brief-en.pdf",
+          "label": "Research brief (English PDF)"
+        },
+        {
+          "livePath": "brief-zh.pdf",
+          "label": "Research brief (Chinese PDF)"
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    [
+      "23",
+      "Simulated trials"
+    ],
+    [
+      "6.90 s",
+      "Fastest sustained return"
+    ]
+  ]
+}

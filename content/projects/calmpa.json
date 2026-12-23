@@ -7,7 +7,6 @@
   "category": "HCI",
   "projectType": "Individual project",
   "filters": [
-    "hci",
     "product-design"
   ],
   "tags": [
@@ -17,8 +16,8 @@
   ],
   "year": 2026,
   "status": "Functional prototype",
-  "featured": true,
-  "order": 2,
+  "featured": false,
+  "order": 5,
   "summary": "Calmpa makes long stretches of desk work visible. It detects continued presence, gradually closes its petals and opens them again when the person steps away.",
   "role": "Research, interaction design and hardware prototyping",
   "cardContribution": "I built the petal mechanism and integrated ultrasonic sensing, Arduino control and servo actuation.",

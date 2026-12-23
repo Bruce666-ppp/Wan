@@ -2,13 +2,13 @@
   "id": "kneeup",
   "slug": "kneeup",
   "title": "KneeUp",
-  "subtitle": "A pneumatic knee brace and digital training prototype",
+  "subtitle": "Intelligent Knee Rehabilitation System",
   "collection": "work",
   "category": "Product Design",
   "projectType": "Team project",
   "filters": [
     "product-design",
-    "hci"
+    "software"
   ],
   "tags": [
     "Wearable Interaction",
@@ -18,10 +18,10 @@
   "year": 2026,
   "status": "Team prototype",
   "featured": true,
-  "order": 1,
-  "summary": "KneeUp explores how a wearable can cue and support everyday knee movement. The team tested sensing and pneumatic actuation on a bench and built a separate interactive app and 3D showcase.",
-  "role": "Product strategy, interaction design and prototyping",
-  "cardContribution": "I developed the I-shaped motion concept, produced the 55-second film and helped map the digital training experience.",
+  "order": 2,
+  "summary": "KneeUp pairs a pneumatic knee support concept for hikers aged 60–75 with a training app. The team bench-tested the hardware and used simulated sensor data for digital feedback.",
+  "role": "Project Lead during refinement · Product strategy and interaction design",
+  "cardContribution": "I led the refinement phase across hardware and software, developed the I-shaped motion concept and produced the project film.",
   "coverImage": "knee-wear",
   "gallery": [
     "knee-exploded"
@@ -50,7 +50,7 @@
     ],
     [
       "Project coordination and documentation",
-      "I helped coordinate and document design decisions across the physical and digital work."
+      "During refinement, I led coordination across the hardware and software teams and documented decisions about fit, sensing and training feedback."
     ]
   ],
   "sections": [
@@ -58,7 +58,7 @@
       "id": "problem",
       "heading": "Human interaction and design context",
       "paragraphs": [
-        "The early team explored approachable ways to resume movement after long periods of sitting. The later showcase focuses on independently mobile older adults who want to keep walking and doing recreational activities.",
+        "The early team explored how to resume movement after long periods of sitting. During refinement we focused on hikers aged 60–75 who want to stay active.",
         "We worked from two design questions: how can a brace fit around a joint in motion, and how can feedback help someone make sense of a training session? These questions shaped choices about fit, movement cues and the information shown in the app."
       ]
     },
@@ -78,7 +78,7 @@
       "flow": [
         [
           "Early hackathon concept",
-          "The team developed the initial motion concept and presentation and received Third Place at the 2026 AIX Origin Hackathon."
+          "The team developed the initial motion concept and presentation and received Third Prize at the 2026 AIx Origin Hackathon."
         ],
         [
           "Later mechatronics project",
@@ -114,7 +114,7 @@
       "heading": "Digital system and 3D Lab",
       "paragraphs": [
         "The app prototype uses patient, coach and assist-level views, a body map and training exercises to show how someone could interpret a session. Its sEMG, pressure and angle streams are simulated. The browser pose demo offers a separate camera input.",
-        "The 3D Lab uses the team’s CAD to show the brace and how it is worn. Internal and heat-map views are schematic. The images distinguish the live showcase from the earlier interface work."
+        "For the 3D Lab, the 196 MB OBJ model was converted to a 4.4 MB Draco-compressed GLB. Visitors can inspect the brace and see how it is worn. Internal and heat-map views are schematic."
       ],
       "images": [
         "knee-apps",

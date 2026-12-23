@@ -1,0 +1,93 @@
+{
+  "id": "qingtodo",
+  "slug": "qingtodo",
+  "title": "QingToDo",
+  "subtitle": "Desktop Productivity Application",
+  "collection": "work",
+  "category": "Windows software",
+  "projectType": "Individual project",
+  "filters": [
+    "software"
+  ],
+  "tags": [
+    "C#",
+    "WPF",
+    "AI-assisted development"
+  ],
+  "status": "Released for Windows",
+  "featured": true,
+  "order": 3,
+  "summary": "QingToDo lets Windows users switch from their whole task list to three priorities or a single task without changing the order of their work.",
+  "role": "Independent Product Designer & Developer · AI-assisted coding",
+  "cardContribution": "I designed the three window modes, built the C# and WPF app with AI assistance and packaged a Windows installer.",
+  "coverImage": "qing-list",
+  "gallery": [],
+  "liveUrl": "https://bruce666-ppp.github.io/QingToDo/?lang=en",
+  "liveLabel": "Preview the app",
+  "githubUrl": "https://github.com/Bruce666-ppp/QingToDo",
+  "relatedProjects": [
+    "cargo-commander",
+    "sign-madness"
+  ],
+  "contributions": [
+    [
+      "Interaction design",
+      "I made the task order carry across views so that dragging a task to the top also changes what appears in the smallest window."
+    ],
+    [
+      "Development and delivery",
+      "I used AI-assisted coding to implement the desktop interface, local storage and reminders. I packaged and checked the installer separately from the app."
+    ]
+  ],
+  "sections": [
+    {
+      "id": "modes",
+      "heading": "One list, three windows",
+      "paragraphs": [
+        "Press Ctrl+1 to organise the full list, Ctrl+2 to keep the first three tasks in view or Ctrl+3 to show only the first. Reorder tasks by dragging or using the keyboard. The app saves changes locally and can remind you when a task is due."
+      ],
+      "images": [
+        "qing-compact",
+        "qing-micro"
+      ],
+      "links": [
+        {
+          "livePath": "guide/?lang=en",
+          "label": "Read the user guide"
+        }
+      ]
+    },
+    {
+      "id": "verification",
+      "heading": "What passed",
+      "paragraphs": [
+        "The release record reports 67 application checks, 18 checks on actual WPF windows and 18 installer checks. All three groups passed. These checks cover the documented Windows test environment."
+      ],
+      "links": [
+        {
+          "repoPath": "blob/main/app/验证记录.md",
+          "label": "View verification record (Chinese)"
+        },
+        {
+          "repoPath": "releases",
+          "label": "Windows releases"
+        }
+      ]
+    }
+  ],
+  "coverSet": [
+    "qing-list",
+    "qing-compact",
+    "qing-micro"
+  ],
+  "metrics": [
+    [
+      "67",
+      "Application checks passed"
+    ],
+    [
+      "18",
+      "WPF window checks passed"
+    ]
+  ]
+}

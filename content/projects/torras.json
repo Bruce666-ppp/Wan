@@ -7,7 +7,8 @@
   "category": "Professional Experience",
   "projectType": "Internship project",
   "filters": [
-    "professional-experience"
+    "professional-experience",
+    "ai-systems"
   ],
   "tags": [
     "Product Operations",
@@ -15,20 +16,20 @@
     "AI Systems"
   ],
   "status": "Internship MVP",
-  "featured": true,
-  "order": 5,
+  "featured": false,
+  "order": 10,
   "summary": "An AI-powered workflow that turns charging-industry updates into structured visual briefs for internal readers.",
-  "role": "Tool evaluation, agent configuration and workflow prototyping",
-  "cardContribution": "I tested AI tools, structured the brief in Feishu and prototyped its visual production.",
+  "role": "AI Product Intern · Product requirements, automation and user testing",
+  "cardContribution": "I wrote the product requirements and led three rounds of iteration with internal readers.",
   "metrics": [
     ["≈60%", "Reduction in manual processing time"],
-    ["3", "Intelligence columns launched"]
+    ["3", "Intelligence channels launched"]
   ],
   "coverImage": "torras-cover",
   "gallery": [],
   "relatedProjects": [
     "pawthfinder",
-    "digital-self"
+    "qingtodo"
   ],
   "legacyPath": "torras.html",
   "contributions": [
@@ -58,6 +59,7 @@
       "id": "process",
       "heading": "Workflow and MVP",
       "paragraphs": [
+        "I defined the product requirements and connected Feishu AI Agents, WorkBuddy and Lovart in a workflow for preparing visual briefs. I led three rounds of iteration based on feedback from internal readers.",
         "I tested the workflow in separate steps so each output could be reviewed. A recurring brief used topic sections, explicit coverage dates, short entries and source links. A schematic delivery format grouped the dated visual above a readable item list."
       ],
       "flow": [
@@ -79,7 +81,7 @@
       "id": "outcomes",
       "heading": "Results and delivery scope",
       "paragraphs": [
-        "The AI-powered industry intelligence workflow I prototyped reduced manual processing time by approximately 60%. The team launched three intelligence columns.",
+        "The AI-powered industry intelligence workflow I prototyped reduced manual processing time by approximately 60%. The team launched three intelligence channels. I supported the initial internal rollout.",
         "The published visual example separates Apple ecosystem news from regulatory updates. The workflow made preparation repeatable from structured notes to a saved visual. Final sending remained manual."
       ],
       "images": [
