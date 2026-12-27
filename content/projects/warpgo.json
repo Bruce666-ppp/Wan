@@ -2,7 +2,7 @@
   "id": "warpgo",
   "slug": "warpgo",
   "title": "WarpGo",
-  "subtitle": "Interstellar Ride-Hailing Simulator",
+  "subtitle": "What changes after a trip is booked?",
   "collection": "work",
   "category": "Creative computing / Interactive simulation",
   "projectType": "Individual experiment",
@@ -66,5 +66,8 @@
     "warp-route",
     "warp-chase",
     "warp-jump"
-  ]
+  ],
+  "decision": "Keep the quoted fare stable when a lane closure changes the arrival estimate.",
+  "evidence": "The chart and chase camera follow the same simulated flight. Prices and travel times are fictional.",
+  "next": "Compare the phase and fare in both views before and after a route change."
 }

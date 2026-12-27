@@ -2,7 +2,7 @@
   "id": "pawthfinder",
   "slug": "pico",
   "title": "Pico",
-  "subtitle": "Hybrid AI Recommendation System",
+  "subtitle": "Which care constraints should override a score?",
   "collection": "work",
   "category": "AI Systems",
   "projectType": "Team project",
@@ -18,12 +18,18 @@
   "status": "Team prototype",
   "featured": true,
   "order": 1,
-  "summary": "Pico helps prospective pet owners compare care needs with their daily routines. Expert rules screen out unsuitable matches before a neural network ranks the remaining options.",
+  "summary": "Pico helps prospective owners compare pet care with their daily routine. Rules exclude unsuitable options before a neural network ranks the rest.",
   "role": "Project Lead · Product definition, system planning and interaction design",
   "cardContribution": "As project lead, I coordinated the team and helped design the quiz, comparison flow and explanations.",
   "metrics": [
-    ["156", "Valid questionnaire responses"],
-    ["6,000", "Simulated profiles"]
+    [
+      "156",
+      "Valid questionnaire responses"
+    ],
+    [
+      "6,000",
+      "Simulated profiles"
+    ]
   ],
   "coverImage": "paw-cover",
   "gallery": [],
@@ -31,8 +37,8 @@
   "liveLabel": "Open Pico public demo",
   "githubUrl": "https://github.com/Bruce666-ppp/PICO-Pet-AI",
   "relatedProjects": [
+    "torras",
     "uav-motion-planning-skill",
-    "cargo-commander",
     "kneeup"
   ],
   "contributions": [
@@ -63,7 +69,8 @@
       "paragraphs": [
         "The team collected 156 valid responses through an exploratory questionnaire. We used patterns in those responses to generate 6,000 simulated profiles. Pairing each with eight real pet types produced 48,000 user–companion pairs.",
         "The earlier dataset contained 54,000 pairs across nine categories, including a virtual companion placeholder. The survey-informed experiment excludes that placeholder and uses a separate model from the one bundled with the demo.",
-        "We used mean squared error (MSE) to compare predicted scores with rule-derived targets and NDCG@3 to evaluate the top three results. These measures describe agreement with the rules on synthetic data. Real-world suitability remains untested."
+        "We used mean squared error (MSE) to compare predicted scores with rule-derived targets and NDCG@3 to evaluate the top three results. These measures describe agreement with the rules on synthetic data. Real-world suitability remains untested.",
+        "In the survey-informed experiment, 446 simulated users had enough options for a ranking comparison. The rule baseline scored 0.992187 on NDCG@3 and the MLP scored 0.989584. Because rules also shaped the labels, the comparison gives us a reason to question what the extra model contributes."
       ],
       "links": [
         {
@@ -126,5 +133,8 @@
       ]
     }
   ],
-  "legacyPath": "work/pawthfinder/index.html"
+  "legacyPath": "work/pawthfinder/index.html",
+  "decision": "A housing restriction can rule out a pet before any preference score enters the comparison.",
+  "evidence": "On synthetic targets, the rules ranked slightly better than the neural model.",
+  "next": "Compare both rankings against independent judgements and test whether people understand exclusions."
 }

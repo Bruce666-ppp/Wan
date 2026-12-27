@@ -878,5 +878,23 @@
     "alt": "QingToDo single-task strip",
     "caption": "The narrowest mode keeps just the first task visible.",
     "layout": "contain"
+  },
+  "network-cover": {
+    "src": "assets/media/network-1280.webp",
+    "width": 1280,
+    "height": 720,
+    "variants": [
+      {
+        "src": "assets/media/network-640.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/media/network-1280.webp",
+        "width": 1280
+      }
+    ],
+    "layout": "contain",
+    "alt": "An envelope travels from a computer through a router to a server on the bilingual Network 101 poster",
+    "caption": "Network 101 · Silent edition with Chinese and English captions"
   }
 }

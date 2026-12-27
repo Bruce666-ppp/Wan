@@ -2,7 +2,7 @@
   "id": "sign-madness",
   "slug": "sign-madness",
   "title": "Sign Madness",
-  "subtitle": "Interactive Digital Expression Platform",
+  "subtitle": "Where should a stroke land on a vase?",
   "collection": "work",
   "category": "Web application / Creative computing",
   "projectType": "Individual project",
@@ -57,6 +57,22 @@
       "paragraphs": [
         "A random object changes the space available for each signature. Put it back to see the ink in context, or finish signing to trigger a fan reaction."
       ]
+    },
+    {
+      "id": "controls",
+      "heading": "Three ways to end a stroke",
+      "paragraphs": [
+        "Putting the object back keeps the ink. Clear removes it. Done hands the item to the fan, even if the surface is blank. These actions let players check the result in context before committing."
+      ],
+      "links": [
+        {
+          "label": "Browser test scenarios",
+          "repoPath": "#browser-tests"
+        }
+      ]
     }
-  ]
+  ],
+  "decision": "Attach ink to the surface so it moves with the object when the player puts it back.",
+  "evidence": "The browser app maps pointer hits to a drawing texture and supports three interface languages.",
+  "next": "Test strokes near curved edges on physical touchscreens and check whether players can recover from mistakes."
 }

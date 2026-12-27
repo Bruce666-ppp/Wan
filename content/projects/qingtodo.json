@@ -2,7 +2,7 @@
   "id": "qingtodo",
   "slug": "qingtodo",
   "title": "QingToDo",
-  "subtitle": "Desktop Productivity Application",
+  "subtitle": "What should survive a window change?",
   "collection": "work",
   "category": "Windows software",
   "projectType": "Individual project",
@@ -44,7 +44,8 @@
       "id": "modes",
       "heading": "One list, three windows",
       "paragraphs": [
-        "Press Ctrl+1 to organise the full list, Ctrl+2 to keep the first three tasks in view or Ctrl+3 to show only the first. Reorder tasks by dragging or using the keyboard. The app saves changes locally and can remind you when a task is due."
+        "Press Ctrl+1 to organise the full list, Ctrl+2 to keep the first three tasks in view or Ctrl+3 to show only the first. Reorder tasks by dragging or using the keyboard. The app saves changes locally and can remind you when a task is due.",
+        "For example, move a report above a meeting in the full list. Switch to the smallest window and the report is visible. Finish it and the meeting takes its place. This gives all three views one rule for deciding what comes next."
       ],
       "images": [
         "qing-compact",
@@ -61,7 +62,8 @@
       "id": "verification",
       "heading": "What passed",
       "paragraphs": [
-        "The release record reports 67 application checks, 18 checks on actual WPF windows and 18 installer checks. All three groups passed. These checks cover the documented Windows test environment."
+        "The release record reports 67 application checks, 18 checks on actual WPF windows and 18 installer checks. All three groups passed. These checks cover the documented Windows test environment.",
+        "A logic check can confirm the next task. A window check can catch a misplaced panel after a display disconnects. An installer check covers a different failure, such as a migration that has to roll back."
       ],
       "links": [
         {
@@ -88,6 +90,13 @@
     [
       "18",
       "WPF window checks passed"
+    ],
+    [
+      "18",
+      "Installer checks passed"
     ]
-  ]
+  ],
+  "decision": "The top task stays the same as the window shrinks. Completing it promotes the next item.",
+  "evidence": "The release record separates application logic, real windows and installation checks.",
+  "next": "Watch first-time users reorder a list, switch modes and predict which task appears next."
 }

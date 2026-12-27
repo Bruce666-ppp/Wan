@@ -2,7 +2,7 @@
   "id": "kneeup",
   "slug": "kneeup",
   "title": "KneeUp",
-  "subtitle": "Intelligent Knee Rehabilitation System",
+  "subtitle": "What can a working air cell tell us?",
   "collection": "work",
   "category": "Product Design",
   "projectType": "Team project",
@@ -19,7 +19,7 @@
   "status": "Team prototype",
   "featured": true,
   "order": 2,
-  "summary": "KneeUp pairs a pneumatic knee support concept for hikers aged 60–75 with a training app. The team bench-tested the hardware and used simulated sensor data for digital feedback.",
+  "summary": "For hikers aged 60–75, our team explored how a pneumatic brace could fit a moving knee. We tested inflation on the bench and used simulated signals in the training app.",
   "role": "Project Lead during refinement · Product strategy and interaction design",
   "cardContribution": "I led the refinement phase across hardware and software, developed the I-shaped motion concept and produced the project film.",
   "coverImage": "knee-wear",
@@ -182,5 +182,8 @@
       "I produced the short film to introduce the design intent, show the wearing relationship and bring together footage of the team prototype."
     ]
   ],
-  "teamDeliverables": "The brace, electronics, pneumatic integration, web app and 3D Lab were team outputs."
+  "teamDeliverables": "The brace, electronics, pneumatic integration, web app and 3D Lab were team outputs.",
+  "decision": "Separate the question of whether the brace actuates from how a hiker understands its cues.",
+  "evidence": "The team demonstrated inflation on a bench. The training app uses simulated signals.",
+  "next": "Trace one time-stamped event from the sensor to the display before evaluating the combined experience."
 }

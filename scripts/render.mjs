@@ -105,7 +105,7 @@ export function createRenderer({ site, media, basePath, assets }) {
         <p>${esc(project.summary)}</p>
         <p class="project-card__contribution">${esc(project.cardContribution)}</p>
         ${metrics(project.metrics)}
-        ${tags(project.tags)}
+
         <div class="actions card-actions">${caseLink}${projectActions(project, 'card')}</div>
       </div>
     </article>`;
@@ -127,7 +127,7 @@ export function createRenderer({ site, media, basePath, assets }) {
       <div class="footer-content">
         <div class="footer-identity">${brand()}<p>${esc(site.name)}<br>${esc(site.tagline)}</p></div>
         <nav aria-label="Footer navigation"><ul>${navItems.slice(1).map(([route, label]) => `<li>${link(route, label, 'footer-link')}</li>`).join('')}</ul></nav>
-        <div class="footer-links">${external(site.github, 'GitHub', 'footer-link')}${external(site.linkedin, 'LinkedIn', 'footer-link')}<a class="footer-link" href="${asset(site.portfolio)}" download>Portfolio PDF</a></div>
+        <div class="footer-links">${external(site.github, 'GitHub', 'footer-link')}${external(site.linkedin, 'LinkedIn', 'footer-link')}</div>
       </div>
       <p class="footer-bottom">© <span data-year>${new Date().getFullYear()}</span> ${esc(site.name)}</p>
     </div></footer>`;
@@ -147,6 +147,7 @@ export function createRenderer({ site, media, basePath, assets }) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${esc(description)}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#0c1016">
   ${noIndex ? '<meta name="robots" content="noindex, follow">' : ''}
   <meta property="og:site_name" content="Wan.">
@@ -158,6 +159,7 @@ export function createRenderer({ site, media, basePath, assets }) {
   <meta property="og:image:alt" content="${esc(social.alt)}">
   <meta property="og:image:width" content="${social.width}">
   <meta property="og:image:height" content="${social.height}">
+  <meta name="twitter:image:alt" content="${esc(social.alt)}">
   <meta name="twitter:card" content="summary_large_image">
   <title>${completeTitle}</title>
   <link rel="canonical" href="${canonical}">

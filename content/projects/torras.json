@@ -2,7 +2,7 @@
   "id": "torras",
   "slug": "torras",
   "title": "TORRAS Industry Intelligence Automation",
-  "subtitle": "An AI-assisted workflow for recurring industry updates",
+  "subtitle": "Where an automated brief needs an editor",
   "collection": "work",
   "category": "Professional Experience",
   "projectType": "Internship project",
@@ -16,14 +16,20 @@
     "AI Systems"
   ],
   "status": "Internship MVP",
-  "featured": false,
-  "order": 10,
-  "summary": "An AI-powered workflow that turns charging-industry updates into structured visual briefs for internal readers.",
+  "featured": true,
+  "order": 0,
+  "summary": "At TORRAS, I prototyped a workflow that turns charging industry news into visual briefs. The team handled final delivery manually.",
   "role": "AI Product Intern · Product requirements, automation and user testing",
-  "cardContribution": "I wrote the product requirements and led three rounds of iteration with internal readers.",
+  "cardContribution": "I wrote the requirements and led three rounds of iteration with internal readers.",
   "metrics": [
-    ["≈60%", "Reduction in manual processing time"],
-    ["3", "Intelligence channels launched"]
+    [
+      "≈60%",
+      "Reduction in manual processing time"
+    ],
+    [
+      "3",
+      "Intelligence channels launched"
+    ]
   ],
   "coverImage": "torras-cover",
   "gallery": [],
@@ -81,7 +87,7 @@
       "id": "outcomes",
       "heading": "Results and delivery scope",
       "paragraphs": [
-        "The AI-powered industry intelligence workflow I prototyped reduced manual processing time by approximately 60%. The team launched three intelligence channels. I supported the initial internal rollout.",
+        "The project reported that the workflow reduced manual processing time by approximately 60%. This estimate covers manual preparation. The team launched three intelligence channels. I supported the initial internal rollout.",
         "The published visual example separates Apple ecosystem news from regulatory updates. The workflow made preparation repeatable from structured notes to a saved visual. Final sending remained manual."
       ],
       "images": [
@@ -96,5 +102,9 @@
         "Scheduled tasks could lose earlier constraints. I learned to stabilise reporting, visual production and delivery as distinct steps, then connect them using outputs simple enough to inspect and correct."
       ]
     }
-  ]
+  ],
+  "decision": "Keep dates and source links visible before turning an item into a graphic.",
+  "evidence": "Seven internal responses informed the brief. The team sent the finished updates manually.",
+  "next": "Time preparation and delivery separately, and track how often editors correct a source.",
+  "shortTitle": "TORRAS"
 }

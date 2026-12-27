@@ -2,7 +2,7 @@ import { esc, paragraphs, projectPath, sectionHeading } from './render.mjs';
 
 const button = 'button button--secondary';
 const primary = 'button button--primary';
-const collaborationCopy = 'I’m open to research collaboration and technical work in human–computer interaction, physical computing and intelligent interactive systems.';
+const collaborationCopy = 'I’m looking for product roles in AI applications, technical product management and intelligent hardware. I welcome conversations about product development and research.';
 
 function listRows(items, className = 'list-rows') {
   return `<dl class="${className}">${items.map(([title, detail]) => `<div><dt>${esc(title)}</dt><dd>${esc(detail)}</dd></div>`).join('')}</dl>`;
@@ -26,17 +26,17 @@ export function createPages({ site, renderer: r, work, lab, byId, contactForm })
   const skill = byId.get('uav-motion-planning-skill');
   const homePortrait = 'home-portrait';
   const downloadCv = site.cv ? `<a class="${button}" href="${r.asset(site.cv)}" download>Download CV</a>` : '';
-  const linkToProject = id => {
+  const linkToProject = (id, compact = false) => {
     const project = byId.get(id);
-    return r.link(projectPath(project), project.title);
+    return r.link(projectPath(project), compact ? project.shortTitle ?? project.title : project.title);
   };
 
   const homeBody = `
 <section class="shell home-hero" aria-labelledby="home-title">
   <div class="home-hero__copy">
     <p class="label hero-kicker">${esc(site.tagline)}</p>
-    <h1 id="home-title">AI Product Management <span>AI Agents &amp; Automation</span> Product Development</h1>
-    <p class="home-bio">I’m <strong>${esc(site.name)}</strong>, a multidisciplinary product developer with a background in industrial design. I study engineering at ${esc(site.education[0][1])}. ${esc(site.bio)}</p>
+    <h1 id="home-title">Wan Boyang<span>AI product development</span></h1>
+    <p class="home-bio">I studied industrial design and now study engineering at the University of Hong Kong. ${esc(site.bio)}</p>
     <div class="actions">${r.link('work/', 'Explore My Work', primary)}${r.link('research/', 'Research & Interests', button)}${r.link('about/', 'About Me', 'text-link hero-about')}${downloadCv}</div>
   </div>
   <figure class="hero-portrait image-frame">
@@ -46,7 +46,7 @@ export function createPages({ site, renderer: r, work, lab, byId, contactForm })
 </section>
 <section class="shell capabilities" aria-label="Capabilities and project evidence">
   <dl>${site.capabilities.map(([title, detail, ids]) => `<div>
-    <dt>${esc(title)}</dt><dd>${esc(detail)}<ul aria-label="Related projects">${ids.map(id => `<li>${linkToProject(id)}</li>`).join('')}</ul></dd>
+    <dt>${esc(title)}</dt><dd>${esc(detail)}<ul aria-label="Related projects">${ids.map(id => `<li>${linkToProject(id,true)}</li>`).join('')}</ul></dd>
   </div>`).join('')}</dl>
 </section>
 <section class="section shell selected-work" aria-labelledby="work-title" id="selected-work">
@@ -138,7 +138,7 @@ ${callout(r, 'Research collaboration', 'Compare questions and methods.', 'I welc
   <div><h1 id="about-title">${esc(site.name)}</h1><p class="lead">Multidisciplinary product developer studying engineering at The University of Hong Kong.</p>
     <p>At SUSTech, I learned to study how people use everyday objects and translate those observations into product form and interaction. At HKU, I’m bringing electronics, software and AI into that practice.</p>
     <p>My interest in AI product management starts with how people work. I interview users, write product requirements and build prototypes to test specific decisions, such as when to automate a task and when to ask someone to review the result.</p>
-    <div class="actions">${downloadCv}<a class="${button}" href="${r.asset(site.portfolio)}" download>Download portfolio PDF</a>${r.link('contact/', 'Get in touch')}</div>
+    <div class="actions">${downloadCv}${r.link('contact/', 'Get in touch')}</div>
   </div>
   <figure class="image-frame">${r.image(site.portrait, { eager: true, sizes: '(max-width: 38rem) calc(100vw - 2.5rem), 490px' })}<figcaption>Wan Boyang at the University of Hong Kong</figcaption></figure>
 </section>
@@ -150,7 +150,7 @@ ${callout(r, 'Research collaboration', 'Compare questions and methods.', 'I welc
   <section class="content-section editorial-split" aria-labelledby="experience-title">
     <div><h2 id="experience-title">Experience</h2></div><div class="prose">
       <h3>TORRAS · AI Product Intern</h3>
-      <p>I defined an industry intelligence product and wrote its requirements. Connecting Feishu AI Agents, WorkBuddy and Lovart reduced manual processing time by approximately 60%. I led three rounds of user feedback and iteration, helped launch three intelligence channels and supported their internal rollout.</p>
+      <p>I wrote the requirements for a briefing workflow using Feishu AI Agents, WorkBuddy and Lovart. The project reported approximately 60% less manual processing time. The team still sent the final briefs. I led three rounds of user feedback and iteration, helped launch three intelligence channels and supported their internal rollout.</p>
       ${r.link(projectPath(byId.get('torras')), 'Explore the TORRAS workflow')}
       <h3>UBTECH Robotics · Interaction Design Intern</h3>
       <p>I developed a framework for defining AI personas through personality, behaviour and emotion. I built five agent prototypes in Coze and refined prompts and interactions over 32 rounds of dialogue testing. I also helped integrate and debug the agents on physical robots.</p>
@@ -186,7 +186,7 @@ ${callout(r, 'Research collaboration', 'Compare questions and methods.', 'I welc
   const missingBody = `<section class="shell missing-page"><p class="label">404</p><h1>Page not found.</h1><p class="lead">The address may have changed. You can return home or browse the current projects.</p><div class="actions">${r.link('', 'Return home', primary)}${r.link('work/', 'Browse work', button)}</div></section>`;
 
   return [
-    { route: '', title: `${site.name} — Design, Engineering & AI`, description: site.description, body: homeBody, imageId: homePortrait, pageClass: 'home-page' },
+    { route: '', title: `${site.name} — AI Product Management, Software & Hardware`, description: site.description, body: homeBody, imageId: homePortrait, pageClass: 'home-page' },
     { route: 'work/', title: `Work — ${site.name}`, description: 'AI and automation, product design, software, engineering research and creative computing projects by Wan Boyang.', body: workBody },
     { route: 'research/', title: `Research — ${site.name}`, description: 'Wan Boyang’s research interests in physical computing, human–AI interaction and learning through simulation, with project evidence and publication details.', body: researchBody },
     { route: 'lab/', title: `Experimental Lab — ${site.name}`, description: 'Interactive simulations and open-source tools for AI agents.', body: labBody },
@@ -220,7 +220,7 @@ function video(r, key) {
 function renderContributions(project) {
   const className = 'list-rows contribution-rows';
   return `<section class="case-section prose" id="contribution">
-    <h2>My contributions</h2>
+    <h2>${esc(project.credit ?? "My contributions")}</h2>
     ${project.individualContributions ? `<h3>Work I completed individually</h3>${listRows(project.individualContributions, className)}<h3>Collaborative contributions</h3>` : ''}
     ${listRows(project.contributions, className)}
     ${project.teamDeliverables ? `<p class="case-note"><strong>Team deliverables</strong> ${esc(project.teamDeliverables)}</p>` : ''}
@@ -240,7 +240,7 @@ export function createCase({ site, renderer: r, project, collection, byId }) {
   const accentCase = project.slug === 'digital-self' ? ' case--digital' : '';
   const caseActions = `<div class="actions case-hero__actions">
     ${hasActions ? r.projectActions(project) : project.slug === 'digital-self' ? '<a class="button button--secondary" href="#architecture">Explore the architecture</a>' : ''}
-    <a class="text-link" href="#contribution">My contributions</a>
+    <a class="text-link" href="#contribution">${esc(project.credit ?? "My contributions")}</a>
   </div>`;
   const openingMedia = openingFilm ? `<section class="case-hero__film" id="${esc(openingFilm.id)}" aria-labelledby="film-title">
     <h2 id="film-title">${esc(openingFilm.heading)}</h2>
@@ -267,7 +267,7 @@ export function createCase({ site, renderer: r, project, collection, byId }) {
         <div class="case-hero__aside">
           <p>${esc(project.summary)}</p>
           ${r.metrics(project.metrics)}
-          <p class="case-role"><strong>My role</strong> ${esc(project.role)}</p>
+          <p class="case-role"><strong>${esc(project.credit ?? "My role")}</strong> ${esc(project.role)}</p>
         </div>
         ${openingFilm ? '' : caseActions}
       </div>
@@ -276,13 +276,14 @@ export function createCase({ site, renderer: r, project, collection, byId }) {
     </div>
     <div class="case-meta">${project.collection === 'work' ? `<span>${esc(project.status)}</span>` : ''}${r.tags(project.tags)}</div>
   </header>
+  <dl class="shell verdict">${[["Design decision",project.decision],["Evidence",project.evidence],["Next test",project.next]].map(([label,text])=>`<div><dt>${label}</dt><dd>${esc(text)}</dd></div>`).join("")}</dl>
   ${projectGlance}
   <div class="shell case-layout">
-    <aside class="case-toc">
+    <aside class="case-toc" id="contents">
       <nav aria-label="On this page"><p class="label">On this page</p><ul>
         ${openingFilm ? `<li><a href="#${esc(openingFilm.id)}">${esc(openingFilm.heading)}</a></li>` : ''}
         ${project.glance ? '<li><a href="#at-a-glance">Project at a glance</a></li>' : ''}
-        <li><a href="#contribution">My contributions</a></li>
+        <li><a href="#contribution">${esc(project.credit ?? "My contributions")}</a></li>
         ${sectionList.map(section => `<li><a href="#${esc(section.id)}">${esc(section.heading)}</a></li>`).join('')}
         ${showGallery ? '<li><a href="#gallery">Gallery</a></li>' : ''}
       </ul></nav>
@@ -299,6 +300,7 @@ export function createCase({ site, renderer: r, project, collection, byId }) {
         ${section.links?.length ? `<ul class="case-resources">${section.links.map(entry => `<li>${projectResource(r, project, entry)}</li>`).join('')}</ul>` : ''}
       </section>`).join('')}
       ${showGallery ? `<section class="case-section" id="gallery"><h2>Gallery</h2>${figures(r, project.gallery)}</section>` : ''}
+      <a class="text-link" href="#contents">Back to contents ↑</a>
       ${hasActions ? `<section class="case-section case-end"><h2>Explore the project</h2><div class="actions">${r.projectActions(project, 'end')}</div></section>` : ''}
     </div>
   </div>
