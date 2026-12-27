@@ -2,7 +2,7 @@
   "id": "digital-self",
   "slug": "digital-self",
   "title": "Digital Self",
-  "subtitle": "Exploring personal AI agents, memory, and digital identity",
+  "subtitle": "When should an agent ask again?",
   "collection": "lab",
   "category": "Personal AI",
   "projectType": "Individual exploration",
@@ -78,5 +78,8 @@
       ]
     }
   ],
-  "unlisted": true
+  "unlisted": true,
+  "decision": "Give the owner a way to inspect a remembered claim and correct it.",
+  "evidence": "The public material describes a proposed architecture.",
+  "next": "Use fictional records to check that a withdrawn preference stops influencing answers."
 }

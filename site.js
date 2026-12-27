@@ -41,7 +41,7 @@ if (grid) {
       const url = new URL(location.href);
       if (button.dataset.filter === 'all') url.searchParams.delete('filter');
       else url.searchParams.set('filter', button.dataset.filter);
-      history.pushState(null, '', url);
+      try { history.pushState(null, '', url); } catch { location.href = url.href; return; }
       displayFilter();
     });
   }
@@ -51,23 +51,23 @@ if (grid) {
   window.addEventListener('popstate', displayFilter);
 }
 
-const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-if (!motion.matches && 'IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting || !entry.target.getClientRects().length) continue;
-      observer.unobserve(entry.target);
-      if (!motion.matches) entry.target.animate(
-        [{ opacity: .82, transform: 'translateY(5px)' }, { opacity: 1, transform: 'translateY(0)' }],
-        { duration: 300, easing: 'cubic-bezier(.2, .7, .25, 1)' },
-      );
-    }
-  }, { threshold: .12 });
-
-  for (const element of document.querySelectorAll('.home-page .selected-work, .home-page .research-preview, .home-page .about-preview')) observer.observe(element);
-  motion.addEventListener('change', () => {
-    if (motion.matches) {
-      for (const animation of document.getAnimations()) animation.cancel();
-    }
-  });
+// Keep a native, accessible outline even if scripts are unavailable.
+const outline = document.querySelector('.case-toc nav');
+if (outline) {
+  const links = [...outline.querySelectorAll('a')];
+  const targets = links.map(link => document.getElementById(link.hash.slice(1)));
+  let scheduled = false;
+  function refresh() {
+    scheduled = false;
+    const current = targets.filter(node => node && node.getBoundingClientRect().top <= 145).at(-1);
+    links.forEach((link,i) => {
+      if (targets[i] === current) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', () => {
+    if (!scheduled) requestAnimationFrame(refresh);
+    scheduled = true;
+  }, {passive:true});
+  refresh();
 }

@@ -2,8 +2,8 @@
   "name": "Wan Boyang",
   "github": "https://github.com/Bruce666-ppp",
   "siteUrl": "https://bruce666-ppp.github.io/Wan/",
-  "description": "Wan Boyang is a multidisciplinary product developer studying engineering at The University of Hong Kong. Explore AI agents, software, intelligent hardware and simulation research.",
-  "bio": "I turn user research into working products, from AI agents that prepare industry briefs to wearable prototypes that respond to movement.",
+  "description": "Wan Boyang, an engineering master’s student at HKU, presents AI product decisions at TORRAS, a pet recommender, wearable prototypes and Windows software.",
+  "bio": "At TORRAS, I wrote the requirements for an AI briefing tool and led three rounds of feedback. I also build software and wearable prototypes.",
   "education": [
     [
       "Current · Master’s studies",
@@ -50,7 +50,10 @@
       "contribution": "Co-first author, listed second.",
       "summary": "The study uses questionnaires and interviews to examine how family, friendship and romantic relationships relate to psychological exhaustion among university students.",
       "metrics": [
-        ["197", "Valid questionnaires in the romantic attachment analysis"]
+        [
+          "197",
+          "Valid questionnaires in the romantic attachment analysis"
+        ]
       ],
       "methodsUrl": "https://bcpublication.org/index.php/SJOHSS/article/download/8779/8722/11549#page=6",
       "url": "https://bcpublication.org/index.php/SJOHSS/article/view/8779",
@@ -89,27 +92,35 @@
   "tagline": "Design × Engineering × AI",
   "capabilities": [
     [
-      "Hardware & Physical Computing",
-      "Arduino, sensors, actuators, CAD and physical prototyping.",
+      "AI product management",
+      "Where should a person review an AI decision?",
       [
-        "calmpa",
-        "kneeup"
-      ]
-    ],
-    [
-      "Software & Intelligent Systems",
-      "AI agents, explainable recommendations, desktop tools and interactive simulations.",
-      [
-        "cargo-commander",
+        "torras",
         "pawthfinder"
       ]
     ],
     [
-      "Human-Centred Design & Research",
-      "User research, interaction design, product development and prototype evaluation.",
+      "Technical product management",
+      "What counts as a successful return or a safe load?",
+      [
+        "quadrotor",
+        "cargo-commander"
+      ]
+    ],
+    [
+      "Intelligent hardware",
+      "How does a sensor reading become a physical cue?",
       [
         "kneeup",
         "calmpa"
+      ]
+    ],
+    [
+      "Product development",
+      "What happens when a window or drawing surface changes?",
+      [
+        "qingtodo",
+        "sign-madness"
       ]
     ]
   ],

@@ -2,7 +2,7 @@
   "id": "quadrotor",
   "slug": "quadrotor",
   "title": "Quadrotor Trajectory Planning & Control Simulation",
-  "subtitle": "A six-stage flight mission in MATLAB and Simulink",
+  "subtitle": "When does a return count?",
   "collection": "work",
   "category": "Engineering research / Robotics",
   "projectType": "Independent study",
@@ -16,7 +16,7 @@
     "Motion planning"
   ],
   "status": "Simulation study",
-  "featured": true,
+  "featured": false,
   "order": 4,
   "summary": "After five checkpoints, a simulated quadrotor reached its target in 6.48 s but drifted out. A second flight took 6.90 s and stayed inside.",
   "role": "Independent research extension of my UAV coursework at The University of Hong Kong",
@@ -94,5 +94,9 @@
       "6.90 s",
       "Fastest sustained return"
     ]
-  ]
+  ],
+  "decision": "Only compare flight times after checking that the vehicle stays inside the target.",
+  "evidence": "Two of 23 trials qualified. The 6.48 s entry failed just 0.06 s later.",
+  "next": "Replay near-boundary cases with different sampling intervals to check sensitivity.",
+  "shortTitle": "Quadrotor"
 }

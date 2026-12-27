@@ -1,0 +1,73 @@
+{
+  "id": "network-101",
+  "slug": "network-101",
+  "title": "Network 101",
+  "subtitle": "Can one message carry a whole lesson?",
+  "collection": "work",
+  "category": "Technical communication",
+  "projectType": "Explainer film",
+  "filters": [
+    "creative-computing"
+  ],
+  "tags": [
+    "Bilingual captions",
+    "Remotion",
+    "Canvas"
+  ],
+  "status": "Silent edition",
+  "order": 12,
+  "featured": false,
+  "summary": "A bilingual film follows one message from a computer to a server. Everyday examples introduce addresses, routing and web requests to first-time learners.",
+  "role": "Technical communication sample",
+  "credit": "Project scope",
+  "cardContribution": "The silent edition pairs 13 chapters with Chinese and English captions.",
+  "coverImage": "network-cover",
+  "liveUrl": "https://bruce666-ppp.github.io/network-101-animation/",
+  "liveLabel": "Watch the film",
+  "githubUrl": "https://github.com/Bruce666-ppp/network-101-animation",
+  "relatedProjects": [
+    "cargo-commander",
+    "metrolab"
+  ],
+  "contributions": [
+    [
+      "Learning sequence",
+      "A hotel room introduces the idea of delivering to the right destination. A parcel moving between stops illustrates forwarding."
+    ],
+    [
+      "Published materials",
+      "The release includes the film, bilingual transcript, timing data and separate SRT and VTT files."
+    ]
+  ],
+  "sections": [
+    {
+      "id": "chapters",
+      "heading": "Follow the message",
+      "paragraphs": [
+        "Start at 00:46 for addresses and ports. At 01:43, follow the next hop through a local network. Return at 10:42 to see how the pieces fit together when someone opens a web page."
+      ],
+      "links": [
+        {
+          "livePath": "subtitles/en-US.vtt",
+          "label": "English captions (VTT)"
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "heading": "Keeping text and motion together",
+      "paragraphs": [
+        "Frame markers tie each line of text to the scene. React and Remotion coordinate the sequence, while Canvas combines rendered Blender layers with labels, transitions and captions. The HTML player serves a silent 1080p film at 30 frames per second."
+      ],
+      "links": [
+        {
+          "label": "Production notes and chapter list",
+          "repoPath": "#readme"
+        }
+      ]
+    }
+  ],
+  "decision": "Keep the message in view while the explanation moves from addresses to routing and the web.",
+  "evidence": "The published film runs for 12 minutes and 56 seconds. Learning outcomes remain open.",
+  "next": "Pause before the next hop and ask a new viewer where the message should go and why."
+}

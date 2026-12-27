@@ -2,7 +2,7 @@
   "id": "cargo-commander",
   "slug": "cargo-commander",
   "title": "Cargo Commander",
-  "subtitle": "An interactive learning experience for aircraft loading and balance",
+  "subtitle": "Why did a balanced load fail inspection?",
   "collection": "work",
   "category": "Learning Technology",
   "projectType": "Individual project",
@@ -27,8 +27,9 @@
   "liveLabel": "Play the game",
   "githubUrl": "https://github.com/Bruce666-ppp/Cargo-Commander",
   "relatedProjects": [
+    "network-101",
     "metrolab",
-    "pawthfinder"
+    "quadrotor"
   ],
   "contributions": [
     [
@@ -101,5 +102,8 @@
         }
       ]
     }
-  ]
+  ],
+  "decision": "Show enough precision for players to understand which side of the limit a load falls on.",
+  "evidence": "A playthrough exposed a rounding mismatch. The display and inspection now agree near the boundary.",
+  "next": "Ask learners to predict the effect of moving a crate in an unfamiliar layout before seeing the gauge."
 }

@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 const base = '/Wan/';
 const { cv } = JSON.parse(await readFile(new URL('../content.json', import.meta.url), 'utf8'));
 const destinations = {
+  'network-101': ['Network 101','https://bruce666-ppp.github.io/network-101-animation/','https://github.com/Bruce666-ppp/network-101-animation'],
   qingtodo: ['QingToDo', 'https://bruce666-ppp.github.io/QingToDo/?lang=en', 'https://github.com/Bruce666-ppp/QingToDo'],
   quadrotor: ['Quadrotor Trajectory Planning & Control Simulation', 'https://bruce666-ppp.github.io/Quadrotor-Motion-Planning/', 'https://github.com/Bruce666-ppp/Quadrotor-Motion-Planning'],
   'uav-motion-planning-skill': ['UAV Motion Planning and Simulation Skill', 'https://github.com/Bruce666-ppp/uav-motion-planning-skill/blob/main/SKILL.md', 'https://github.com/Bruce666-ppp/uav-motion-planning-skill'],
@@ -50,10 +51,10 @@ test('homepage identity, portrait and actions fit above the desktop fold', async
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto(base);
   await page.evaluate(() => document.fonts.ready);
-  const hero = page.getByRole('region', { name: 'AI Product Management AI Agents & Automation Product Development' });
+  const hero = page.getByRole('region', { name: 'Wan Boyang AI product development' });
   await expect(hero.getByRole('heading', { level: 1 })).toBeInViewport({ ratio: 1 });
   await expect(hero.getByText('Design × Engineering × AI')).toBeInViewport({ ratio: 1 });
-  await expect(hero.getByText(/I’m Wan Boyang, a multidisciplinary product developer/)).toBeInViewport({ ratio: 1 });
+  await expect(hero.getByText(/I studied industrial design and now/)).toBeInViewport({ ratio: 1 });
   const portrait = hero.getByRole('img', { name: 'Wan Boyang in front of the University of Hong Kong sign on campus' });
   await expect(portrait).toBeInViewport({ ratio: 1 });
   await expect(portrait).toHaveAttribute('srcset', /home-portrait-600\.webp.*home-portrait-1080\.webp/);
@@ -61,7 +62,7 @@ test('homepage identity, portrait and actions fit above the desktop fold', async
   await expect(page.getByRole('heading', { level: 2, name: 'From industrial design to intelligent interaction.' })).toBeVisible();
   await expect(page.locator('.research-preview dt')).toHaveCount(3);
   const capabilities = page.getByRole('region', { name: 'Capabilities and project evidence' });
-  await expect(capabilities.locator('dt')).toHaveText(['Hardware & Physical Computing', 'Software & Intelligent Systems', 'Human-Centred Design & Research']);
+  await expect(capabilities.locator('dt')).toHaveText(['AI product management','Technical product management','Intelligent hardware','Product development']);
   await expect(capabilities.getByRole('link', { name: 'Cargo Commander' })).toHaveAttribute('href', base + 'work/cargo-commander/');
   for (const [name, route] of [['Explore My Work', 'work/'], ['Research & Interests', 'research/'], ['About Me', 'about/']]) {
     const action = hero.getByRole('link', { name, exact: true });
@@ -82,7 +83,7 @@ test('featured links, all case cards, external URLs and deep refresh', async ({ 
   await page.goto(base);
   const featuredKnee = page.locator('#selected-work [data-project="kneeup"]');
   await expect(featuredKnee.locator('img')).toHaveAttribute('src', /knee-exploded/);
-  await expect(page.locator('#selected-work h3')).toHaveText(['Pico', 'KneeUp', 'QingToDo', destinations.quadrotor[0]]);
+  await expect(page.locator('#selected-work h3')).toHaveText([destinations.torras[0],'Pico', 'KneeUp', 'QingToDo']);
   await expect(featuredKnee.getByText(/Team project/)).toBeVisible();
   await expect(featuredKnee.getByRole('link', { name: 'Open live showcase' })).toHaveAttribute('href', destinations.kneeup[1]);
   await page.goto(base + 'work/');
@@ -118,8 +119,9 @@ test('featured links, all case cards, external URLs and deep refresh', async ({ 
     }
     await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toBeVisible();
     await expect(page.locator('.case-sections > section').first()).toHaveAttribute('id', 'contribution');
+    await expect(page.locator('.verdict dt')).toHaveText(['Design decision','Evidence','Next test']);
     const contribution = page.locator('#contribution');
-    await expect(contribution.getByRole('heading', { level: 2, name: 'My contributions' })).toBeVisible();
+    await expect(contribution.getByRole('heading', { level: 2, name: slug === 'network-101' ? 'Project scope' : 'My contributions' })).toBeVisible();
     await expect(contribution.locator('dl > div').first()).not.toBeEmpty();
     await expect(page.getByRole('heading', { name: 'Related projects' })).toBeVisible();
     expect((await page.reload()).status()).toBe(200);
@@ -216,7 +218,7 @@ test('research evidence, publication details and optional CV links', async ({ pa
   await expect(page.locator('.award-stack')).toContainText('Early-stage team award');
   await expect(page.locator('.award-stack')).toContainText('AIx Origin Hackathon · Third Prize');
   await expect(page.locator('.award-stack')).toContainText('PolyBand · Design patent holder');
-  await expect(page.locator('main').getByRole('link', { name: 'Download portfolio PDF' })).toHaveAttribute('href', base + 'assets/Portfolio.pdf');
+  await expect(page.locator('main').getByRole('link', { name: 'Download portfolio PDF' })).toHaveCount(0);
   for (const route of ['about/', '']) {
     await page.goto(base + route);
     const download = page.getByRole('link', { name: 'Download CV' });
@@ -228,8 +230,8 @@ test('research evidence, publication details and optional CV links', async ({ pa
 test('Work filters persist through refresh, direct URL and history', async ({ page }) => {
   await page.goto(base + 'work/');
   const filters = page.getByRole('group', { name: 'Filter work by field' });
-  await expect(page.locator('[data-project]:visible')).toHaveCount(11);
-  for (const [label, count] of [['Hardware & Product Design', 3], ['Software', 8], ['AI & Automation', 3], ['Engineering Research', 2], ['Creative Computing', 3], ['Professional Experience', 1]]) {
+  await expect(page.locator('[data-project]:visible')).toHaveCount(12);
+  for (const [label, count] of [['Hardware & Product Design', 3], ['Software', 8], ['AI & Automation', 3], ['Engineering Research', 2], ['Creative Computing', 4], ['Professional Experience', 1]]) {
     const button = filters.getByRole('button', { name: label, exact: true });
     await button.click();
     await expect(button).toHaveAttribute('aria-pressed', 'true');
@@ -244,9 +246,9 @@ test('Work filters persist through refresh, direct URL and history', async ({ pa
   await expect(page.locator('[data-project]:visible')).toHaveCount(1);
   await filters.getByRole('button', { name: 'All', exact: true }).click();
   await expect(page).toHaveURL(base + 'work/');
-  await expect(page.locator('[data-project]:visible')).toHaveCount(11);
+  await expect(page.locator('[data-project]:visible')).toHaveCount(12);
   await page.goto(base + 'work/?filter=unrecognised');
-  await expect(page.locator('[data-project]:visible')).toHaveCount(11);
+  await expect(page.locator('[data-project]:visible')).toHaveCount(12);
 });
 
 test('mobile discovery, simulation evidence and agent documentation', async ({ page }) => {
@@ -326,7 +328,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
   });
 }
 
-test('legacy URLs, custom nested 404, PDF and partial video download', async ({ page, request }) => {
+test('legacy URLs, custom nested 404, retired PDF and partial video download', async ({ page, request }) => {
   for (const [legacy, canonical] of [['kneeup.html', 'work/kneeup/'], ['polyband.html', 'work/polyband/'], ['torras.html', 'work/torras/'], ['about.html', 'about/'], ['contact.html', 'contact/'], ['work/pawthfinder/', 'work/pico/']]) {
     expect((await page.goto(base + legacy)).status()).toBe(200);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://bruce666-ppp.github.io/Wan/' + canonical);
@@ -345,7 +347,7 @@ test('legacy URLs, custom nested 404, PDF and partial video download', async ({ 
   await expect(page.getByRole('heading', { name: 'Page not found.' })).toBeVisible();
   await page.getByRole('link', { name: 'Return home' }).click();
   await expect(page).toHaveURL(base);
-  expect((await request.head(base + 'assets/Portfolio.pdf')).headers()['content-type']).toBe('application/pdf');
+  expect((await request.head(base + 'assets/Portfolio.pdf')).status()).toBe(404);
   const sample = await request.get(base + 'assets/kneeup-promo.mp4', { headers: { Range: 'bytes=0-1023' } });
   expect(sample.status()).toBe(206);
   expect((await sample.body()).length).toBe(1024);
@@ -387,7 +389,7 @@ test('navigation and case content work without JavaScript', async ({ browser }) 
     await page.goto(base);
     await menu(page).locator('summary').click();
     await menu(page).getByRole('link', { name: 'Work', exact: true }).click();
-    await expect(page.locator('[data-project]:visible')).toHaveCount(11);
+    await expect(page.locator('[data-project]:visible')).toHaveCount(12);
     await page.locator('[data-project="calmpa"] .title-link').click();
     await expect(page.getByRole('heading', { level: 1, name: 'Calmpa' })).toBeVisible();
   } finally {

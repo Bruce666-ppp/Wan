@@ -2,7 +2,7 @@
   "id": "polyband",
   "slug": "polyband",
   "title": "PolyBand",
-  "subtitle": "A modular product concept for learning and making music",
+  "subtitle": "Which part of making music comes first?",
   "collection": "work",
   "category": "Product Design",
   "projectType": "Team project",
@@ -86,13 +86,10 @@
       ],
       "images": [
         "poly-feedback"
-      ],
-      "links": [
-        {
-          "label": "View the original portfolio PDF",
-          "asset": "assets/Portfolio.pdf"
-        }
       ]
     }
-  ]
+  ],
+  "decision": "Start with one module and a guided song before asking beginners to coordinate a group.",
+  "evidence": "A handling mockup informed the grip. Sensor input and connected play remain proposals.",
+  "next": "Observe a beginner connecting a single module and producing a first note."
 }

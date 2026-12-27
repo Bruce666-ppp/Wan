@@ -2,7 +2,7 @@
   "id": "calmpa",
   "slug": "calmpa",
   "title": "Calmpa",
-  "subtitle": "A working physical prototype for calmer breaks",
+  "subtitle": "Can a reminder stay at the edge of attention?",
   "collection": "work",
   "category": "HCI",
   "projectType": "Individual project",
@@ -101,5 +101,8 @@
         }
       ]
     }
-  ]
+  ],
+  "decision": "Let the petals close gradually while the desk is occupied. Leave the break decision with the person.",
+  "evidence": "The mechanism responds to presence, but objects near the sensor can change its reading.",
+  "next": "Log false triggers, then compare noticeability and interruption in desk sessions."
 }

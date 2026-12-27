@@ -2,7 +2,7 @@
   "id": "metrolab",
   "slug": "metrolab",
   "title": "MetroLab",
-  "subtitle": "A railway planning and operations simulation set in Hong Kong",
+  "subtitle": "How does a track become a service?",
   "collection": "lab",
   "category": "Transport Simulation",
   "projectType": "Individual project",
@@ -82,5 +82,8 @@
         }
       ]
     }
-  ]
+  ],
+  "decision": "Show geometry and costs before construction, then make demand and finances visible during operation.",
+  "evidence": "The simulation combines published map data with estimated trips. It has no validated ridership forecast.",
+  "next": "Hold the network fixed, vary the dispatch interval and trace the effect on transfers."
 }

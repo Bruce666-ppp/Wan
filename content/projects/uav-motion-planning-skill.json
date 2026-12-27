@@ -2,7 +2,7 @@
   "id": "uav-motion-planning-skill",
   "slug": "uav-motion-planning-skill",
   "title": "UAV Motion Planning and Simulation Skill",
-  "subtitle": "Reusable planning and validation workflows for AI agents",
+  "subtitle": "Can an agent explain a failed run?",
   "collection": "work",
   "category": "AI agent skills / Open source",
   "projectType": "Engineering tool",
@@ -91,5 +91,8 @@
         }
       ]
     }
-  ]
+  ],
+  "decision": "Check geometry, timing and tracking separately before suggesting controller changes.",
+  "evidence": "The published workflow includes numerical checks and worked simulation examples.",
+  "next": "Give the agent incomplete logs and see whether it identifies the missing evidence before ranking runs."
 }

@@ -51,6 +51,7 @@ async function checkReference(file, raw) {
 }
 
 for (const [file, html] of docs) {
+  assert.doesNotMatch(html, /file:\/\/|[A-Z]:[\\/]Users|\/Users\/|\/home\/|assets\/Portfolio\.pdf|[\w.+-]+@[\w.-]+\.[a-z]{2,}/i, file);
   assert.match(html, /<html lang="en">/, file);
   assert.match(html, /name="viewport"/, file);
   assert.match(html, /name="description" content="[^"]+"/, `${file}: missing description`);

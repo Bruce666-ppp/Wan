@@ -32,6 +32,7 @@ for (const project of projects) {
     || !['work', 'lab'].includes(project.collection) || byId.size !== projects.length) {
     throw new Error(`Incomplete or duplicate project: ${id}`);
   }
+  if (!project.decision || !project.evidence || !project.next) throw new Error('Missing decision or validation for ' + id);
   slugs.add(id);
   if (project.collection === 'lab' && !statuses.has(project.status)) throw new Error(`Unknown Lab status: ${id}`);
   if (project.collection === 'work' && (!project.filters?.length || !project.filters.every(key => filters.has(key)))) {
