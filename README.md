@@ -1,5 +1,14 @@
 # Wan Boyang Portfolio
 
+<p align="center">
+  <a href="https://bruce666-ppp.github.io/Wan/"><strong>🌐 Visit Live Website · Explore Portfolio →</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://bruce666-ppp.github.io/Wan/">https://bruce666-ppp.github.io/Wan/</a>
+</p>
+
+
 Wan. is a static portfolio for Wan Boyang’s projects, research and technical experiments. Node.js 20 or later generates independent HTML pages for GitHub Pages. The site uses vanilla JavaScript and a locally hosted Space Grotesk font.
 
 ## Preview and test
