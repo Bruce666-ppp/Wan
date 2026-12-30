@@ -305,22 +305,11 @@
     "caption": "Mobile public entry point · Browser capture"
   },
   "cargo-cover": {
-    "src": "assets/media/cargo-cover-1280.webp",
-    "width": 1280,
-    "height": 651,
-    "variants": [
-      {
-        "src": "assets/media/cargo-cover-640.webp",
-        "width": 640
-      },
-      {
-        "src": "assets/media/cargo-cover-1280.webp",
-        "width": 1280
-      }
-    ],
-    "alt": "Two actual game scenes showing Harbor Base and the developed Northstar island",
-    "caption": "Game gallery · Harbor Base and Northstar",
-    "layout": "contain"
+    "src": "assets/media/cargo-map-cover.webp",
+    "width": 1266,
+    "height": 861,
+    "alt": "Cargo Commander island map with airports and delivery routes",
+    "caption": "Cargo Commander · Campaign route map"
   },
   "cargo-loading": {
     "src": "assets/media/cargo-loading-1265.webp",
@@ -780,22 +769,11 @@
     "layout": "portrait"
   },
   "uav-replay": {
-    "src": "assets/media/uav-replay-1600.webp",
-    "width": 1600,
-    "height": 900,
-    "variants": [
-      {
-        "src": "assets/media/uav-replay-640.webp",
-        "width": 640
-      },
-      {
-        "src": "assets/media/uav-replay-1600.webp",
-        "width": 1600
-      }
-    ],
-    "alt": "3D flight replay with obstacles, five checkpoints and the return region",
-    "caption": "The interactive replay uses recorded simulation data.",
-    "layout": "contain"
+    "src": "assets/media/quadrotor-trajectory-cover.webp",
+    "width": 921,
+    "height": 720,
+    "alt": "Recorded Simulink flight replay with a quadrotor, five checkpoints, obstacles and a blue trajectory",
+    "caption": "The interactive replay uses recorded simulation data."
   },
   "skill-paths": {
     "src": "assets/media/skill-paths-1600.webp",

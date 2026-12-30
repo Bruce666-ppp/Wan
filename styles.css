@@ -187,6 +187,7 @@ main:focus { outline: none; }
 .skill-label { color: var(--accent); padding: .6rem 1rem; font: .875rem ui-monospace, monospace; border-left: 3px solid currentColor; }
 .project-media--pico { background: #f2f3f4; }
 .project-media--cargo-commander { background: #10304a; }
+.project-media--cargo-commander img { object-position: center bottom; }
 .project-media--polyband { background: #242a36; }
 .project-media--calmpa { background: #d5d0d9; }
 @media (hover: hover) and (pointer: fine) {
@@ -313,7 +314,10 @@ main:focus { outline: none; }
 .timeline li:last-child { padding-bottom: 0; }
 .timeline li::before { content: ""; width: .55rem; height: .55rem; position: absolute; top: .35rem; left: calc(-1.25rem - .3rem); border-radius: 50%; background: var(--accent); }
 .timeline h3 { margin-block: .4rem .45rem; }
-.timeline .program { margin-bottom: .4rem; color: var(--text); }
+.timeline .program { margin-bottom: .4rem; color: var(--text); font: 600 1.15rem/1.4 var(--display-font); }
+.timeline .education-degree { color: var(--text); }
+.timeline .education-focus { margin-top: .45rem; }
+.timeline .education-focus strong { color: var(--text); }
 .list-rows > div { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); gap: .4rem 1.35rem; border-top: 1px solid var(--border); padding-block: .85rem; }
 .list-rows > div:last-child { border-bottom: 1px solid var(--border); }
 .list-rows dt { font: 600 1.08rem/1.4 var(--display-font); }

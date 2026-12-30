@@ -145,7 +145,7 @@ ${callout(r, 'Research collaboration', 'Compare questions and methods.', 'I welc
 <div class="shell">
   <section class="content-section editorial-split" aria-labelledby="education-title">
     <div><h2 id="education-title">Education</h2></div>
-    <ol class="timeline">${site.education.map(([date, institution, program, detail]) => `<li><p class="label">${esc(date)}</p><h3>${esc(institution)}</h3><p class="program">${esc(program)}</p><p>${esc(detail)}</p></li>`).join('')}</ol>
+    <ol class="timeline">${site.education.map(([date, institution, program, detail]) => `<li><h3>${esc(institution)}</h3><p class="program">${esc(program)}</p><p class="education-degree">${esc(date)}</p><p class="education-focus"><strong>Focus:</strong> ${esc(detail)}</p></li>`).join('')}</ol>
   </section>
   <section class="content-section editorial-split" aria-labelledby="experience-title">
     <div><h2 id="experience-title">Experience</h2></div><div class="prose">
