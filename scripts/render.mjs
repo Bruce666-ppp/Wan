@@ -86,6 +86,7 @@ export function createRenderer({ site, media, basePath, assets }) {
   function projectActions(project, location = 'hero') {
     return [
       project.liveUrl && external(project.liveUrl, project.liveLabel ?? 'Open project', location === 'hero' || location === 'lab' ? 'button button--primary' : 'text-link'),
+      project.downloadMp4 && external(project.downloadMp4, 'Download MP4'),
       project.githubUrl && external(project.githubUrl, location === 'card' || location === 'lab' ? 'GitHub' : 'View source on GitHub', location === 'hero' ? 'button button--secondary' : 'text-link'),
     ].filter(Boolean).join('');
   }
@@ -102,7 +103,7 @@ export function createRenderer({ site, media, basePath, assets }) {
     const title = project.caseUrl ? `<a class="title-link" href="${caseHref}">${esc(project.title)}</a>` : link(route, project.title, 'title-link');
     const filmHeading = project.filmTitle ? `<p><strong>${esc(project.filmTitle)}</strong><br><span lang="zh-CN">${esc(project.filmTitleZh)}</span></p>` : '';
     const actions = featured
-      ? projectActions(project, 'lab') + usage + caseLink
+      ? projectActions(project, 'lab') + usage + caseLink + (project.downloadSubtitles ? external(project.downloadSubtitles, 'Download bilingual subtitles') : '')
       : caseLink + projectActions(project, 'card');
     return `<article class="${classes}" data-project="${esc(project.slug)}" data-filters="${esc(filters)}">
       ${caption ? `<figure class="project-card__figure">${coverLink}<figcaption>${esc(caption)}</figcaption></figure>` : coverLink}

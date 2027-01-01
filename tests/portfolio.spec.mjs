@@ -258,6 +258,9 @@ test('Work tiers, uniform covers and independent Lab directories', async ({ page
     await expect(films.first().locator('.card-actions .button')).toHaveAttribute('href', destinations['network-101'][1]);
     const ai = films.nth(1);
     await expect(ai).toHaveAttribute('data-project', 'ai-101');
+    const release = 'https://github.com/Bruce666-ppp/AI-101/releases/download/ep01-r02/';
+    await expect(ai.getByRole('link', { name: 'Download MP4' })).toHaveAttribute('href', release + 'EP01.mp4');
+    await expect(ai.getByRole('link', { name: 'Download bilingual subtitles' })).toHaveAttribute('href', release + 'EP01.zh-en.srt');
     await expect(ai.locator('.card-actions .button')).toHaveAttribute('href', 'https://bruce666-ppp.github.io/AI-101/#watch');
     await expect(ai.getByRole('link', { name: 'GitHub', exact: true })).toHaveAttribute('href', 'https://github.com/Bruce666-ppp/AI-101');
     await expect(ai.getByRole('link', { name: 'Read the case study', exact: true })).toHaveAttribute('href', 'https://github.com/Bruce666-ppp/AI-101/blob/main/README.md');
