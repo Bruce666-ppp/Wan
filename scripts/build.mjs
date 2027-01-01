@@ -19,6 +19,14 @@ const [site, media, contactForm, ...projects] = await Promise.all([
 const work = projects.filter(project => project.collection === 'work').sort((left, right) => left.order - right.order);
 const lab = projects.filter(project => project.collection === 'lab' && !project.unlisted).sort((left, right) => left.order - right.order);
 const byId = new Map(projects.map(project => [project.id, project]));
+const directoryIds = Object.values(site.directories).flat();
+if (new Set(directoryIds).size !== directoryIds.length ||
+    directoryIds.some(id => !byId.has(id) || byId.get(id).unlisted)) {
+  throw new Error('Duplicate, missing or unlisted directory entry');
+}
+const directories = Object.fromEntries(Object.entries(site.directories)
+  .map(([key, ids]) => [key, ids.map(id => byId.get(id))]));
+const portfolio = [...directories.featured, ...directories.selected];
 const slugs = new Set();
 const filters = new Set(site.workFilters.map(([id]) => id));
 const statuses = new Set(['Active', 'In Development', 'Experimental', 'Archived']);
@@ -53,12 +61,12 @@ const assets = new Set([
 ]);
 const renderer = createRenderer({ site, media, basePath, assets });
 const pages = [
-  ...createPages({ site, renderer, work, lab, byId, contactForm }),
+  ...createPages({ site, renderer, work, directories, byId, contactForm }),
   // Keep existing Lab bookmarks working without listing paused projects in discovery or search.
   ...projects.filter(project => project.unlisted).map(project => ({
     ...createCase({ site, renderer, project, collection: [project], byId }), noIndex: true,
   })),
-  ...[...work, ...lab].map(project => createCase({ site, renderer, project, collection: project.collection === 'work' ? work : lab, byId })),
+  ...[...work, ...lab].map(project => createCase({ site, renderer, project, collection: portfolio.includes(project) ? portfolio : [project], byId })),
 ];
 
 const files = new Map();

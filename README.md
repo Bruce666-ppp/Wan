@@ -41,9 +41,11 @@ Install Playwright’s Chromium once with npx playwright install chromium. Then 
 | scripts/check.mjs and tests/ | Static and browser regression checks |
 | assets/ and assets/media/ | Original public portfolio assets and optimised project visuals |
 
-Add a project record to content/projects/. Give it a unique id and slug, a collection of work or lab, a display order, a category, a project type, tags, a summary, a role, contributions and sections. Include decision, evidence and next for the case summary. Use cardContribution for the personal work highlighted in the card. A project with an associated cover uses an ID in content/media.json. Set featured to true to include it on Home. Projects appear automatically in their collection and receive an independent case-study page. The Lab status can be Active, In Development, Experimental or Archived. Add public live and source URLs to the project record when verified. Work filter codes come from content.json.
+Add a project record to content/projects/. Give it a unique id and slug, a collection of work or lab, a display order, a category, a project type, tags, a summary, a role, contributions and sections. Include decision, evidence and next for the case summary. Use cardContribution for the personal work highlighted in the card. A project with an associated cover uses an ID in content/media.json. Set featured to true to include it on Home. Keep collection and slug stable because they determine the public URL. The directories object in content.json controls membership and display order in Featured Work, Selected Work, Skill Lab and Video Lab. Each listed ID belongs to exactly one directory. Home uses the separate featured flag and project order. An omitted project keeps its case page and sitemap entry. Set unlisted for a public noindex page outside the sitemap.
 
-Use showInLab for a Work experiment that also belongs in the Lab preview. Both cards point to the same case study. Set unlisted on a paused Lab project to keep the original URL accessible while excluding it from the Lab index, project pager and sitemap. Remove inbound related-project and research links separately. Unlisted pages remain public.
+Skill and video directories live at /Wan/lab/skills/ and /Wan/lab/videos/. The original skill and film case pages keep their /Wan/work/ URLs. For a skill, usageLink can name a section ID in its case study. Verify live and source links before publication.
+
+PersonaLab uses a capture of its public homepage. Competition-Explorer uses docs/discover.png from its repository, where the app is now called Opportunity Explorer.
 
 Set cv in content.json to a public CV PDF under assets/ to enable the download on Home and About. Leave it null until the CV is available. The legacy PolyBand PDF is excluded from the site because its cover conflicts with the team credit.
 
@@ -59,4 +61,4 @@ The production workflow builds and publishes dist/ from main. Repository Setting
 
 The original about.html, contact.html, kneeup.html, torras.html and polyband.html URLs remain available. The Pico case study is at [work/pico/](https://bruce666-ppp.github.io/Wan/work/pico/) and also renders at its legacy path work/pawthfinder/. Legacy pages point to their canonical URLs and carry a noindex directive. The build serves each project from its own HTML file so it can be opened and refreshed directly.
 
-Network 101 uses responsive copies of the poster from the [silent edition](https://github.com/Bruce666-ppp/network-101-animation). The media retains its original rights. The case describes the released work without assigning individual production credits.
+Network 101 uses responsive copies of the poster from the [film repository](https://github.com/Bruce666-ppp/network-101-animation). The media retains its original rights. The case describes the released work without assigning individual production credits.

@@ -19,11 +19,13 @@ function callout(renderer, label, heading, copy, secondary = '') {
   </div></section>`;
 }
 
-export function createPages({ site, renderer: r, work, lab, byId, contactForm }) {
+export function createPages({ site, renderer: r, work, directories, byId, contactForm }) {
   const knee = byId.get('kneeup');
   const selected = work.filter(project => project.featured);
-  const experiments = [...lab, ...work.filter(project => project.showInLab)];
-  const skill = byId.get('uav-motion-planning-skill');
+  const labs = [
+    ['skills', 'Skill Lab', 'Reusable agent skills and workflows for engineering tasks.', 'M8 6 2 12l6 6m8-12 6 6-6 6M14 3l-4 18'],
+    ['videos', 'Video Lab', 'Short films that explain technology through everyday scenes.', 'M5 3v18l15-9Z'],
+  ];
   const homePortrait = 'home-portrait';
   const downloadCv = site.cv ? `<a class="${button}" href="${r.asset(site.cv)}" download>Download CV</a>` : '';
   const linkToProject = (id, compact = false) => {
@@ -60,9 +62,9 @@ export function createPages({ site, renderer: r, work, lab, byId, contactForm })
   </div>
 </section>
 <section class="shell section" aria-labelledby="lab-preview">
-  ${sectionHeading('', 'Lab & Experiments', 'lab-preview', r.link('lab/', 'Explore the Lab'))}
-  <p class="section-intro">Personal experiments with interactive systems, simulation and emerging technologies.</p>
-  <div class="project-grid">${experiments.filter(project => project.featured || project.showInLab).map(project => r.projectCard(project)).join('')}</div>
+  ${sectionHeading('', 'Exploring Next', 'lab-preview', r.link('lab/', 'Explore the Lab'))}
+  <p class="section-intro">I’m curious about how people work with AI agents on personal devices, and how physical controls can make those interactions easier to understand.</p>
+  <ul class="tags interests">${['Human–AI Interaction', 'AI Agents & Personal Computing', 'Intelligent Hardware & Physical Interaction', 'Creative Technology'].map(topic => `<li>${topic}</li>`).join('')}</ul>
 </section>
 <section class="section shell about-preview" aria-labelledby="about-preview">
   <div><p class="label">About Me</p><h2 id="about-preview">From industrial design to intelligent interaction.</h2></div>
@@ -75,7 +77,7 @@ export function createPages({ site, renderer: r, work, lab, byId, contactForm })
 ${callout(r, 'Contact', 'Let’s work together.', collaborationCopy, r.external(site.github, 'GitHub'))}`;
 
   const workBody = `
-${pageIntro('Work', 'Explore AI workflows, desktop and web applications, physical prototypes and engineering research. Choose a field to narrow the list.')}
+${pageIntro('Work', 'Explore AI workflows, desktop and web applications, physical prototypes and engineering research. Choose a field to narrow the list.', '<nav class="actions" aria-label="Work sections"><a class="text-link" href="#featured-work">Featured Work ↓</a><a class="text-link" href="#selected-work">Selected Work ↓</a></nav>')}
 <section class="shell directory" aria-label="Project directory">
   <div class="filter-bar" data-filter-group hidden>
     <div class="filters" role="group" aria-label="Filter work by field">
@@ -83,18 +85,25 @@ ${pageIntro('Work', 'Explore AI workflows, desktop and web applications, physica
     </div>
     <p class="filter-result" role="status" aria-live="polite" data-filter-result></p>
   </div>
-  <div class="project-grid" data-work-grid>${work.map(project => r.projectCard(project)).join('')}</div>
-</section>`;
-
-  const labBody = `
-${pageIntro('Experimental Lab', 'A space for personal experiments, emerging technologies, interactive systems, and ideas in development.')}
-<section class="shell directory" aria-label="Lab projects"><div class="project-grid lab-grid">${experiments.map(project => r.projectCard(project)).join('')}</div></section>
-<section class="shell content-section editorial-split" aria-labelledby="skills-lab">
-  <h2 id="skills-lab">Open Source &amp; AI Skills</h2>
-  <div class="prose"><h3>${linkToProject(skill.id)}</h3><p>${esc(skill.summary)}</p>
-    <div class="actions">${r.projectActions(skill, 'card')}</div>
+  <div data-work-grid>
+    ${[['featured', 'Featured Work'], ['selected', 'Selected Work']].map(([key, title]) => `
+      <section id="${key}-work" class="work-tier" aria-labelledby="${key}-heading">
+        ${sectionHeading('', title, key + '-heading')}
+        <div class="project-grid ${key}-grid">${directories[key].map(project => r.projectCard(project)).join('')}</div>
+      </section>`).join('')}
   </div>
 </section>`;
+
+  const labIntro = 'A personal space for exploring AI skills, building reusable tools and creating technology-driven media.';
+  const labBody = `
+${pageIntro('Personal Lab', 'Tools, Skills & Creative Media', `<p>${labIntro}</p>`)}
+<nav class="shell directory project-grid" aria-label="Personal Lab collections">
+  ${labs.map(([key, title, description, path]) => `
+    <a class="lab-entry" id="${key}-lab" href="${r.local('lab/' + key + '/')}">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>
+      <h2>${title} <span aria-hidden="true">→</span></h2><p>${description}</p>
+    </a>`).join('')}
+</nav>`;
 
   const researchBody = `
 ${pageIntro('Research', 'I explore how people understand and shape their experiences with interactive and intelligent systems. The questions here guide my design and prototyping practice.')}
@@ -189,7 +198,14 @@ ${callout(r, 'Research collaboration', 'Compare questions and methods.', 'I welc
     { route: '', title: `${site.name} — AI Product Management, Software & Hardware`, description: site.description, body: homeBody, imageId: homePortrait, pageClass: 'home-page' },
     { route: 'work/', title: `Work — ${site.name}`, description: 'AI and automation, product design, software, engineering research and creative computing projects by Wan Boyang.', body: workBody },
     { route: 'research/', title: `Research — ${site.name}`, description: 'Wan Boyang’s research interests in physical computing, human–AI interaction and learning through simulation, with project evidence and publication details.', body: researchBody },
-    { route: 'lab/', title: `Experimental Lab — ${site.name}`, description: 'Interactive simulations and open-source tools for AI agents.', body: labBody },
+    { route: 'lab/', title: `Personal Lab — Tools, Skills & Creative Media — ${site.name}`, description: labIntro, body: labBody },
+    ...labs.map(([key, title, description]) => ({
+      route: `lab/${key}/`, title: `${title} — ${site.name}`, description, active: 'lab/', inSection: true,
+      body: `${pageIntro(title, description, r.link('lab/', '← Personal Lab'))}
+        <section class="shell directory" aria-label="${title} entries">
+          ${directories[key].map(project => r.projectCard(project, { featured: true })).join('')}
+        </section>`,
+    })),
     { route: 'about/', title: `About — ${site.name}`, description: 'Wan Boyang’s path from industrial design at SUSTech to engineering at HKU and human-centred hardware and software prototypes.', body: aboutBody, imageId: site.portrait, legacyPath: 'about.html' },
     { route: 'contact/', title: `Contact — ${site.name}`, description: 'Contact Wan Boyang about design and research collaboration, new opportunities or a portfolio project.', body: contactBody, legacyPath: 'contact.html' },
     { route: '404.html', title: `Page not found — ${site.name}`, description: 'This portfolio address could not be found.', body: missingBody, noIndex: true },
@@ -229,7 +245,9 @@ function renderContributions(project) {
 
 export function createCase({ site, renderer: r, project, collection, byId }) {
   const route = projectPath(project);
-  const [parent, parentLabel] = project.collection === 'lab' ? ['lab/', 'Lab'] : ['work/', 'Work'];
+  const skill = site.directories.skills.includes(project.id);
+  const film = site.directories.videos.includes(project.id);
+  const [parent, parentLabel] = skill ? ['lab/skills/', 'Skill Lab'] : film ? ['lab/videos/', 'Video Lab'] : project.collection === 'lab' ? ['lab/', 'Lab'] : ['work/', 'Work'];
   const index = collection.indexOf(project);
   const previous = collection[index - 1];
   const next = collection[index + 1];
@@ -274,7 +292,7 @@ export function createCase({ site, renderer: r, project, collection, byId }) {
       ${openingMedia}
       ${openingFilm ? caseActions : ''}
     </div>
-    <div class="case-meta">${project.collection === 'work' ? `<span>${esc(project.status)}</span>` : ''}${r.tags(project.tags)}</div>
+    <div class="case-meta">${project.status && project.collection === 'work' ? `<span>${esc(project.status)}</span>` : ''}${r.tags(project.tags)}</div>
   </header>
   <dl class="shell verdict">${[["Design decision",project.decision],["Evidence",project.evidence],["Next test",project.next]].map(([label,text])=>`<div><dt>${label}</dt><dd>${esc(text)}</dd></div>`).join("")}</dl>
   ${projectGlance}
@@ -311,10 +329,10 @@ export function createCase({ site, renderer: r, project, collection, byId }) {
       return `<article><p class="label">${esc(related.category)}</p><h3>${r.link(projectPath(related), related.title, 'title-link')}</h3><p>${esc(related.summary)}</p></article>`;
     }).join('')}</div>
   </section>
-  <nav class="shell project-pager" aria-label="Project navigation">
+  ${collection.length > 1 ? `<nav class="shell project-pager" aria-label="Project navigation">
     ${previous ? `<a rel="prev" href="${r.local(projectPath(previous))}"><span>Previous project</span><strong>${esc(previous.title)}</strong></a>` : r.link(parent, `Back to ${parentLabel}`)}
     ${next ? `<a rel="next" href="${r.local(projectPath(next))}"><span>Next project</span><strong>${esc(next.title)}</strong></a>` : r.link(parent, `All ${parentLabel} projects`)}
-  </nav>
+  </nav>` : ''}
 </article>`;
-  return { route, title: `${project.title} — ${site.name}`, description: project.summary, body, active: parent, imageId: project.coverImage, inSection: true, legacyPath: project.legacyPath };
+  return { route, title: `${project.title} — ${site.name}`, description: project.summary, body, active: skill || film ? 'lab/' : parent, imageId: project.coverImage, inSection: true, legacyPath: project.legacyPath };
 }

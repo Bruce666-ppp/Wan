@@ -22,6 +22,7 @@
   "summary": "An AI agent can use this skill to turn a UAV mission description into a timed path, diagnose tracking errors and check whether the simulated flight meets its constraints.",
   "role": "Workflow design, agent instructions and simulation tools",
   "cardContribution": "I packaged the planning workflow into instructions, worked examples and numerical checks for reuse across simulation tasks.",
+  "usageLink": "usage",
   "coverLabel": "SKILL.md · Agent workflow",
   "coverImage": "skill-paths",
   "gallery": [],

@@ -1,0 +1,59 @@
+{
+  "id": "competition-explorer",
+  "slug": "competition-explorer",
+  "title": "Competition-Explorer",
+  "collection": "work",
+  "order": 14,
+  "featured": false,
+  "coverImage": "competition-explorer",
+  "liveUrl": "https://bruce666-ppp.github.io/Competition-Explorer/",
+  "githubUrl": "https://github.com/Bruce666-ppp/Competition-Explorer",
+  "subtitle": "Can I enter with a project I already have?",
+  "category": "Decision support",
+  "projectType": "Web application",
+  "filters": [
+    "software"
+  ],
+  "tags": [
+    "Search",
+    "Eligibility",
+    "Project matching"
+  ],
+  "liveLabel": "Open app",
+  "summary": "Opportunity Explorer matches a profile or an existing project to competitions and other opportunities. Each role has its own eligibility checks.",
+  "cardContribution": "I linked matching rules to source text so applicants can see which requirements they meet and which still need evidence.",
+  "role": "Product design and matching logic",
+  "relatedProjects": [
+    "qingtodo",
+    "personalab"
+  ],
+  "contributions": [
+    [
+      "Role selection",
+      "I separated the roles in each event so applicants can compare requirements before choosing how to participate."
+    ],
+    [
+      "Project reuse",
+      "I added a search that starts with existing work and highlights missing submission materials."
+    ]
+  ],
+  "sections": [
+    {
+      "id": "roles",
+      "heading": "Start with the role",
+      "paragraphs": [
+        "The Competition-Explorer repository now serves Opportunity Explorer. Competitions are one category in the broader catalogue. Open a listing and compare the source requirements for each role before preparing an entry."
+      ]
+    },
+    {
+      "id": "reuse",
+      "heading": "Start with a project",
+      "paragraphs": [
+        "An applicant with a prototype can work backwards from the project. The result separates eligibility from practical constraints and flags missing evidence. A match score cannot predict acceptance."
+      ]
+    }
+  ],
+  "decision": "Evaluate each role independently and keep unknown eligibility visible.",
+  "evidence": "The public app supports guest browsing. The repository illustrates discovery, role details and project matching.",
+  "next": "Check whether applicants can identify a missing requirement from the comparison view."
+}

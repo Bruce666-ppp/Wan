@@ -1,4 +1,20 @@
 {
+  "competition-explorer": {
+    "src": "assets/media/competition-explorer.png",
+    "width": 1440,
+    "height": 960,
+    "alt": "Opportunity Explorer discovery view with a search bar, role filters and opportunity cards",
+    "caption": "Opportunity Explorer discovery view with a search bar, role filters and opportunity cards",
+    "layout": "contain"
+  },
+  "personalab": {
+    "src": "assets/media/personalab.png",
+    "width": 1440,
+    "height": 900,
+    "alt": "PersonaLab public demo with a sample trail search and a simulated session report",
+    "caption": "PersonaLab public demo with a sample trail search and a simulated session report",
+    "layout": "contain"
+  },
   "portrait": {
     "src": "assets/media/portrait-1280.webp",
     "width": 1280,
@@ -873,6 +889,6 @@
     ],
     "layout": "contain",
     "alt": "An envelope travels from a computer through a router to a server on the bilingual Network 101 poster",
-    "caption": "Network 101 · Silent edition with Chinese and English captions"
+    "caption": "Network 101 · Mandarin narration with Chinese and English captions"
   }
 }

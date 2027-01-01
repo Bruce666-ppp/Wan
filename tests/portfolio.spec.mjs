@@ -5,6 +5,8 @@ import { readFile } from 'node:fs/promises';
 const base = '/Wan/';
 const { cv } = JSON.parse(await readFile(new URL('../content.json', import.meta.url), 'utf8'));
 const destinations = {
+  personalab: ['PersonaLab', 'https://bruce666-ppp.github.io/PersonaLab/', 'https://github.com/Bruce666-ppp/PersonaLab'],
+  'competition-explorer': ['Competition-Explorer', 'https://bruce666-ppp.github.io/Competition-Explorer/', 'https://github.com/Bruce666-ppp/Competition-Explorer'],
   'network-101': ['Network 101','https://bruce666-ppp.github.io/network-101-animation/','https://github.com/Bruce666-ppp/network-101-animation'],
   qingtodo: ['QingToDo', 'https://bruce666-ppp.github.io/QingToDo/?lang=en', 'https://github.com/Bruce666-ppp/QingToDo'],
   quadrotor: ['Quadrotor Trajectory Planning & Control Simulation', 'https://bruce666-ppp.github.io/Quadrotor-Motion-Planning/', 'https://github.com/Bruce666-ppp/Quadrotor-Motion-Planning'],
@@ -22,8 +24,9 @@ const destinations = {
 };
 const navItems = [['Home', ''], ['Work', 'work/'], ['Research', 'research/'], ['Lab', 'lab/'], ['About', 'about/'], ['Contact', 'contact/']];
 const projectRoutes = Object.keys(destinations).map(slug => `${['metrolab', 'digital-self'].includes(slug) ? 'lab' : 'work'}/${slug}/`);
-const listedRoutes = projectRoutes.filter(route => route !== 'lab/digital-self/');
-const pageRoutes = [...navItems.map(([, route]) => route), ...projectRoutes];
+const listedRoutes = projectRoutes.filter(route => !['lab/digital-self/', 'lab/metrolab/', 'work/warpgo/', 'work/polyband/'].includes(route));
+const directory = slug => ({ 'network-101': 'lab/videos/', 'uav-motion-planning-skill': 'lab/skills/' }[slug] ?? 'work/');
+const pageRoutes = ['lab/skills/', 'lab/videos/', ...navItems.map(([, route]) => route), ...projectRoutes];
 const menu = page => page.locator('.mobile-menu');
 const browserErrors = page => {
   const errors = [];
@@ -90,13 +93,13 @@ test('featured links, all case cards, external URLs and deep refresh', async ({ 
   for (const slug of ['calmpa', 'cargo-commander']) await expect(page.locator(`[data-project="${slug}"]`).getByText(/Individual project/)).toBeVisible();
   for (const route of listedRoutes) {
     const [section, slug] = route.split('/');
-    if (section === 'lab') await page.goto(base + 'lab/');
+    await page.goto(base + directory(slug));
     const [, official, repository] = destinations[slug];
     const card = page.locator(`[data-project="${slug}"]`);
     await expect(card.locator('.project-card__contribution')).not.toBeEmpty();
     await expect(card.getByRole('link', { name: 'Read the case study', exact: true })).toHaveAttribute('href', `${base}${section}/${slug}/`);
     if (official) {
-      await expect(card.locator('.card-actions a').nth(1)).toHaveAttribute('href', official);
+      await expect(card.locator('.card-actions a').nth(directory(slug) === 'work/' ? 1 : 0)).toHaveAttribute('href', official);
       await expect(card.getByRole('link', { name: 'GitHub', exact: true })).toHaveAttribute('href', repository);
     } else {
       await expect(card.locator('.card-actions a')).toHaveCount(1);
@@ -107,12 +110,12 @@ test('featured links, all case cards, external URLs and deep refresh', async ({ 
   for (const route of listedRoutes) {
     const [section, slug] = route.split('/');
     const [title, official, repository] = destinations[slug];
-    await page.goto(base + section + '/');
+    await page.goto(base + directory(slug));
     const card = page.locator(`[data-project="${slug}"]`);
     await card.getByRole('link', { name: `${slug === 'uav-motion-planning-skill' ? 'SKILL.md · Agent workflow · ' : ''}Read the ${title} case study`, exact: true }).click();
     await expect(page).toHaveURL(base + route);
     await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();
-    await expect(mainNav.getByRole('link', { name: section === 'work' ? 'Work' : 'Lab', exact: true })).toHaveAttribute('aria-current', 'location');
+    await expect(mainNav.getByRole('link', { name: directory(slug) === 'work/' ? 'Work' : 'Lab', exact: true })).toHaveAttribute('aria-current', 'location');
     if (official) {
       await expect(page.locator('.case-hero__actions a').first()).toHaveAttribute('href', official);
       await expect(page.locator('.case-hero__actions').getByRole('link', { name: 'View source on GitHub' })).toHaveAttribute('href', repository);
@@ -133,7 +136,7 @@ test('featured links, all case cards, external URLs and deep refresh', async ({ 
   await expect(page.getByRole('link', { name: 'Explore the architecture' })).toHaveAttribute('href', '#architecture');
   await page.goto(base + 'work/kneeup/');
   await expect(page.locator('a[href*="kingkazmax" i]')).toHaveCount(0);
-  await expect(page.getByRole('navigation', { name: 'Project navigation' }).locator('a[rel="next"]')).toHaveAttribute('href', base + 'work/qingtodo/');
+  await expect(page.getByRole('navigation', { name: 'Project navigation' }).locator('a[rel="next"]')).toHaveAttribute('href', base + 'work/competition-explorer/');
 });
 
 test('quantified impact shows internship results and keeps observed and simulated data distinct', async ({ page }) => {
@@ -227,11 +230,38 @@ test('research evidence, publication details and optional CV links', async ({ pa
   }
 });
 
+test('Work tiers, uniform covers and independent Lab directories', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(base + 'work/');
+    await expect(page.locator('.desktop-nav a')).toHaveText(navItems.map(([label]) => label));
+    for (const [tier, slugs] of [
+      ['featured', ['torras', 'pico', 'personalab', 'quadrotor', 'qingtodo', 'kneeup']],
+      ['selected', ['competition-explorer', 'calmpa', 'sign-madness', 'cargo-commander']],
+    ]) {
+      await page.locator('a[href="#' + tier + '-work"]').click();
+      const cards = page.locator('#' + tier + '-work [data-project]');
+      expect(await cards.evaluateAll(nodes => nodes.map(node => node.dataset.project))).toEqual(slugs);
+      const heights = await cards.evaluateAll(nodes => nodes.map(node => node.offsetHeight));
+      expect(Math.max(...heights) - Math.min(...heights)).toBeLessThanOrEqual(1);
+      for (const ratio of await cards.locator('.project-media').evaluateAll(nodes => nodes.map(node => node.offsetWidth / node.offsetHeight))) {
+        expect(Math.abs(ratio - 16 / 9)).toBeLessThan(.02);
+      }
+    }
+    await page.goto(base + 'lab/');
+    await expect(page.locator('.lab-entry h2')).toHaveText(['Skill Lab →', 'Video Lab →']);
+    await page.locator('#videos-lab').click();
+    await expect(page).toHaveURL(base + 'lab/videos/');
+    await expect(page.locator('[data-project]')).toHaveAttribute('data-project', 'network-101');
+    await expect(page.locator('.card-actions .button')).toHaveAttribute('href', destinations['network-101'][1]);
+  }
+});
+
 test('Work filters persist through refresh, direct URL and history', async ({ page }) => {
   await page.goto(base + 'work/');
   const filters = page.getByRole('group', { name: 'Filter work by field' });
-  await expect(page.locator('[data-project]:visible')).toHaveCount(12);
-  for (const [label, count] of [['Hardware & Product Design', 3], ['Software', 8], ['AI & Automation', 3], ['Engineering Research', 2], ['Creative Computing', 4], ['Professional Experience', 1]]) {
+  await expect(page.locator('[data-project]:visible')).toHaveCount(10);
+  for (const [label, count] of [['Hardware & Product Design', 2], ['Software', 8], ['AI & Automation', 3], ['Engineering Research', 1], ['Creative Computing', 2], ['Professional Experience', 1]]) {
     const button = filters.getByRole('button', { name: label, exact: true });
     await button.click();
     await expect(button).toHaveAttribute('aria-pressed', 'true');
@@ -246,20 +276,24 @@ test('Work filters persist through refresh, direct URL and history', async ({ pa
   await expect(page.locator('[data-project]:visible')).toHaveCount(1);
   await filters.getByRole('button', { name: 'All', exact: true }).click();
   await expect(page).toHaveURL(base + 'work/');
-  await expect(page.locator('[data-project]:visible')).toHaveCount(12);
+  await expect(page.locator('[data-project]:visible')).toHaveCount(10);
   await page.goto(base + 'work/?filter=unrecognised');
-  await expect(page.locator('[data-project]:visible')).toHaveCount(12);
+  await expect(page.locator('[data-project]:visible')).toHaveCount(10);
 });
 
 test('mobile discovery, simulation evidence and agent documentation', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto(base + 'work/');
   await page.getByRole('button', { name: 'Engineering Research' }).click();
-  await expect(page.locator('[data-project]:visible h3')).toHaveText([destinations.quadrotor[0], destinations['uav-motion-planning-skill'][0]]);
+  await expect(page.locator('[data-project]:visible h3')).toHaveText([destinations.quadrotor[0]]);
   await page.locator('[data-project="quadrotor"] .title-link').click();
   await expect(page.locator('#return')).toContainText('6.54 s');
   await expect(page.locator('#return')).toContainText('6.90 s');
   await page.goBack();
+  await page.goto(base + 'lab/');
+  await expect(page.locator('[data-project]')).toHaveCount(0);
+  await page.locator('#skills-lab').click();
+  await expect(page).toHaveURL(base + 'lab/skills/');
   await page.locator('[data-project="uav-motion-planning-skill"] .title-link').click();
   await expect(page.getByRole('link', { name: 'Installation guide' })).toHaveAttribute('href', destinations['uav-motion-planning-skill'][2] + '/#install');
   for (const route of ['', 'work/', 'research/', 'lab/', ...listedRoutes]) {
@@ -389,7 +423,7 @@ test('navigation and case content work without JavaScript', async ({ browser }) 
     await page.goto(base);
     await menu(page).locator('summary').click();
     await menu(page).getByRole('link', { name: 'Work', exact: true }).click();
-    await expect(page.locator('[data-project]:visible')).toHaveCount(12);
+    await expect(page.locator('[data-project]:visible')).toHaveCount(10);
     await page.locator('[data-project="calmpa"] .title-link').click();
     await expect(page.getByRole('heading', { level: 1, name: 'Calmpa' })).toBeVisible();
   } finally {

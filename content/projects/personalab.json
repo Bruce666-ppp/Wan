@@ -1,0 +1,60 @@
+{
+  "id": "personalab",
+  "slug": "personalab",
+  "title": "PersonaLab",
+  "collection": "work",
+  "order": 13,
+  "featured": false,
+  "coverImage": "personalab",
+  "liveUrl": "https://bruce666-ppp.github.io/PersonaLab/",
+  "githubUrl": "https://github.com/Bruce666-ppp/PersonaLab",
+  "subtitle": "Where do two simulated users take different paths?",
+  "category": "UX tooling",
+  "projectType": "Browser automation",
+  "filters": [
+    "ai-systems",
+    "software"
+  ],
+  "tags": [
+    "Playwright",
+    "Personas",
+    "UX testing"
+  ],
+  "liveLabel": "Explore demo",
+  "summary": "PersonaLab runs the same website task with different simulated users. A step log and screenshots show where their paths diverge.",
+  "cardContribution": "I built a local browser workflow that records each decision so a designer can retrace a failed task.",
+  "role": "Interaction design and browser automation",
+  "relatedProjects": [
+    "pawthfinder",
+    "competition-explorer"
+  ],
+  "contributions": [
+    [
+      "Repeatable runs",
+      "I kept each persona fixed across runs so a change in its strategy would be visible in the comparison."
+    ],
+    [
+      "Evidence review",
+      "I paired the action history with browser captures so reviewers can check what was on screen at each step."
+    ]
+  ],
+  "sections": [
+    {
+      "id": "demo",
+      "heading": "Try the trail search",
+      "paragraphs": [
+        "Open the public demo and run the sample task with one persona. Switch personas and compare the actions before the first search. The demo plays scripted examples and never opens a submitted URL."
+      ]
+    },
+    {
+      "id": "evidence",
+      "heading": "Read the trace",
+      "paragraphs": [
+        "The local workspace drives a real browser. Reviewers can compare the path taken with the task milestones and inspect the screen at a missed step. A divergence gives the team a question to investigate with people."
+      ]
+    }
+  ],
+  "decision": "Separate the scripted public walkthrough from local browser sessions.",
+  "evidence": "The repository documents nine rule-based sessions. Model and vision behaviour remain unverified.",
+  "next": "Compare a simulated point of confusion with observations from a usability session."
+}

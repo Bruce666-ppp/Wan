@@ -31,6 +31,10 @@ if (grid) {
       project.hidden = active !== 'all' && !project.dataset.filters.split(' ').includes(active);
       if (!project.hidden) count += 1;
     }
+    for (const tier of grid.querySelectorAll('.work-tier')) {
+      tier.hidden = !tier.querySelector('[data-project]:not([hidden])');
+      document.querySelector('a[href="#' + tier.id + '"]').hidden = tier.hidden;
+    }
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === active));
     result.textContent = `${count} ${count === 1 ? 'project' : 'projects'}`;
   }

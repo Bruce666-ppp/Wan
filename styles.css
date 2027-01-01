@@ -540,3 +540,37 @@ main:focus { outline: none; }
 .filters button {font-size:.86rem;}
 }
 @media (min-width:53.01rem) { .case-toc {max-height:calc(100vh - 8rem);overflow:auto;} }
+
+/* Work directories and Personal Lab */
+.work-tier + .work-tier { margin-top: var(--section-space); border-top: 1px solid var(--border); padding-top: 3rem; }
+.work-tier .project-grid { grid-auto-rows: 1fr; }
+.work-tier .project-media { aspect-ratio: 16 / 9; }
+.project-media--personalab, .project-media--competition-explorer { background: #f5f8ff; }
+.selected-grid h3 { font-size: 1.45rem; }
+.selected-grid .project-card__body > p { font-size: .94rem; }
+.selected-grid .actions { gap: .25rem .9rem; }
+@media (min-width: 76rem) {
+  .selected-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; }
+  .selected-grid .project-card__meta { min-height: 3.8rem; align-items: start; }
+}
+.selected-grid .card-actions a:first-child { flex-basis: 100%; }
+.project-card--feature .card-actions a:first-child { color: var(--accent); }
+.project-card--feature .card-actions a.button { color: white; }
+.project-card--feature .card-actions a.button:hover { color: var(--accent-ink); }
+.page-intro nav.actions { margin-top: 1rem; }
+
+.lab-entry {
+  display: block;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--corner);
+  text-decoration: none;
+}
+.lab-entry:hover, .lab-entry:focus-visible { border-color: var(--accent); background: var(--surface); }
+.lab-entry h2 { margin-block: 2.4rem .75rem; }
+.lab-entry span, .lab-entry svg, .interests { color: var(--accent); }
+.lab-entry p { color: var(--body); max-width: 34ch; }
+.interests { gap: .6rem 1rem; }
+.interests li { border: 1px solid var(--border); padding: .35rem .65rem; border-radius: var(--corner); }
+.interests li + li::before { content: none; }

@@ -17,7 +17,6 @@
   ],
   "status": "Experimental simulation",
   "featured": false,
-  "showInLab": true,
   "order": 8,
   "summary": "WarpGo turns an interstellar trip into a ride request. Compare fares and routes, book a ship and follow the same journey on a 2D chart or from a 3D chase camera.",
   "role": "Product design and interactive simulation development",

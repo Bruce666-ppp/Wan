@@ -85,8 +85,8 @@ export function createRenderer({ site, media, basePath, assets }) {
 
   function projectActions(project, location = 'hero') {
     return [
-      project.liveUrl && external(project.liveUrl, project.liveLabel ?? 'Open project', location === 'hero' ? 'button button--primary' : 'text-link'),
-      project.githubUrl && external(project.githubUrl, location === 'card' ? 'GitHub' : 'View source on GitHub', location === 'hero' ? 'button button--secondary' : 'text-link'),
+      project.liveUrl && external(project.liveUrl, project.liveLabel ?? 'Open project', location === 'hero' || location === 'lab' ? 'button button--primary' : 'text-link'),
+      project.githubUrl && external(project.githubUrl, location === 'card' || location === 'lab' ? 'GitHub' : 'View source on GitHub', location === 'hero' ? 'button button--secondary' : 'text-link'),
     ].filter(Boolean).join('');
   }
 
@@ -96,17 +96,21 @@ export function createRenderer({ site, media, basePath, assets }) {
     const filters = project.filters?.join(' ') ?? '';
     const coverLink = `<a class="project-card__image image-link" href="${local(route)}" aria-label="${project.coverLabel ? esc(project.coverLabel) + ' · ' : ''}Read the ${esc(project.title)} case study">${cover(project, { id: imageId, decorative: true, sizes: featured ? featureSizes : workCardSizes })}</a>`;
     const caption = imageId && media[imageId]?.caption;
-    const caseLink = link(route, 'Read the case study', featured ? 'button button--primary' : 'text-link');
+    const usage = project.usageLink ? link(route + '#' + project.usageLink, 'Install & try an example') : '';
+    const caseLink = link(route, 'Read the case study');
+    const actions = featured
+      ? projectActions(project, 'lab') + usage + caseLink
+      : caseLink + projectActions(project, 'card');
     return `<article class="${classes}" data-project="${esc(project.slug)}" data-filters="${esc(filters)}">
       ${caption ? `<figure class="project-card__figure">${coverLink}<figcaption>${esc(caption)}</figcaption></figure>` : coverLink}
       <div class="project-card__body">
         <div class="project-card__meta"><p class="label">${esc(project.category)} <span class="meta-divider">·</span> ${esc(project.projectType)}</p>${status(project)}</div>
-        <h3>${link(route, project.title, 'title-link')}</h3>
+        <${featured ? 'h2' : 'h3'}>${link(route, project.title, 'title-link')}</${featured ? 'h2' : 'h3'}>
         <p>${esc(project.summary)}</p>
         <p class="project-card__contribution">${esc(project.cardContribution)}</p>
         ${metrics(project.metrics)}
 
-        <div class="actions card-actions">${caseLink}${projectActions(project, 'card')}</div>
+        <div class="actions card-actions">${actions}</div>
       </div>
     </article>`;
   }

@@ -60,6 +60,12 @@
       "doi": "10.54691/y5wz4756"
     }
   ],
+  "directories": {
+    "featured": ["torras", "pawthfinder", "personalab", "quadrotor", "qingtodo", "kneeup"],
+    "selected": ["competition-explorer", "calmpa", "sign-madness", "cargo-commander"],
+    "skills": ["uav-motion-planning-skill"],
+    "videos": ["network-101"]
+  },
   "workFilters": [
     [
       "ai-systems",
