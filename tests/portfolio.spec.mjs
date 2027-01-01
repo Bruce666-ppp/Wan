@@ -252,8 +252,15 @@ test('Work tiers, uniform covers and independent Lab directories', async ({ page
     await expect(page.locator('.lab-entry h2')).toHaveText(['Skill Lab →', 'Video Lab →']);
     await page.locator('#videos-lab').click();
     await expect(page).toHaveURL(base + 'lab/videos/');
-    await expect(page.locator('[data-project]')).toHaveAttribute('data-project', 'network-101');
-    await expect(page.locator('.card-actions .button')).toHaveAttribute('href', destinations['network-101'][1]);
+    const films = page.locator('[data-project]');
+    await expect(films).toHaveCount(2);
+    await expect(films.first()).toHaveAttribute('data-project', 'network-101');
+    await expect(films.first().locator('.card-actions .button')).toHaveAttribute('href', destinations['network-101'][1]);
+    const ai = films.nth(1);
+    await expect(ai).toHaveAttribute('data-project', 'ai-101');
+    await expect(ai.locator('.card-actions .button')).toHaveAttribute('href', 'https://bruce666-ppp.github.io/AI-101/#watch');
+    await expect(ai.getByRole('link', { name: 'GitHub', exact: true })).toHaveAttribute('href', 'https://github.com/Bruce666-ppp/AI-101');
+    await expect(ai.getByRole('link', { name: 'Read the case study', exact: true })).toHaveAttribute('href', 'https://github.com/Bruce666-ppp/AI-101/blob/main/README.md');
   }
 });
 

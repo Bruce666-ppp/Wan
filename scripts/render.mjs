@@ -94,10 +94,13 @@ export function createRenderer({ site, media, basePath, assets }) {
     const route = projectPath(project);
     const classes = featured ? 'project-card project-card--feature' : 'project-card';
     const filters = project.filters?.join(' ') ?? '';
-    const coverLink = `<a class="project-card__image image-link" href="${local(route)}" aria-label="${project.coverLabel ? esc(project.coverLabel) + ' · ' : ''}Read the ${esc(project.title)} case study">${cover(project, { id: imageId, decorative: true, sizes: featured ? featureSizes : workCardSizes })}</a>`;
+    const caseHref = project.caseUrl ? esc(new URL(project.caseUrl).href) : local(route);
+    const coverLink = `<a class="project-card__image image-link" href="${caseHref}" aria-label="${project.coverLabel ? esc(project.coverLabel) + ' · ' : ''}Read the ${esc(project.title)} case study">${cover(project, { id: imageId, decorative: true, sizes: featured ? featureSizes : workCardSizes })}</a>`;
     const caption = imageId && media[imageId]?.caption;
     const usage = project.usageLink ? link(route + '#' + project.usageLink, 'Install & try an example') : '';
-    const caseLink = link(route, 'Read the case study');
+    const caseLink = project.caseUrl ? external(project.caseUrl, 'Read the case study') : link(route, 'Read the case study');
+    const title = project.caseUrl ? `<a class="title-link" href="${caseHref}">${esc(project.title)}</a>` : link(route, project.title, 'title-link');
+    const filmHeading = project.filmTitle ? `<p><strong>${esc(project.filmTitle)}</strong><br><span lang="zh-CN">${esc(project.filmTitleZh)}</span></p>` : '';
     const actions = featured
       ? projectActions(project, 'lab') + usage + caseLink
       : caseLink + projectActions(project, 'card');
@@ -105,8 +108,8 @@ export function createRenderer({ site, media, basePath, assets }) {
       ${caption ? `<figure class="project-card__figure">${coverLink}<figcaption>${esc(caption)}</figcaption></figure>` : coverLink}
       <div class="project-card__body">
         <div class="project-card__meta"><p class="label">${esc(project.category)} <span class="meta-divider">·</span> ${esc(project.projectType)}</p>${status(project)}</div>
-        <${featured ? 'h2' : 'h3'}>${link(route, project.title, 'title-link')}</${featured ? 'h2' : 'h3'}>
-        <p>${esc(project.summary)}</p>
+        <${featured ? 'h2' : 'h3'}>${title}</${featured ? 'h2' : 'h3'}>${filmHeading}
+        <p>${esc(project.summary)}</p>${project.filmTitle ? tags(project.tags) : ''}
         <p class="project-card__contribution">${esc(project.cardContribution)}</p>
         ${metrics(project.metrics)}
 

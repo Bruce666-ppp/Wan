@@ -18,7 +18,14 @@ const [site, media, contactForm, ...projects] = await Promise.all([
 
 const work = projects.filter(project => project.collection === 'work').sort((left, right) => left.order - right.order);
 const lab = projects.filter(project => project.collection === 'lab' && !project.unlisted).sort((left, right) => left.order - right.order);
-const byId = new Map(projects.map(project => [project.id, project]));
+// Films with production notes hosted in their own repositories have no local case page.
+const externalFilms = site.externalFilms ?? [];
+const byId = new Map([...projects, ...externalFilms].map(project => [project.id, project]));
+for (const film of externalFilms) {
+  if (!site.directories.videos.includes(film.id) || !film.caseUrl || !film.liveUrl || !film.githubUrl) {
+    throw new Error('Incomplete external film: ' + film.id);
+  }
+}
 const directoryIds = Object.values(site.directories).flat();
 if (new Set(directoryIds).size !== directoryIds.length ||
     directoryIds.some(id => !byId.has(id) || byId.get(id).unlisted)) {
@@ -37,7 +44,7 @@ for (const project of projects) {
     || !project.title || !project.summary || !project.subtitle || !project.role || !project.tags?.length
     || !project.projectType || !project.cardContribution
     || !Number.isInteger(project.order) || !project.sections?.length || !project.contributions?.length
-    || !['work', 'lab'].includes(project.collection) || byId.size !== projects.length) {
+    || !['work', 'lab'].includes(project.collection) || byId.size !== projects.length + externalFilms.length) {
     throw new Error(`Incomplete or duplicate project: ${id}`);
   }
   if (!project.decision || !project.evidence || !project.next) throw new Error('Missing decision or validation for ' + id);

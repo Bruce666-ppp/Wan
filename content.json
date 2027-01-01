@@ -64,8 +64,27 @@
     "featured": ["torras", "pawthfinder", "personalab", "quadrotor", "qingtodo", "kneeup"],
     "selected": ["competition-explorer", "calmpa", "sign-madness", "cargo-commander"],
     "skills": ["uav-motion-planning-skill"],
-    "videos": ["network-101"]
+    "videos": ["network-101", "ai-101"]
   },
+  "externalFilms": [
+    {
+      "id": "ai-101",
+      "slug": "ai-101",
+      "title": "AI 101",
+      "category": "Artificial Intelligence",
+      "projectType": "Explainer Film",
+      "filmTitle": "How Does ChatGPT Understand Human Language?",
+      "filmTitleZh": "ChatGPT 为什么能够理解人类语言？",
+      "summary": "An accessible visual exploration of how large language models process language, transform tokens into vectors, use attention mechanisms, and generate responses.",
+      "tags": ["Tokenization", "Embeddings and Vectors", "Transformer and Attention", "Next Token Prediction", "AI Training", "Sycophancy"],
+      "cardContribution": "9:44 · Chinese subtitles · English technical terms · Original BGM arrangement",
+      "coverImage": "ai-101-cover",
+      "liveUrl": "https://bruce666-ppp.github.io/AI-101/#watch",
+      "liveLabel": "Watch the film",
+      "githubUrl": "https://github.com/Bruce666-ppp/AI-101",
+      "caseUrl": "https://github.com/Bruce666-ppp/AI-101/blob/main/README.md"
+    }
+  ],
   "workFilters": [
     [
       "ai-systems",

@@ -873,6 +873,16 @@
     "caption": "The narrowest mode keeps just the first task visible.",
     "layout": "contain"
   },
+  "ai-101-cover": {
+    "src": "assets/media/ai-101-1280.webp",
+    "width": 1280,
+    "height": 720,
+    "variants": [
+      { "src": "assets/media/ai-101-640.webp", "width": 640 },
+      { "src": "assets/media/ai-101-1280.webp", "width": 1280 }
+    ],
+    "alt": "A luminous wireframe apple surrounded by token and vector labels on the AI 101 poster"
+  },
   "network-cover": {
     "src": "assets/media/network-1280.webp",
     "width": 1280,
