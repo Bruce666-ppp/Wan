@@ -16,7 +16,7 @@ export function createRenderer({ site, media, basePath, assets }) {
   const primaryUrl = new URL(site.siteUrl);
 
   function asset(source) {
-    if (!/^assets\/(?:[\w-]+\/)*[\w.-]+\.(?:png|jpe?g|webp|woff2|mp4|vtt|pdf|txt)$/i.test(source) || source.includes('..')) {
+    if (!/^assets\/(?:[\w-]+\/)*[\w.-]+\.(?:svg|ico|png|jpe?g|webp|woff2|mp4|vtt|pdf|txt)$/i.test(source) || source.includes('..')) {
       throw new Error(`Invalid public asset path: ${source}`);
     }
     assets.add(source);
@@ -127,7 +127,7 @@ export function createRenderer({ site, media, basePath, assets }) {
   }
 
   function brand() {
-    return `<a class="brand" href="${local('')}" aria-label="Wan. Home">Wan<span>.</span></a>`;
+    return `<a class="brand" href="${local('')}" aria-label="Wan. Home"></a>`;
   }
 
   function footer() {
@@ -171,7 +171,8 @@ export function createRenderer({ site, media, basePath, assets }) {
   <meta name="twitter:card" content="summary_large_image">
   <title>${completeTitle}</title>
   <link rel="canonical" href="${canonical}">
-  <link rel="icon" href="${asset('assets/favicon.png')}" type="image/png">
+  <link rel="icon" href="${asset('assets/favicon.ico')}" type="image/x-icon">
+  <link rel="icon" href="${asset('assets/favicon.svg')}" type="image/svg+xml" sizes="any">
   <link rel="preload" href="${asset('assets/fonts/space-grotesk-latin.woff2')}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${local('styles.css')}">
   <script src="${local('site.js')}" defer></script>

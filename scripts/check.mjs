@@ -15,7 +15,7 @@ const files = allFiles.filter(file => file.endsWith('.html'));
 const docs = new Map(await Promise.all(files.map(async file => [file, await readFile(path.join(dir, file), 'utf8')])));
 const titles = new Set();
 const canonicals = new Set();
-const deployedAssetTypes = /\.(?:png|jpe?g|webp|woff2|mp4|vtt|pdf|txt)$/i;
+const deployedAssetTypes = /\.(?:svg|ico|png|jpe?g|webp|woff2|mp4|vtt|pdf|txt)$/i;
 const suspiciousNames = /(^|\/)(?:\.git|\.env|node_modules|credentials|secrets?|private|datasets?|embeddings?|logs?)(?=[./_-]|$)|\.(?:sqlite3?|db|pem|key|pfx)$/i;
 const secretPattern = /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\b(?:ghp_|github_pat_|sk-proj-|sk-ant-)[\w-]{20,}|\bAKIA[A-Z0-9]{16}\b/;
 let checked = 0;

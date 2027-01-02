@@ -49,7 +49,7 @@ body { margin: 0; background: var(--page); color: var(--text); font: var(--body-
 main { min-height: 60vh; }
 img, video { display: block; max-width: 100%; height: auto; }
 figure, h1, h2, h3, h4, p, ol, ul, dl, dd { margin: 0; }
-h1, h2, h3, h4, .brand { font-family: var(--display-font); font-weight: 600; }
+h1, h2, h3, h4 { font-family: var(--display-font); font-weight: 600; }
 h1 { font-size: var(--h1); line-height: 1.01; letter-spacing: -.075em; }
 h2 { font-size: var(--h2); line-height: 1.04; letter-spacing: -.062em; }
 h3 { font-size: var(--h3); line-height: 1.12; letter-spacing: -.043em; }
@@ -113,8 +113,14 @@ main:focus { outline: none; }
 .skip-link:focus { transform: none; outline-color: var(--text); }
 .site-header { position: sticky; top: 0; z-index: 4; background: var(--page); border-bottom: 1px solid var(--border); }
 .header-inner { min-height: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: 2rem; position: relative; }
-.brand { display: inline-block; line-height: 1; letter-spacing: -.105em; font-size: 2rem; font-weight: 700; text-decoration: none; color: var(--text); padding: .3rem .18rem .35rem 0; }
-.brand span { color: var(--accent); }
+.brand {
+  display: inline-block;
+  flex: none;
+  width: 40px;
+  height: 42px;
+  background: center / contain no-repeat url("assets/wan-logo-dark.svg");
+  background-image: light-dark(url("assets/wan-logo-light.svg"), url("assets/wan-logo-dark.svg"));
+}
 .desktop-nav ul, .mobile-nav ul { list-style: none; padding: 0; display: flex; align-items: center; gap: clamp(.85rem, 2.6vw, 2.55rem); }
 .nav-link { position: relative; display: block; padding: .7rem .15rem; color: var(--body); text-decoration: none; font-size: .9375rem; }
 .nav-link:hover, .nav-link[aria-current] { color: var(--text); }

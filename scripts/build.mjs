@@ -64,6 +64,7 @@ if (site.cv && (!/\.pdf$/i.test(site.cv) || site.cv.toLowerCase() === site.portf
 
 const assets = new Set([
   'assets/fonts/space-grotesk-OFL.txt',
+  'assets/wan-logo-dark.svg', 'assets/wan-logo-light.svg',
   'assets/wan-boyang.jpg', 'assets/wan-logo.png', 'assets/social-card.png',
 ]);
 const renderer = createRenderer({ site, media, basePath, assets });

@@ -12,6 +12,7 @@ const types = {
   '.js': 'text/javascript; charset=utf-8', '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8', '.vtt': 'text/vtt; charset=utf-8',
   '.woff2': 'font/woff2', '.webp': 'image/webp', '.png': 'image/png',
+  '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.pdf': 'application/pdf', '.mp4': 'video/mp4',
 };
 
